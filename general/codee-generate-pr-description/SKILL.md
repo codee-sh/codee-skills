@@ -92,6 +92,6 @@ workflow.
 
 ## Output
 
-Write concise English Markdown to `.ai/pr-description.md` by default. Overwrite
+Write concise English Markdown, by `codee-writing-style`, to `.ai/pr-description.md` by default. Overwrite
 an existing description. Finish by reporting the output path and leave PR
 creation to the user's separate manual workflow.

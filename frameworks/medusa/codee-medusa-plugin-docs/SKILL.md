@@ -27,7 +27,7 @@ become its release notes, are `codee-medusa-plugin-delivery`.
 
 ## Voice and terms
 
-The prose follows `codee-technical-writing`. What a plugin's docs add to it:
+The prose follows `codee-technical-writing` for its voice and `codee-writing-style` for its sentences. What a plugin's docs add to them:
 
 - **The reader** is a developer adding the plugin to a Medusa project. Write as a colleague who knows
   the plugin well.
@@ -45,7 +45,7 @@ The prose follows `codee-technical-writing`. What a plugin's docs add to it:
    `exports`, `peerDependencies`, `engines`), and the README of the most recently updated
    Codee plugin as the working example. Run `git status` and keep what the user changed.
 2. **Load only the reference the task needs.** A new option touches `docs-folder.md`, and `readme.md`
-   only when it changes the Features list. For any prose you write or edit, load `codee-technical-writing`, with the voice and terms below.
+   only when it changes the Features list. For any prose you write or edit, load `codee-technical-writing` and `codee-writing-style`, with the voice and terms below.
 3. **Write for the plugin's user**, a developer installing it into a Medusa project: the config keys,
    exports, routes, events and Admin screens they meet. Internal file names, spec numbers and the
    name of any client project stay out.

@@ -211,6 +211,7 @@ Allowed statuses are `pending`, `in_progress`, `blocked`, `done`, and `dropped`.
 ## Hard Rules
 
 - Repository instructions override this skill.
+- A spec's prose follows `codee-writing-style`. The template's fixed layout, such as a step's title, keeps its own separators.
 - One independently deliverable capability per sub-spec.
 - Skeleton first; critical Open Questions are a hard gate in interactive mode.
 - Every implementation-changing statement must be evidenced, explicitly decided, or labeled as an assumption.

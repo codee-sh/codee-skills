@@ -94,6 +94,7 @@ Pure filesystem reads, so it costs nothing to run on every edit.
 
 ## Rules
 
+- **MUST write a record's prose by `codee-writing-style`.** A lesson is read cold, months later, so its sentences have to be plain.
 - **MUST keep one record per finding.** Two findings in one file cannot be tagged or retrieved separately.
 - **MUST update an existing record** when new evidence refines a lesson already written, rather than adding a near-duplicate.
 - **MUST keep the record self-contained.** Someone opening it from a link should not have to read the catalog or another record to understand it.

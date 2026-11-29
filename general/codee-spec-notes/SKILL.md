@@ -56,6 +56,8 @@ A note is not a spec and not a runbook. Target: well under one screen. If it is 
 
 Every entry should be a fact, a decision, or a specific observation with a file/line reference - not a speculative essay. State what happened, why it matters, and where to look. Do not pad with restated context the reader can get from the code.
 
+A note in English follows `codee-writing-style`.
+
 ### 3. Do not accumulate - trim
 
 When updating a note, prefer editing/replacing stale content over appending forever. A note that only grows becomes unreadable and stops being useful. Delete or compress freely.
