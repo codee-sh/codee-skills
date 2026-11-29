@@ -53,6 +53,7 @@ file name.
 | `format-` / `parse-` | turns a value into text / text back into the value; a pair is the reverse of each other | the text / the value | `formatPrice(amount)`, `parsePrice(text)` |
 | `normalize-` | brings a value to its canonical form | a value of the same kind | `normalizeEmail(email)` |
 | `sanitize-` | makes a value safe to output, dropping what is unsafe | the safe value, or a fallback | `sanitizeHtml(html)` |
+| `escape-` | encodes the characters a target format gives a meaning to, so a text shows as written | the encoded text | `escapeHtml(text)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
 | `define-` | types a config or a registration where it is written | its input, unchanged | `defineConfig(config)` |
 
@@ -84,6 +85,9 @@ table names the project's own functions.
 - **`add-` / `push-` or `build-`:** `add-` and `push-` extend what their caller already holds - a list
   of calls being gathered, a schema being refined; `build-` starts from nothing. Both touch memory
   only: a function that writes to a database or a file is no plain function.
+- **`escape-`, `sanitize-` or `format-`:** `escape-` keeps every character and encodes the ones the
+  target format reads as markup, so `<b>` shows as text; `sanitize-` drops or replaces what is unsafe;
+  `format-` turns a value of another kind into text.
 - **`get-` never names a computation:** `formatFullName(user)`, not `getFullName(user)`; `get-` takes,
   it does not work anything out.
 
