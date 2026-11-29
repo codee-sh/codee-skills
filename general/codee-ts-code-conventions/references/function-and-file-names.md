@@ -54,6 +54,7 @@ file name.
 | `normalize-` | brings a value to its canonical form | a value of the same kind | `normalizeEmail(email)` |
 | `sanitize-` | makes a value safe to output, dropping what is unsafe | the safe value, or a fallback | `sanitizeHtml(html)` |
 | `escape-` | encodes the characters a target format gives a meaning to, so a text shows as written | the encoded text | `escapeHtml(text)` |
+| `report-` | hands a finding to the handler its caller gave, or to the log when there is none | nothing | `reportUnknownNode(node, reason, context)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
 | `define-` | types a config or a registration where it is written | its input, unchanged | `defineConfig(config)` |
 
