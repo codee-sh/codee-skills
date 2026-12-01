@@ -32,5 +32,6 @@ matches.
 | Review a Medusa specification | | `codee-spec-review-medusa` |
 | Working notes, including exploration for one spec module | | `codee-spec-notes` |
 | Non-obvious finding worth recording, or looking one up | | `codee-lessons` |
+| Code review of any scope: the uncommitted changes, files, a folder, a branch, or a pull request | | `codee-code-review` |
 | Pull request description | | `codee-generate-pr-description` |
 | New agent skill | | `codee-skill-creator` |

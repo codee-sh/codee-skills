@@ -96,6 +96,7 @@ a gap in the router: add its path to the row that covers it.
 - [Medusa](agents-templates/medusa.md)
 - [Medusa plugin](agents-templates/medusa-plugin.md) - for a plugin repository, with `codee-medusa-plugin-delivery` and `codee-medusa-plugin-docs`
 - [Payload](agents-templates/payload.md)
+- [Code review](agents-templates/code-review.md) - the repository's `CODE_REVIEW.md`, which `codee-code-review` runs a review by
 
 The Medusa template combines Codee skills with the official
 [`medusajs/medusa-agent-skills`](https://github.com/medusajs/medusa-agent-skills)
@@ -127,6 +128,7 @@ you rarely call them by name.
 | `codee-spec-writing` | Writes and reviews specs: a main spec and sub-specs, open questions first, phased plans. | Planning a non-trivial feature, restructuring or reviewing a spec. |
 | `codee-spec-notes` | Keeps working notes in `.ai/notes/{topic}/`, never in the specs. | Exploring before a spec, collecting context or client questions. |
 | `codee-root-cause` * | Read-only root-cause analysis: where a bug is and the smallest change that fixes it. | A bug report, before a fix is proposed or written. |
+| `codee-code-review` | Starts a read-only review of any scope (the uncommitted changes, files, a folder, a branch or a pull request) and runs it the way the repository's `CODE_REVIEW.md` says. | "Code review", "review this", before a commit or a pull request. |
 | `codee-ts-code-conventions` | Comments, JSDoc and identifier names in TypeScript; function and file names, and where plain code goes. | Writing or reviewing TypeScript, naming a function or a file, placing a helper. |
 | `codee-ui-copy` | Polish and English rules for interface text. | Labels, buttons, messages, empty states, tooltips. |
 | `codee-writing-style` | How any prose reads, in English or Polish: sentences, punctuation, and words. | Writing or editing prose: a spec, a note, a README, a docs page, a PR description, a brand file. |

@@ -88,7 +88,8 @@ exports is a public contract other projects build on.
 
 ## CODE_REVIEW.md
 
-Under the repository-specific checks:
+A plugin without one starts from `agents-templates/code-review.md` in `codee-skills`. Under its
+repository-specific checks:
 
 ```markdown
 - **A breaking change to the public contract** without the changeset "Plugin Contract" asks for - a major

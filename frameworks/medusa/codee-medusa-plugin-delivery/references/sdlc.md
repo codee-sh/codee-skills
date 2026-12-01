@@ -30,7 +30,7 @@ its own; every outward action is taken by a human or after explicit approval, pe
 | Spec review | The spec is checked structurally, then against Medusa-specific technical rules. | `codee-spec-writing` review, then `codee-spec-review-medusa` | Spec approved |
 | Implement | On a topic branch, locate the minimal change surface, then implement with the test the change owes and run the validation gate. | `codee-root-cause` for a bug, then `codee-medusa-testing` for the test layer | Gate passes |
 | Verify in a project | With `yarn dev` running, walk through the change in a project linked through yalc. | A human | Works in the project |
-| Review | Read the diff against [CODE_REVIEW.md](CODE_REVIEW.md) while it is still uncommitted. | A human, or a skill | No blocker left |
+| Review | Read the diff against [CODE_REVIEW.md](CODE_REVIEW.md) while it is still uncommitted. | A human, or `codee-code-review` | No blocker left |
 | Land | Commit on the topic branch and merge it into `develop` when asked, with a changeset for a user-facing change. | A human | Merged into `develop` |
 
 ## Definition of Ready
