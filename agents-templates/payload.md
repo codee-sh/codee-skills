@@ -20,7 +20,7 @@ unavailable skill.
 | TypeScript implementation or review, naming a function or a file, placing a helper | `codee-ts-code-conventions` |
 | User-facing UI text | `codee-ui-copy` |
 | Prose that explains: a docs page, a README, an Admin guide | `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description, a brand file | `codee-writing-style` |
+| Any other prose, in English or Polish: a spec, a note, a lesson, a PR description, a brand file | `codee-writing-style` |
 | Write or restructure specifications | `codee-spec-writing` |
 | Review a Payload or Next.js specification | `codee-spec-review-payload` |
 | Working notes, including exploration for one spec module | `codee-spec-notes` |
