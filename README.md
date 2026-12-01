@@ -85,6 +85,13 @@ the change is pushed.
 Copy the `Skill Router` section for your stack into the repository's agent
 instruction file. Keep only rows for skills installed in that repository.
 
+An agent matches a row by its task and by the files it changes or reviews. The
+templates leave the `Files` column empty, as paths differ from one repository to
+the next. When you copy the router, write your repository's paths into it as
+globs, such as `src/admin/**` or `.changeset/*.md`. A row that no file stands
+for, such as a bug report, keeps the column empty. A file that matches no row is
+a gap in the router: add its path to the row that covers it.
+
 - [Default](agents-templates/default.md)
 - [Medusa](agents-templates/medusa.md)
 - [Medusa plugin](agents-templates/medusa-plugin.md) - for a plugin repository, with `codee-medusa-plugin-delivery` and `codee-medusa-plugin-docs`
