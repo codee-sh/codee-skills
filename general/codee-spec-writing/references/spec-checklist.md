@@ -32,6 +32,7 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] Persistence changes cover migrations, backfills, compatibility, and sensitive-data treatment where applicable.
 - [ ] External calls, asynchronous work, and state mutations cover failure, retry, idempotency, and observability where applicable.
 - [ ] Performance-sensitive paths cover expected scale, query shape, pagination, and cache invalidation where applicable.
+- [ ] Every file a step creates or moves passed the Layout check of `codee-ts-code-conventions`, `references/code-layout.md`, with the stack skill's own questions.
 
 ## Risks and Reversibility
 

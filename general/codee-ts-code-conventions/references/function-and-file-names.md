@@ -22,9 +22,10 @@ difference, linking here. The names of variables, callback parameters and props 
 - **A file holds one subject:** an exported function with the helpers only it uses. A pair that writes
   and reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors`
   in `errors.ts` - as splitting them would put the format in two places.
-- **Shared types and constants go to the domain folder's `types.ts` and `constants.ts`** (see
-  `code-layout.md`), not to a file of one small constant. A table that is a subject of its own - a data
-  table's `columns`, a toolbar's controls, a registry of definitions - keeps a file named after it.
+- **Constants and types go by their scope** (see `code-layout.md`): the domain's to its folder's
+  `constants.ts` and `types.ts`, a unit's own to the unit's file, never to a file of one constant. A
+  table that holds components or functions - a data table's `columns`, a toolbar's controls, a registry
+  of definitions - keeps a file named after it.
 - **No other file is named after a kind of code:** `helpers.ts`, `utils.ts`, `string.ts` or `misc.ts`
   collect functions with nothing in common but their argument type, and each grows without a limit.
   Each function goes to a file of its own. `types.ts` and `constants.ts` are the two exceptions, as each

@@ -13,20 +13,30 @@ cases its framework brings; it does not restate these rules.
 - [Plain functions are pure](#plain-functions-are-pure)
 - [Calls to the outside](#calls-to-the-outside)
 - [Code that predates these rules](#code-that-predates-these-rules)
+- [Layout check](#layout-check)
 
 ## Folders by domain
 
 - **Group by what the code is about, never by its kind.** `orders/`, `pricing/`, `media/` - not
   `checks/`, `builders/`, `helpers/` or a top-level `types/`. A reader looking for how an order is
   priced opens one folder instead of guessing which kind of work answers the question.
-- **A domain folder's `types.ts` holds the types other files import.** A type only one file uses stays
-  in that file. A function file declares no type another file imports, so a reader of the types never
-  pulls in the functions with them.
-- **A domain folder's `constants.ts` holds the constants other files import,** as its `types.ts` holds
-  the types. A constant only one file uses stays in that file, so `constants.ts` never collects what
-  belongs to one function.
+- **Constants and types have two scopes: the domain and the unit.** Ask what a declaration belongs to,
+  never how many files read it today, so it has its place from the start and a second reader moves
+  nothing.
+  - **The domain's** go to the domain folder's `constants.ts` and `types.ts`: a table of values, a
+    limit, a message, a flag of a format, the shape of the data the domain handles.
+  - **A unit's own** stay in the unit's file, where a unit is a function, a component, a workflow or a
+    step: its contract, such as a workflow's input and output or a component's props, and the parts of
+    its algorithm, such as a mask built from other constants or the context its walk carries.
+  - **A table that holds components or functions,** such as a toolbar's controls or a registry of
+    definitions, is neither: it keeps a file named after it.
 - **A subfolder groups a part of the domain the rest reads as a unit** - a family of implementations,
   one provider per file in `providers/` - never a kind of file.
+- **A subfolder's entry is the file named after its main export,** such as `validate/validate-document.ts`
+  or `render/build-render-tree.ts`. `index.ts` is only a package's entry, or a component folder's where a
+  framework skill says so.
+- **A domain folder with subfolders keeps its helpers in `utils/`.** A folder that holds only its
+  domain's functions keeps them flat, as a `utils/` inside it would be a helper folder in a helper folder.
 - **No two folders import each other.** A folder reads only the folders it builds on. When two need
   each other, the part both need moves to the lower one, or the caller composes them: it calls the
   first and hands the result to the second.
@@ -119,3 +129,27 @@ reader of the report must be able to tell what the task asked for from what the 
 
 Record what is left in the project's own notes or specs, not here: a shared skill states the rule,
 and the backlog belongs to the project that carries it.
+
+## Layout check
+
+Run it on every file a review or a plan touches - created, moved or reviewed - one file at a time, the
+whole folder for a review of a domain. Each question names the rule that answers it. A framework skill
+adds its own questions, such as where an Admin component's folder goes, and a review reports each "no"
+as a finding.
+
+1. **Role.** Is the file a unit - a function the app calls, a component, a workflow, a step - a helper,
+   technical code or shared code? See [Folder roles](#folder-roles).
+2. **Folder.** Does it sit where its role and domain put it: in a folder named after its subject, a
+   helper in the `utils/` beside its owner or flat in a folder of only domain functions, in a subfolder
+   only when it is part of a unit the rest reads as one? See [Folders by domain](#folders-by-domain) and
+   [The narrowest owner](#the-narrowest-owner).
+3. **Name.** Is the file named after its export, a subfolder's entry after its main export, and no file
+   after a kind of code but `types.ts` and `constants.ts`? See `function-and-file-names.md`, "Files".
+4. **Scope.** Is each constant and type in its scope: the domain's in `constants.ts` or `types.ts`, a
+   unit's contract and algorithm parts in the unit's file, a table of components or functions in a file
+   of its own? See [Folders by domain](#folders-by-domain).
+5. **Subject.** Does the file hold one subject, and does a caller that runs several subjects side by
+   side give each a file? See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
+6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of
+   the framework or of the app's other folders? See [Folders by domain](#folders-by-domain) and
+   [Folder roles](#folder-roles).

@@ -2,7 +2,8 @@
 
 Where a file goes in a Medusa backend, in an application and a plugin alike. This narrows
 `codee-ts-code-conventions` `references/code-layout.md`: it names the folder of each role and the
-cases Medusa adds, and leaves every other rule there.
+cases Medusa adds, and leaves every other rule there. Check every file you place with the Layout check
+of `code-layout.md`, reading its folder roles through the table below.
 
 ## Contents
 

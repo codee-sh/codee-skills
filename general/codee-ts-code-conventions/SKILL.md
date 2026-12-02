@@ -20,6 +20,9 @@ the work it covers:
 - **Creating a file or a folder, or deciding where a helper goes?** MUST load
   `references/code-layout.md` first: folders by domain, folder roles, the
   narrowest owner, when a helper leaves its unit, pure functions.
+- **Reviewing or planning where files sit** - a code review, a spec step that
+  creates or moves files, a restructuring? MUST load `references/code-layout.md`
+  and run its Layout check on each file, never a choice of its rules.
 
 A framework skill may narrow both for its own units; it lists only the
 difference and links here.
