@@ -1,6 +1,6 @@
 ---
 name: codee-code-review
-description: Review any scope of a repository - the uncommitted changes by default, or the files, folder, branch, commit range or pull request the user names - the way the repository's CODE_REVIEW.md says. Reports findings and changes nothing. Use on "code review", "review this", "review the branch", "review the PR", "check the diff", and before a commit or a pull request.
+description: Review any scope of a repository - the uncommitted changes by default, or the branch, commit range, pull request, spec, domain, files or folder the user names - the way the repository's CODE_REVIEW.md says. Reports findings and changes nothing. Use on "code review", "review this", "review the branch", "review the PR", "review the spec", "review the rich text domain", "check the diff", and before a commit or a pull request.
 ---
 
 # Code review
