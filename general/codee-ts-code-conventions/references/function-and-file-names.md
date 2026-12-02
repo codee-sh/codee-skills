@@ -125,5 +125,13 @@ reads it - a project never keeps a list of its own.
 ## Other names
 
 - **A name does not repeat its package or its folder.** Inside a `billing` package, `formatInvoice`,
-  not `formatBillingInvoice`; the import path already says it.
+  not `formatBillingInvoice`; the import path already says it. A consumer whose own name clashes
+  renames it on import (`import { Config as BillingConfig }`); the package does not add a prefix for
+  it. Three cases keep a longer name:
+  - a name in a namespace the framework holds for the whole app, such as a workflow's id, and the
+    export named after it - the framework skill names these;
+  - a name the framework generates, such as a service method built from a model's name;
+  - a name that clashes with a global of the platform (`Text` and `Document` in the DOM) or with an
+    export the same code imports (`useTranslation` of `react-i18next`). It takes a noun that says
+    more about its role; the package's name is the last resort.
 - **Constants** are `SCREAMING_SNAKE_CASE`; **types, classes and components** `PascalCase`.

@@ -32,7 +32,10 @@ cases its framework brings; it does not restate these rules.
     of one check. The folders hold no `index.ts`: an import names the subject's file.
   - **A unit's own** stay in the unit's file, where a unit is a function, a component, a workflow or a
     step: its contract, such as a workflow's input and output or a component's props, and the parts of
-    its algorithm, such as a mask built from other constants or the context its walk carries.
+    its algorithm, such as a mask built from other constants or the context its walk carries. A
+    contract stays there for good: another caller imports it from the unit's file, as it imports the
+    unit. A message, a limit or a rule of the domain is the domain's even while one unit reads it, so
+    it goes to `constants/` from the start.
   - **A table that holds components or functions,** such as a toolbar's controls or a registry of
     definitions, is neither: it keeps a file named after it.
 - **A subfolder groups a part of the domain the rest reads as a unit** - a family of implementations,
@@ -42,6 +45,8 @@ cases its framework brings; it does not restate these rules.
   framework skill says so.
 - **A domain folder with subfolders keeps its helpers in `utils/`.** A folder that holds only its
   domain's functions keeps them flat, as a `utils/` inside it would be a helper folder in a helper folder.
+  `types/` and `constants/` do not count as subfolders here: a domain with only these two keeps its
+  functions flat.
 - **No two folders import each other.** A folder reads only the folders it builds on. When two need
   each other, the part both need moves to the lower one, or the caller composes them: it calls the
   first and hands the result to the second.
