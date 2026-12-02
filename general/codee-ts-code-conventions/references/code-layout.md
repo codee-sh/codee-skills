@@ -22,6 +22,9 @@ cases its framework brings; it does not restate these rules.
 - **A domain folder's `types.ts` holds the types other files import.** A type only one file uses stays
   in that file. A function file declares no type another file imports, so a reader of the types never
   pulls in the functions with them.
+- **A domain folder's `constants.ts` holds the constants other files import,** as its `types.ts` holds
+  the types. A constant only one file uses stays in that file, so `constants.ts` never collects what
+  belongs to one function.
 - **A subfolder groups a part of the domain the rest reads as a unit** - a family of implementations,
   one provider per file in `providers/` - never a kind of file.
 - **No two folders import each other.** A folder reads only the folders it builds on. When two need

@@ -22,11 +22,13 @@ difference, linking here. The names of variables, callback parameters and props 
 - **A file holds one subject:** an exported function with the helpers only it uses. A pair that writes
   and reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors`
   in `errors.ts` - as splitting them would put the format in two places.
-- **A file of one constant is named after it:** `LOG_PREFIX` in `log-prefix.ts`. Shared types go to the
-  folder's `types.ts` (see `code-layout.md`).
-- **No file is named after a kind of code:** `helpers.ts`, `utils.ts`, `string.ts` or `misc.ts`
+- **Shared types and constants go to the domain folder's `types.ts` and `constants.ts`** (see
+  `code-layout.md`), not to a file of one small constant. A table that is a subject of its own - a data
+  table's `columns`, a toolbar's controls, a registry of definitions - keeps a file named after it.
+- **No other file is named after a kind of code:** `helpers.ts`, `utils.ts`, `string.ts` or `misc.ts`
   collect functions with nothing in common but their argument type, and each grows without a limit.
-  Each function goes to a file of its own.
+  Each function goes to a file of its own. `types.ts` and `constants.ts` are the two exceptions, as each
+  holds one kind of declaration of one domain.
 
 ## Verbs
 
@@ -55,6 +57,8 @@ file name.
 | `sanitize-` | makes a value safe to output, dropping what is unsafe | the safe value, or a fallback | `sanitizeHtml(html)` |
 | `escape-` | encodes the characters a target format gives a meaning to, so a text shows as written | the encoded text | `escapeHtml(text)` |
 | `report-` | hands a finding to the handler its caller gave, or to the log when there is none | nothing | `reportUnknownNode(node, reason, context)` |
+| `restore-` | puts back a state its caller saved before, such as a selection or a scroll position | nothing | `restoreSelection(saved)` |
+| `throw-` | raises an error, for a callback that must never return normally | never returns | `throwEditorError(error)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
 | `define-` | types a config or a registration where it is written | its input, unchanged | `defineConfig(config)` |
 
