@@ -28,8 +28,8 @@ there is no PR description. Write it for all three. When a changeset is owed and
 - The first paragraph is one sentence on one line and stands alone: the PR summary and the changelog's
   lead line.
 - Use only the groups that apply, in this order. A small change is the first sentence alone.
-- A change that asks something of the host goes under **Behaviour changes** with the code to write,
-  and is repeated in the README's `Upgrading` section for the latest such release.
+- A change that asks something of the host goes under **Behaviour changes** with the code to write.
+  The changelog is the one place a host reads it: the README holds no upgrade notes.
 - Name what the host meets: config keys, exports, routes, events, Admin labels in bold. Leave out
   internal files, functions, tables the host never touches, spec names and client names.
 - Say what happens, in the present tense: "The subscribers are opt-in", not "Made the subscribers

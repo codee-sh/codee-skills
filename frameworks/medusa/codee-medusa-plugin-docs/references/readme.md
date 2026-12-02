@@ -25,14 +25,11 @@ Leave out a section that has nothing to say; never reorder.
    When the plugin owns tables, `npx medusa db:migrate`. When the host must write something before the
    plugin does anything (a config, a model, a subscriber switched on), say so and link the page.
    End with one line sending the reader to the Documentation section.
-6. **Upgrading** - only for the latest release that asks something of the host: `## Upgrading from
-   <x.y>`, each required change as a bold lead and the code to write. Earlier ones are removed; the
-   `CHANGELOG.md` keeps them.
-7. **Documentation** - a list of links to every `docs/` page, in reading order, each with its title.
-8. **Exports** - every public entry point from `package.json` `exports`, one bullet each, with what a
+6. **Documentation** - a list of links to every `docs/` page, in reading order, each with its title.
+7. **Exports** - every public entry point from `package.json` `exports`, one bullet each, with what a
    host imports from it. An entry point that is not listed here is not public.
-9. **License** - the licence's name, matching `package.json` and `LICENSE`.
-10. **Author** - `Codee Team - [https://codee.dev](https://codee.dev)`.
+8. **License** - the licence's name, matching `package.json` and `LICENSE`.
+9. **Author** - `Codee Team - [https://codee.dev](https://codee.dev)`.
 
 ## Skeleton
 
@@ -100,6 +97,9 @@ Codee Team - [https://codee.dev](https://codee.dev)
 - Option references, field-by-field tables, recipes - a `docs/` page.
 - Local development, tests, the release process - `docs/development.md`, `docs/tests.md`,
   `CONTRIBUTING.md` and `SDLC.md`.
+- Upgrade notes, an `Upgrading` section included - the changeset, which becomes the release's
+  `CHANGELOG.md` section and its GitHub release (`codee-medusa-plugin-delivery`,
+  `references/changesets.md`).
 - Roadmaps and planned features - the specs, or nowhere public.
 - The name of any client or project the plugin was built for.
 - Badges and screenshots that go stale; one screenshot of the Admin is fine when it is kept current
