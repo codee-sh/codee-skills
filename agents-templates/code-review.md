@@ -22,17 +22,20 @@ The user names the scope, and the uncommitted changes are the default:
   files get the full review. The code around them is checked only for what the change does to it: every
   file that uses what the change altered, and the tests, docs pages and spec that describe the changed
   behavior.
-- **A spec**, a sub-spec or one of its phases. It is reviewed as a change, made of the code its steps
-  wrote, which the steps and their commits name.
+- **The code a spec built**, for a spec, a sub-spec or one of its phases. It is reviewed as a change,
+  made of the code the steps wrote, which the steps and their commits name.
 - **A domain**, such as rich text. The code that implements it, wherever it lives, gets the full review,
   with its tests, docs pages, active spec and lessons. Its spec names the code, and a search finds the
   rest. A file that only uses the domain is checked for how it uses it.
 - **Files or a folder.** Only those files.
 
+A review of the spec itself follows `codee-spec-writing` and the stack's spec review skill, not this file.
+
 ## Reviewing against a spec
 
-Specs live under `<the specs folder>`. When the code has a spec, the review checks the code twice and reports each
-check apart. The user may ask for one of them only.
+Specs live under `<the specs folder>`. The spec of the code is the one whose steps name its files,
+or the one its commits or branch name. When the code has a spec, the review checks the code twice and
+reports each check apart. The user may ask for one of them only.
 
 - **Against the spec.** For each step and acceptance criterion: whether the code does it, deviates from
   it or leaves it out, and what the code does that the spec does not ask for. A deviation the spec
@@ -65,7 +68,7 @@ short.
 
 ## The validation gate in review
 
-A review of a change or a spec is not complete until the gate in [SDLC.md](SDLC.md) has been run and its
+A review of a change or of the code a spec built is not complete until the gate in [SDLC.md](SDLC.md) has been run and its
 result reported. A review of a domain, files or a folder does not run it.
 
 ## Severity
