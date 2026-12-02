@@ -33,6 +33,17 @@ A step takes only the prefixes of [Step naming](#step-naming). The other verbs o
 - **A workflow's id string matches its file name.** `createWorkflow("sync-order-to-erp")`
   lives in `sync-order-to-erp.ts`. The id is what shows up in logs and the workflow engine,
   so a reader who sees one must be able to open the other.
+- **In a plugin, a workflow's and a step's id carries the plugin's name, and so do the file, the
+  export and its input and output types.** Medusa holds the ids of the app and of every plugin in one
+  namespace, and registering an id twice with different steps throws `Workflow with id "..." and step
+  definition already exists` at start; no import alias reaches it. `createWorkflow("update-cms-document")`
+  lives in `update-cms-document.ts` and exports `updateCmsDocumentWorkflow` with
+  `UpdateCmsDocumentWorkflowInput`. This is the first case that keeps a longer name under "A name
+  does not repeat its package" in `codee-ts-code-conventions` `references/function-and-file-names.md`;
+  the plugin's other names follow that rule.
+- **A name Medusa generates from a model keeps the model's name.** A `cms_version` model gives
+  `listCmsVersions` and `createCmsVersions` on the service, and the types around it keep `CmsVersion`.
+  Dropping the prefix would rename the table.
 
 ## Workflow naming
 
