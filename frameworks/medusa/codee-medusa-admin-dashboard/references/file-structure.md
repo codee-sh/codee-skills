@@ -1,8 +1,9 @@
 # File Structure
 
 Where a file goes in `src/admin`, and what it is called. The layout is the same in a Medusa
-application and in a plugin: Medusa reads `routes/`, `widgets/` and `i18n/` from the `src/admin` of
-the application and of every plugin alike, and everything else is the project's own convention.
+application and in a plugin: Medusa reads `routes/`, `widgets/`, `layouts/` and `i18n/` from the
+`src/admin` of the application and of every plugin alike, and everything else is the project's own
+convention.
 
 A project's `AGENTS.md` lists its own shared components; it does not restate this layout.
 
@@ -28,6 +29,7 @@ src/admin/
 │           ├── page.tsx                 /app/brands/:id
 │           └── @edit/page.tsx           route drawer over the detail page
 ├── widgets/brand-products.tsx           one widget per file
+├── layouts/brand-two-column-layout.tsx  one page layout per file, see "Routes"
 ├── brands/                              one feature folder per resource, named like its route
 │   ├── brand-list-table/
 │   │   ├── brand-list-table.tsx
@@ -73,6 +75,11 @@ with its parts inside?
   the form, `@edit/page.tsx` renders `RouteDrawer` - see `forms.md`.
 - **The route's label is plain text.** `defineRouteConfig` runs outside React, so it cannot call
   `useTranslation`; take the label from the translation file: `label: en.brands.label`.
+- **A layout's file only mounts its component, as a page does.** Medusa reads every file of `layouts/`
+  as a layout and needs its `config` (`defineLayoutConfig`) and its default export in that file, so the
+  folder takes no `index.ts` and no component folders. The file defines `config` and default-exports a
+  component imported from the feature folder, where it has a folder of its own:
+  `brands/brand-two-column-layout/`.
 
 ## Feature folders
 
