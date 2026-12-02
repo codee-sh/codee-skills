@@ -19,12 +19,17 @@ cases its framework brings; it does not restate these rules.
 
 - **Group by what the code is about, never by its kind.** `orders/`, `pricing/`, `media/` - not
   `checks/`, `builders/`, `helpers/` or a top-level `types/`. A reader looking for how an order is
-  priced opens one folder instead of guessing which kind of work answers the question.
+  priced opens one folder instead of guessing which kind of work answers the question. Inside a domain,
+  `types/` and `constants/` are the two folders named after a kind of declaration, as below.
 - **Constants and types have two scopes: the domain and the unit.** Ask what a declaration belongs to,
   never how many files read it today, so it has its place from the start and a second reader moves
   nothing.
-  - **The domain's** go to the domain folder's `constants.ts` and `types.ts`: a table of values, a
-    limit, a message, a flag of a format, the shape of the data the domain handles.
+  - **The domain's** go to the domain folder's `constants/` and `types/`: a table of values, a limit,
+    a message, a flag of a format, the shape of the data the domain handles. Each folder holds one file
+    per subject, named after it - `types/link-policy.ts`, `types/document-events.ts`,
+    `constants/format-bits.ts` - even when the domain has one subject. A subject is what a reader looks
+    up together: a config object with the types only it uses, an event with its payloads, the messages
+    of one check. The folders hold no `index.ts`: an import names the subject's file.
   - **A unit's own** stay in the unit's file, where a unit is a function, a component, a workflow or a
     step: its contract, such as a workflow's input and output or a component's props, and the parts of
     its algorithm, such as a mask built from other constants or the context its walk carries.
@@ -143,11 +148,12 @@ as a finding.
    helper in the `utils/` beside its owner or flat in a folder of only domain functions, in a subfolder
    only when it is part of a unit the rest reads as one? See [Folders by domain](#folders-by-domain) and
    [The narrowest owner](#the-narrowest-owner).
-3. **Name.** Is the file named after its export, a subfolder's entry after its main export, and no file
-   after a kind of code but `types.ts` and `constants.ts`? See `function-and-file-names.md`, "Files".
-4. **Scope.** Is each constant and type in its scope: the domain's in `constants.ts` or `types.ts`, a
-   unit's contract and algorithm parts in the unit's file, a table of components or functions in a file
-   of its own? See [Folders by domain](#folders-by-domain).
+3. **Name.** Is the file named after its export, a subfolder's entry after its main export, a file in
+   `types/` or `constants/` after its subject, and no file or folder after a kind of code but those two
+   folders? See `function-and-file-names.md`, "Files".
+4. **Scope.** Is each constant and type in its scope: the domain's in a subject's file of its folder's
+   `constants/` or `types/`, a unit's contract and algorithm parts in the unit's file, a table of
+   components or functions in a file of its own? See [Folders by domain](#folders-by-domain).
 5. **Subject.** Does the file hold one subject, and does a caller that runs several subjects side by
    side give each a file? See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
 6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of

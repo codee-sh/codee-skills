@@ -31,7 +31,7 @@ Load a reference before the work it covers:
 
 Each is stated in full in its reference; this list only points there.
 
-- Workflows group by domain: `src/workflows/<domain>/{steps,workflows,utils,types}/`.
+- Workflows group by domain: `src/workflows/<domain>/{steps,workflows,utils,types,constants}/`.
 - One `createStep` and one `createWorkflow` per file, the file named after the symbol, a workflow's id
   after its file.
 - Query and module services are called in steps only; a route, a middleware, a subscriber and a job

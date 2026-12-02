@@ -58,9 +58,9 @@ Folders and files are kebab-case. A component file exports the PascalCase compon
 `brand-list-table.tsx` exports `BrandListTable`, and its folder's `index.ts` re-exports it.
 
 **A component has a folder of its own,** named after it, holding `<name>.tsx`, `index.ts` and the parts
-only it uses: its smaller components as files beside it, its hooks, utils, constants and types. A
-component another component in the folder renders, with parts of its own, gets a subfolder of the same
-shape. Check every file you place with the Layout check of `codee-ts-code-conventions`
+only it uses: its smaller components as files beside it, its `hooks/`, `utils/`, `constants/` and
+`types/`. A component another component in the folder renders, with parts of its own, gets a subfolder
+of the same shape. Check every file you place with the Layout check of `codee-ts-code-conventions`
 `references/code-layout.md`, and add this question to it: does each component sit in its own folder,
 with its parts inside?
 

@@ -54,9 +54,12 @@ Testability is never a reason to extract: steps are tested through the `createSt
 Group by domain, not by kind:
 
 ```
-src/workflows/<domain>[/<sub-domain>]/{steps,workflows,utils,types}/<name>.ts
+src/workflows/<domain>[/<sub-domain>]/{steps,workflows,utils,types,constants}/<name>.ts
 ```
 
+- **The domain's types and constants go to `types/` and `constants/`, a file per subject** (see
+  `code-layout.md`, "Folders by domain"): a document's shape in `types/document.ts`, not beside the
+  step that returns it. A step's or a workflow's own input and output stay in its file.
 - **One `createStep` per file, one `createWorkflow` per file.** A file that defines two of either
   is splitting work the caller cannot name.
 - How a step's or a workflow's file is named: `step-and-workflow-names.md`, "File names and ids".
@@ -96,7 +99,7 @@ src/modules/<module-name>/
   service.ts                     the module service
   models/                        one file per data model, plus an index.ts barrel
   migrations/                    generated, never hand-written
-  types/ lib/ clients/ loaders/  as the module needs them
+  types/ constants/ lib/ clients/ loaders/  as the module needs them; types/ and constants/ a file per subject
 ```
 
 - The directory is kebab-case and the exported constant is `<NAME>_MODULE` in SCREAMING_SNAKE.
