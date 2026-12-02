@@ -68,6 +68,8 @@ publishes:
 - `corepack enable` and `corepack use yarn@4`, then `yarn install` after any dependency change;
 - `yarn dev` while developing, and stopping it before a publication;
 - `yarn test:db:generate` after a change to a test model;
+- the integration test cycle - `yarn test:db:up`, `yarn test:integration:http` or `:modules`,
+  `yarn test:db:down` - for which the agent names the test files and the commands;
 - creating the GitHub repository and the `origin` remote, and its settings in `references/github.md`,
   "Settings made by hand" - Actions allowed to create pull requests among them;
 - the first version by hand: `npm publish --access public --provenance=false` of the placeholder
@@ -75,8 +77,7 @@ publishes:
   `0.1.0` is merged;
 - merging the release PR, which publishes every later version.
 
-The agent may run the gate and the integration test cycle - `yarn test:db:up`, the tests,
-`yarn test:db:down` for a database it started.
+The agent runs the gate, unit tests included. It starts no database and runs no integration test.
 
 ## Output format
 

@@ -80,10 +80,10 @@ exports is a public contract other projects build on.
 | Unit tests | `yarn test:unit` |
 
 - HTTP and workflow integration tests run in the plugin, manually, when a step's verification asks for
-  them. The agent may run the whole cycle - `yarn test:db:up`, `yarn test:integration:http` or `:modules`,
-  then `yarn test:db:down` for a database it started itself, never for one it found running - and says
-  in its report that it did. `yarn test:db:generate` is the user's. How to run and extend them is in
-  [docs/tests.md](docs/tests.md).
+  them, and the user runs them. The agent runs none of `yarn test:db:up`, `yarn test:integration:http`,
+  `:modules`, `yarn test:db:down` or `yarn test:db:generate`; it names in its report the test files the
+  step needs and the commands. Unit tests stay the agent's routine check. How to run and extend them is
+  in [docs/tests.md](docs/tests.md).
 ```
 
 ## CODE_REVIEW.md

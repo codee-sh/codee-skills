@@ -251,8 +251,8 @@ yarn test:integration:modules   # src/modules/*/__tests__/**/*.integration.spec.
 yarn test:db:down               # stop it and drop its volume, freeing port 5432
 ```
 
-An agent may run the cycle on its own, except `yarn test:db:generate`, and stops only a database it
-started - see `AGENTS.md`, "Validation Commands".
+The user runs the cycle. An agent names the test files and the commands, and runs none of them - see
+`AGENTS.md`, "Validation Commands".
 
 `medusaIntegrationTestRunner` creates a database per run and drops it afterwards. It reaches Postgres
 through `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD`, which `integration-tests/setup.js` sets to the values of
