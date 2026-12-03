@@ -22,7 +22,7 @@ become its release notes, are `codee-medusa-plugin-delivery`.
 | Topic | Reference |
 |---|---|
 | `README.md`: its sections, their order, what stays out | `references/readme.md` |
-| `docs/`: one topic per file, names, links, moving text out of the README | `references/docs-folder.md` |
+| `docs/`: one topic per file, names, links, the API reference, what stays in Medusa's docs, moving text out of the README | `references/docs-folder.md` |
 | `package.json` name, description, keywords and links; npm, Medusa's directory, GitHub | `references/listing.md` |
 
 ## Voice and terms

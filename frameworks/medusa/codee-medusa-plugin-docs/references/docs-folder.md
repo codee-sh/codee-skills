@@ -13,6 +13,7 @@ topic none of them covers, named after the topic in kebab case.
 | `configuration.md` | Every plugin option: its key, type, default, and what it changes, with one full `medusa-config.ts` example. |
 | `admin.md` | What the Admin screens let an editor do, and how a host extends them (widgets, zones, routes). |
 | `translations.md` | The languages shipped, how a host overrides a text, and the namespace or key it overrides by. |
+| `store-api.md`, `admin-api.md` | The plugin's own routes under `/store` and `/admin`, one page per API, laid out as [An API reference](#an-api-reference) says. |
 | `tests.md` | How the plugin's tests run and where a new one goes. For contributors. |
 | `development.md` | Running the plugin linked into a project with `yarn dev` and yalc. For contributors. |
 | `contributing/<topic>.md` | A contributor's guide to extending the plugin itself, such as adding a template. |
@@ -36,6 +37,16 @@ when it has one, introduces the folder. A page and a folder of the same name (`g
   longer compiles is a bug.
 - Links are relative (`./configuration.md#subscribers`); an anchor is the heading's GitHub slug.
 - A rule is explained in one page and linked from the others, never copied.
+- **What Medusa documents stays in Medusa's docs.** Authentication, the publishable API key, `fields`,
+  pagination, the error format, the JS SDK, and Medusa's own modules and workflows get a link, not an
+  explanation: a link in the sentence, or a `[!NOTE]` that says what the reader finds behind it. The
+  page explains only what the plugin adds or changes, such as its routes, its defaults and limits, and
+  its messages.
+
+  ```markdown
+  > [!NOTE]
+  > The routes take Medusa's `fields`, `limit` and `offset`. [Select Fields and Relations](https://docs.medusajs.com/api/store#select-fields-and-relations) in Medusa's reference explains them.
+  ```
 
 ## How a section is laid out
 
@@ -64,6 +75,32 @@ code block holds what they look up.
 - **Code blocks** always name their language. Code from a file starts with a comment naming it,
   `// src/cms/config.ts`, and `// ...` marks what is left out.
 
+## An API reference
+
+A page of the plugin's routes follows Medusa's API reference (`https://docs.medusajs.com/api/store`), so
+a reader finds a route where Medusa's own docs taught them to look:
+
+1. **The opening** says what the routes are for and their prefix, such as `/store/cms`.
+2. **General sections**, only for what the plugin adds, each linking Medusa's section for the rest:
+   authentication, field selection, pagination, and the workflows behind the routes.
+3. **The routes, grouped by resource**, a `##` per resource. Each route has:
+   - a `###` title in words, such as `### List documents`, with the method and path under it in a code
+     span, such as `` `GET /store/cms/:collection` ``;
+   - one sentence on what it does, and the workflow it runs;
+   - **Path parameters**, **Query parameters** and **Request body**, each a bold label over a table,
+     left out when the route has none;
+   - **Responses**: the success answer and its shape, then each error status the route gives, with the
+     plugin's message;
+   - **Example**: a request and its answer, as code tabs: `JS SDK`, `cURL`, and `Result`.
+
+   The parts of a route are bold labels, not headings. A docs site builds its table of contents from
+   the headings, so it then lists the resources and the routes by their titles, and never a path or
+   the same five labels per route.
+4. **No general errors section.** Each route lists its own errors, and the error format links to
+   Medusa's docs.
+5. **The config that shapes a route** lives on the page of what it configures, such as a collection's
+   page, and the reference links to it.
+
 ## What a page may hold
 
 A page, and the README, is GitHub Markdown, with no front matter and no MDX: a docs site can be built
@@ -83,6 +120,20 @@ site.
   > [!WARNING]
   > Deleting a model deletes its entries.
   ```
+
+- **Code tabs** are code blocks in a row whose info string carries `tab="<label>"`, such as a request
+  in the JS SDK and in cURL, and its result. GitHub and npm show them one after another, and a Fumadocs
+  site, as mostrajs.com builds, shows them as tabs:
+
+  ````markdown
+  ```ts tab="JS SDK"
+  const { document } = await sdk.client.fetch("/store/cms/page/slug/about-us")
+  ```
+
+  ```json tab="Result"
+  { "document": { "id": "cntpage_01JD8Q0Z4V7K", "title": "About us" } }
+  ```
+  ````
 
 - **HTML** is limited to `a`, `br`, `details`, `div`, `img`, `kbd`, `p`, `picture`, `source`, `sub`,
   `summary`, `sup` and `video`, with quoted attribute values and no `class`, `id` or `style`, which
