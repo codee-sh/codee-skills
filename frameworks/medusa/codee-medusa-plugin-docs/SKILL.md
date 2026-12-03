@@ -22,7 +22,7 @@ become its release notes, are `codee-medusa-plugin-delivery`.
 | Topic | Reference |
 |---|---|
 | `README.md`: its sections, their order, what stays out | `references/readme.md` |
-| `docs/`: one topic per file, names, links, the API reference, what stays in Medusa's docs, moving text out of the README | `references/docs-folder.md` |
+| `docs/`: one topic per file, names, links, section layout and headings, the API reference, what stays in Medusa's docs, splitting the README | `references/docs-folder.md` |
 | `package.json` name, description, keywords and links; npm, Medusa's directory, GitHub | `references/listing.md` |
 
 ## Voice and terms
@@ -30,7 +30,8 @@ become its release notes, are `codee-medusa-plugin-delivery`.
 The prose follows `codee-technical-writing` for its voice and `codee-writing-style` for its sentences. What a plugin's docs add to them:
 
 - **The reader** is a developer adding the plugin to a Medusa project. Write as a colleague who knows
-  the plugin well.
+  the plugin well. A page of `docs/user-guide/` is for an editor instead, who uses the Admin and never
+  sees the config.
 - **The plugin is "the plugin"**, and the app it runs in is "your project". No client or project name
   appears.
 - **The product's terms**, one name each: the Admin, the Store API, a collection, a document, a field,
@@ -52,8 +53,9 @@ The prose follows `codee-technical-writing` for its voice and `codee-writing-sty
 4. **Move before you rewrite.** Text that changes place moves word for word in its own commit, and
    is edited after, so the diff of the move is reviewable.
 5. **Check**: every relative link and anchor resolves, each code example matches the current exports
-   and config types, every image, video, aside and HTML tag is one `references/docs-folder.md`, "What a
-   page may hold", allows, and the README still follows `references/readme.md`.
+   and config types, every image, video, aside and HTML tag is one `references/docs-folder.md`,
+   "Allowed elements", allows, every heading follows its "Headings", and the README still follows
+   `references/readme.md`.
 
 ## Output format
 
