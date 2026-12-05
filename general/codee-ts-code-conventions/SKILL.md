@@ -107,6 +107,10 @@ Name a React component's props type `<Component>Props` - `ReviewCardProps` for
 `ReviewCard` - even when it is local to the file. A file with several bare
 `Props` types cannot be searched, and the name says whose props they are.
 
+An Astro component keeps the name `Props`, as `interface Props` or `type Props`
+in its frontmatter: Astro types `Astro.props`, and the props a caller passes,
+by that name alone. The file's name already says whose props they are.
+
 ## Related Skills
 
 | When you are also... | Load |
