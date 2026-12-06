@@ -58,6 +58,7 @@ file name.
 | `sanitize-` | makes a value safe to output, dropping what is unsafe | the safe value, or a fallback | `sanitizeHtml(html)` |
 | `escape-` | encodes the characters a target format gives a meaning to, so a text shows as written | the encoded text | `escapeHtml(text)` |
 | `report-` | hands a finding to the handler its caller gave, or to the log when there is none | nothing | `reportUnknownNode(node, reason, context)` |
+| `wait-` | in technical code, holds its caller until a state outside the code is reached, such as a page's fonts loaded and its images decoded, and changes nothing | nothing; throws when a wait with a limit runs out | `waitForPageAssets(page)` |
 | `restore-` | puts back a state its caller saved before, such as a selection or a scroll position | nothing | `restoreSelection(saved)` |
 | `throw-` | raises an error, for a callback that must never return normally | never returns | `throwEditorError(error)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
@@ -88,6 +89,9 @@ table names the project's own functions.
 - **`pick-` or `map-`:** `pick-` keeps items as they are and drops the rest; `map-` turns each one.
 - **`add-` or `push-`:** both extend what the caller holds; `add-` returns something - the entry, or
   the extended value - and `push-` returns nothing.
+- **`wait-` or `prepare-`:** `prepare-` shapes a value its caller reads next. `wait-` changes nothing
+  and returns once something outside the code is ready, such as a page in a browser. A function that
+  also changes that thing, such as scrolling the page first, is a `prepare-`.
 - **`add-` / `push-` or `build-`:** `add-` and `push-` extend what their caller already holds - a list
   of calls being gathered, a schema being refined; `build-` starts from nothing. Both touch memory
   only: a function that writes to a database or a file is no plain function.
