@@ -300,7 +300,7 @@ export const brandFields = (t: TFunction): FieldConfig[] => [
 
 - **Data in a section is not edited in place.** Open the edit form from a button in the section
   header, or from an `ActionMenu` (`@medusajs/dashboard/components`) when the section has more than
-  one action - never a hand-built `DropdownMenu`.
+  one action, not a hand-built `DropdownMenu` (the exception is in `components.md`).
 - **2 to 10 fixed options:** `Select` (or a `"select"` field). Larger sets (products, categories,
   regions): a `Combobox` with `useComboboxData`, or a `DataTable` in a modal - `StackedFocusModal`
   inside a route modal, `FocusModal` in a widget - see `table-selection.md`.

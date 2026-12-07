@@ -78,7 +78,7 @@ container to pick.
 
 | Need | Use | Import from | How / when | Pitfall |
 |---|---|---|---|---|
-| "..." menu on a row or section | `ActionMenu` | `dashboard/components` | `groups: [{ actions: [{ icon, label, onClick \| to, disabled, disabledTooltip }] }]` | Do not rebuild it from `DropdownMenu` |
+| "..." menu on a row or section | `ActionMenu` | `dashboard/components` | `groups: [{ actions: [{ icon, label, onClick \| to, disabled, disabledTooltip }] }]` | Do not rebuild it from `DropdownMenu`, unless the menu must show above a `fixed` layer with a `z-index`, or must decide where the focus goes when it closes: `ActionMenu` hands its content no `className` and no `onCloseAutoFocus` |
 | Tooltip only under a condition | `ConditionalTooltip` | `dashboard/components` | `showTooltip`, `content` | - |
 | Toast | `toast` | `@medusajs/ui` | Policy: "Error Toasts" in `display-patterns.md` | - |
 | Loading indicator | `Spinner` | `@medusajs/icons` | `className="animate-spin"` | Not in `@medusajs/ui` |
