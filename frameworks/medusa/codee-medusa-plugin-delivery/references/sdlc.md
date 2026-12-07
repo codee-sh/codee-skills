@@ -89,7 +89,7 @@ Any non-zero exit fails the gate and blocks the commit. A linked project sees a 
 `yarn dev`; `yarn build` runs only in the release workflow.
 
 **Integration tests are manual.** They run in the plugin against its test app and a Docker Postgres - see
-[docs/tests.md](docs/tests.md) - when the risk is real, and the report says so.
+[CONTRIBUTING.md](CONTRIBUTING.md#testing-the-plugin) - when the risk is real, and the report says so.
 
 ## Release
 

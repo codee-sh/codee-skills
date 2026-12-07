@@ -29,7 +29,7 @@ when it wants that pipeline, and that skill never overwrites the `SDLC.md` writt
 | Yarn 4, Changesets, the PR script, `package.json` (`files`, `publishConfig`), `CONTRIBUTING.md`, leaving the earlier process | `references/release-tooling.md` |
 | `.github`: CI, PR labels, the PR template, the release workflow; the GitHub and npm settings made by hand | `references/github.md` |
 | A changeset's text, and one changeset for a release | `references/changesets.md` |
-| The test app, a test module, migrations, `docs/tests.md` | `references/integration-tests.md` |
+| The test app, a test module, migrations, the tests section of `CONTRIBUTING.md` | `references/integration-tests.md` |
 
 What the plugin says - its README, `docs/`, its name, description and keywords, and the GitHub texts -
 is `codee-medusa-plugin-docs`. A changeset's text belongs here: it is the release note.
@@ -53,7 +53,7 @@ is `codee-medusa-plugin-docs`. A changeset's text belongs here: it is the releas
 6. **Integration tests**: follow `references/integration-tests.md`. A plugin that owns no models gets a
    test module; the user generates its migrations.
 7. **Documents**: `SDLC.md` from `references/sdlc.md`, the blocks of `references/agents-rules.md` merged
-   into `AGENTS.md` and `CODE_REVIEW.md`, `CONTRIBUTING.md`, `docs/tests.md`. When
+   into `AGENTS.md` and `CODE_REVIEW.md`, and `CONTRIBUTING.md` from `references/release-tooling.md`. When
    `.ai/agentic.config.json` is missing, write one with only `validation` (the gate commands) and
    `lessons` (path, index, `modulesFrom`, areas, topics), which `codee-lessons` reads.
 8. **Validate**: the gate, `bash -n` on each script, a YAML parse of each workflow, and the build check

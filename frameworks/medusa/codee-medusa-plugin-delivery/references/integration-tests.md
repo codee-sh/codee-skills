@@ -221,69 +221,60 @@ export const createAdminHeaders = async (container: MedusaContainer) => {
 }
 ```
 
-### `docs/tests.md`
+### The tests section of `CONTRIBUTING.md`
 
-The user-facing guide. Keep the sentence inside the `TEST MODULE` comment only when the plugin has a test module, and remove the comment markers.
+It goes into the `CONTRIBUTING.md` of `release-tooling.md`. Its reader is a person, so it says nothing
+about agents: what an agent runs is in `AGENTS.md`. Keep the sentence inside the `TEST MODULE` comment only
+when the plugin has a test module, and remove the comment markers.
 
 ````markdown
-# Tests
+## Testing the plugin
 
-How the plugin's tests run, and where a new one goes. Which test a change owes is decided by the
-`codee-medusa-testing` skill.
+This section covers how the plugin's tests run and where a new test goes.
 
-## Unit tests
+### Unit tests
 
 ```bash
 yarn test:unit
 ```
 
-Colocated as `src/**/__tests__/<name>.unit.spec.ts`. They need no database.
+Unit tests sit next to the code they test, as `src/**/__tests__/<name>.unit.spec.ts`. They need no database.
 
-## Integration tests
+### Integration tests
 
-They boot a Medusa app with a real Postgres, so they run manually, when the risk is real. One cycle:
+Integration tests boot a Medusa app with a real Postgres, so they run manually, and only when the risk is real. One cycle looks like this:
 
 ```bash
 yarn test:db:up                 # Postgres 16 in Docker on localhost:5432
-yarn test:db:generate           # only after a change to a test model - the user runs it
+yarn test:db:generate           # only after a change to a model
 yarn test:integration:http      # integration-tests/http/**/*.spec.ts
 yarn test:integration:modules   # src/modules/*/__tests__/**/*.integration.spec.ts
 yarn test:db:down               # stop it and drop its volume, freeing port 5432
 ```
 
-The user runs the cycle. An agent names the test files and the commands, and runs none of them - see
-`AGENTS.md`, "Validation Commands".
+Run the cycle by hand. CI runs the unit tests only.
 
-`medusaIntegrationTestRunner` creates a database per run and drops it afterwards. It reaches Postgres
-through `DB_HOST`, `DB_USERNAME` and `DB_PASSWORD`, which `integration-tests/setup.js` sets to the values of
-`docker-compose.test.yml` unless the environment or a `.env.test` file says otherwise. The runner always
-connects on port `5432`, so stop any other Postgres listening there.
+`medusaIntegrationTestRunner` creates a database per run and drops it afterwards. It reaches Postgres through `DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD`. `integration-tests/setup.js` sets them to the values in `docker-compose.test.yml`, unless the environment or a `.env.test` file sets other values. The runner always connects on port `5432`, so stop any other Postgres listening there.
 
-### The test app
+#### Test app
 
-The app is `medusa-config.ts` in the plugin's root. It loads the plugin's own `src` and its modules<!--
-TEST MODULE: keep the rest of this sentence when the plugin has one -->, and a test module in
-`integration-tests/modules/<test-module-name>/` that plays a project's module<!-- END -->. None of it is in
-the published package; `tsconfig.json` keeps both out of the build.
+The test app is the `medusa-config.ts` in the plugin's root. It loads the plugin's own `src` and its modules. <!-- TEST MODULE -->It also loads a test module in `integration-tests/modules/<test-module-name>/`, which stands in for a project's module.<!-- END --> None of it is in the published package, because `tsconfig.json` keeps it out of the build.
 
-### Migrations
+#### Test migrations
 
-`medusaIntegrationTestRunner` creates the tables through the modules' migrations. The user generates them,
-from the plugin's root, with the test database up:
+`medusaIntegrationTestRunner` creates the tables by running the modules' migrations. Generate them in the plugin's root while the test database is up:
 
 ```bash
 yarn test:db:generate
 ```
 
-`db:generate` checks the connection before it diffs the models against the snapshot, and the test app has
-no `databaseUrl`, so the script points it at the Docker Postgres. It writes nothing to the database.
-Regenerate after any change to a model, and commit the migration together with its `.snapshot-*.json`.
+`db:generate` checks the database connection before it diffs the models against the snapshot. The test app has no `databaseUrl`, so the script points `db:generate` at the Docker Postgres. The command writes nothing to the database.
 
-### Writing one
+Regenerate the migrations after any change to a model. Commit the new migration together with its `.snapshot-*.json`.
 
-- An HTTP test goes to `integration-tests/http/<area>/<name>.spec.ts`; a workflow test sits next to the
-  route that runs it, or in its own file there.
-- `createAdminHeaders(container)` from `integration-tests/utils/admin.ts` signs an admin token for
-  `/admin` routes.
-- Each file sets `jest.setTimeout(60 * 1000)` and says in its JSDoc that it is a manual run.
+#### Writing an integration test
+
+- An HTTP test goes in `integration-tests/http/<area>/<name>.spec.ts`. A workflow test goes in the file of the route that runs the workflow, or in a file of its own in that folder.
+- `createAdminHeaders(container)` from `integration-tests/utils/admin.ts` signs an admin token for `/admin` routes.
+- Each file sets `jest.setTimeout(60 * 1000)` and states in its JSDoc that it runs manually.
 ````

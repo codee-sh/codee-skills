@@ -1,7 +1,7 @@
 # Release tooling
 
 The files that make a plugin a package: Yarn 4, Changesets, the PR script, the package's publication
-fields and the contributor pointer. The release itself runs in `.github/workflows/release.yml`
+fields and the contributor's guide. The release itself runs in `.github/workflows/release.yml`
 (`github.md`). Write each file at the path in its heading. A file that already exists is compared and
 merged, never replaced wholesale.
 
@@ -195,17 +195,112 @@ gh pr create \
 
 ### `CONTRIBUTING.md`
 
-```markdown
+Everything a contributor needs is in this file, at the repository's root, and none of it in `docs/`, which
+is for the people who use the plugin.
+
+- **Testing the plugin** takes its text from `integration-tests.md`, "The tests section of
+  `CONTRIBUTING.md`".
+- **The `dedupe` step** stays only when the plugin has an Admin.
+- **A trap of this plugin's own**, such as an entry point that Vite pre-bundles, joins the list under
+  `yarn dev`.
+- **A guide too long for a section**, such as how to add a template, is `contributing/<topic>.md` beside
+  this file, linked from the list at its top and from nowhere in the README or `docs/`.
+- **In a monorepo** the file stays at the root. The sections on running and testing repeat per package and
+  carry its name, such as `Testing the CMS`, and each command says which folder it runs in. The links to
+  `#testing-the-plugin` in `AGENTS.md` and `SDLC.md` follow the heading.
+- **A plugin that has `docs/development.md`, `docs/tests.md` or `docs/contributing/`** moves their text
+  here, deletes the pages, and removes their links from the README.
+
+````markdown
 # Contributing
 
 - [SDLC.md](SDLC.md) - how a change goes from an idea to a release: specs, branches, changesets, the
   validation gate and the release.
 - [CODE_REVIEW.md](CODE_REVIEW.md) - what a review checks and how severe a finding is.
 - [AGENTS.md](AGENTS.md) - the rules AI agents follow here, the plugin's public contract among them.
-- [docs/development.md](docs/development.md) - running the plugin linked into a Medusa project with
-  `yarn dev` and yalc.
-- [docs/tests.md](docs/tests.md) - how the tests run and where a new one goes.
+
+## Running the plugin in a Medusa project
+
+This section shows how to run the plugin linked into a Medusa project while you change it.
+
+### Requirements
+
+- Node.js `<from engines>`
+- Yarn 4, through Corepack: `corepack enable`
+- A Medusa v2 project to link the plugin into
+
+### Linking
+
+> [!NOTE]
+> [Create a Plugin](https://docs.medusajs.com/learn/fundamentals/plugins/create) in Medusa's docs explains `plugin:publish`, `plugin:develop`, and `plugin:add`, which link a plugin through yalc.
+
+In the plugin:
+
+```bash
+yarn install
+npx medusa plugin:publish   # once, to the local yalc registry
+yarn dev                    # recompiles and pushes on every change
 ```
+
+In the project, once:
+
+```bash
+npx medusa plugin:add <package-name>
+```
+
+Register the plugin in the project's `medusa-config.ts`, as [Basic setup](README.md#basic-setup) shows.
+
+In the same file, add the packages that the dashboard and the plugin's Admin share to the Admin's `dedupe`:
+
+```ts
+// medusa-config.ts
+module.exports = defineConfig({
+  // ...projectConfig, modules, plugins
+  admin: {
+    vite: () => ({
+      resolve: {
+        dedupe: [
+          "@medusajs/dashboard",
+          "@medusajs/ui",
+          "@tanstack/react-query",
+          "react-router-dom",
+          "react-i18next",
+        ],
+      },
+    }),
+  },
+})
+```
+
+Without the list, the project's Admin can load a second copy of the dashboard from the plugin's `node_modules`. It then fails with `useExtension must be used within a ExtensionProvider`. A plugin installed from npm does not need the list.
+
+Then start the project with `medusa develop`.
+
+### `yarn dev`
+
+`yarn dev` runs `medusa plugin:develop`. On every change, it compiles the backend into `.medusa/server` and pushes the result to the linked project, which restarts on its own. The project serves the plugin's Admin straight from `src/admin`, so you see an Admin change when you reload the page.
+
+- Do not run `yarn build` while `yarn dev` runs. `yarn build` replaces `.medusa/server` and cuts the link to the Admin source until you start `yarn dev` again.
+- `yarn dev` writes no type declarations. When the project's typecheck must see a changed type, run `npx tsc -p tsconfig.json --emitDeclarationOnly`, then `npx yalc publish --push --no-scripts`.
+
+## Testing the plugin
+
+<The tests section, from `integration-tests.md`.>
+
+## Pull requests
+
+Run the validation gate, as [SDLC.md](SDLC.md) lists it:
+
+```bash
+yarn lint
+yarn typecheck
+yarn typecheck:admin
+yarn format:check
+yarn test:unit
+```
+
+When a project would notice your change, add a changeset with `yarn changeset`.
+````
 
 ## Leaving the earlier process
 

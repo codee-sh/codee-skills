@@ -95,8 +95,7 @@ Codee Team - [https://codee.dev](https://codee.dev)
 ## What stays out
 
 - Option references, field-by-field tables, recipes - a `docs/` page.
-- Local development, tests, the release process - `docs/development.md`, `docs/tests.md`,
-  `CONTRIBUTING.md` and `SDLC.md`.
+- Local development and tests - `CONTRIBUTING.md`. The release process - `SDLC.md`.
 - Upgrade notes, an `Upgrading` section included - the changeset, which becomes the release's
   `CHANGELOG.md` section and its GitHub release (`codee-medusa-plugin-delivery`,
   `references/changesets.md`).

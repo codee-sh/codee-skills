@@ -15,16 +15,14 @@ topic none of them covers, named after the topic in kebab case.
 | `translations.md` | The languages shipped, how a host overrides a text, and the namespace or key it overrides by. |
 | `user-guide/` | A guide for the people who use the plugin's Admin screens: what they click and what it does, in the imperative, each label in bold as the Admin shows it, and no config. A docs site shows it as a tab of its own, as Medusa keeps its User Guide apart from its developer docs. A developer page says what the Admin shows for a config, and links the guide for the clicks. |
 | `store-api.md`, `admin-api.md` | The plugin's own routes under `/store` and `/admin`, one page per API, laid out as [API reference](#api-reference) says. |
-| `tests.md` | How the plugin's tests run and where a new one goes. For contributors. |
-| `development.md` | Running the plugin linked into a project with `yarn dev` and yalc. For contributors. |
-| `contributing/<topic>.md` | A contributor's guide to extending the plugin itself, such as adding a template. |
 | `images/` | Screenshots and other images the pages show. |
 | `media/` | Videos the pages show. |
 
-Contributor pages (`tests.md`, `development.md`, `contributing/`) are linked from `CONTRIBUTING.md` as
-well as from the README's Documentation list.
+**Nothing for contributors goes in `docs/`.** Its readers use the plugin, and a docs site publishes every
+page. How to run the plugin from its source, test it, or extend its code is in `CONTRIBUTING.md` at the
+repository's root, whose template is in `codee-medusa-plugin-delivery`, `references/release-tooling.md`.
 
-A folder of pages, such as `contributing/` or `guides/`, groups the pages of one theme. Its `index.md`,
+A folder of pages, such as `user-guide/` or `guides/`, groups the pages of one theme. Its `index.md`,
 when it has one, introduces the folder. A page and a folder of the same name (`guides.md` beside
 `guides/`) never both exist.
 

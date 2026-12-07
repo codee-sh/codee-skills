@@ -83,7 +83,7 @@ exports is a public contract other projects build on.
   them, and the user runs them. The agent runs none of `yarn test:db:up`, `yarn test:integration:http`,
   `:modules`, `yarn test:db:down` or `yarn test:db:generate`; it names in its report the test files the
   step needs and the commands. Unit tests stay the agent's routine check. How to run and extend them is
-  in [docs/tests.md](docs/tests.md).
+  in [CONTRIBUTING.md](CONTRIBUTING.md#testing-the-plugin).
 ```
 
 ## CODE_REVIEW.md
