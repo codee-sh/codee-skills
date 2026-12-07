@@ -52,6 +52,7 @@ file name.
 | `pick-` | copies a value keeping only the keys or items it is told to keep | the copy | `pickKeys(row, keys)` |
 | `add-` | puts an item into a collection, or a rule onto a schema, that its caller holds in memory - or finds the item already there | the entry it added or found, or the value it extended | `addCall(calls, key, open)`, `addFieldRules(schema, fields)` |
 | `push-` | puts an item into a list, a map or an object its caller holds in memory | nothing | `pushRow(calls, key, row)`, `pushError(errors, path, message)` |
+| `apply-` | writes a value into an object with a state of its own that its caller holds, such as an editor or a form, through that object's API | nothing | `applyMarkdown(editor, markdown, features, tag)` |
 | `split-` | divides one value into named parts | the parts | `splitAddress(address)` |
 | `format-` / `parse-` | turns a value into text / text back into the value; a pair is the reverse of each other | the text / the value | `formatPrice(amount)`, `parsePrice(text)` |
 | `normalize-` | brings a value to its canonical form | a value of the same kind | `normalizeEmail(email)` |
@@ -89,6 +90,10 @@ table names the project's own functions.
 - **`pick-` or `map-`:** `pick-` keeps items as they are and drops the rest; `map-` turns each one.
 - **`add-` or `push-`:** both extend what the caller holds; `add-` returns something - the entry, or
   the extended value - and `push-` returns nothing.
+- **`apply-` or `push-` / `add-`:** `push-` and `add-` extend a plain collection in memory; `apply-`
+  changes an object that keeps its own state and is changed only through its API, such as a rich text
+  editor's document or a form's values. A function that only reads such an object takes the verb of what
+  it returns, such as `format-` for its content as text.
 - **`wait-` or `prepare-`:** `prepare-` shapes a value its caller reads next. `wait-` changes nothing
   and returns once something outside the code is ready, such as a page in a browser. A function that
   also changes that thing, such as scrolling the page first, is a `prepare-`.
