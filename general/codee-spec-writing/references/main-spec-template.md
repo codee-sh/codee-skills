@@ -7,6 +7,7 @@ Use this template for the stable source of truth of one module or initiative. Ke
 
 **Date:** YYYY-MM-DD
 **Status:** review | active | decided | done
+**Task:** {optional: the id of the task that tracks this spec, such as ABC-12}
 **Area:** backend | frontend | integration | device | tooling | cross-cutting
 
 > Folder: `.ai/specs/{module-name}/`

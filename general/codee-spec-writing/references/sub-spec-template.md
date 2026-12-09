@@ -7,6 +7,7 @@ Use this template for one independently deliverable capability inside a module f
 
 **Date:** YYYY-MM-DD
 **Status:** draft | review | active | blocked | done | dropped
+**Task:** {optional: the id of the task that tracks this spec, such as ABC-12}
 **Area:** backend | frontend | integration | device | tooling | cross-cutting
 **Related:** [main-spec](./YYYY-MM-DD-main-spec.md), {the main spec's decisions it relies on, such as D3}
 

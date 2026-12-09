@@ -170,6 +170,7 @@ Approval requires no Critical, High, or unresolved Medium findings. Low findings
 - When a sub-spec closes, prune the main spec in the same change: shorten every decision whose detail the sub-spec carries, give the sub-spec a one-line Ended entry, and remove it from Implementation Order.
 - Before closing a spec or module, make sure nothing in it depends on a working note: what it relies on is recorded in the spec, and the note is trimmed or deleted.
 - Close a spec in the pull request that finishes its work, before that pull request merges. Its status, the move to `ended/`, the main spec's pruning and the links to its new place go in that pull request, not in a commit or a pull request of their own. Where a closed spec goes follows the repository's lifecycle rules.
+- When a spec with a `**Task:**` line is created, starts implementation, or is closed, follow what the repository's AGENTS.md says for its task.
 - Do not edit production code while the task is specifically spec writing or review.
 
 ## Required Formats
@@ -217,6 +218,10 @@ The `**Status:**` line of a spec's header holds exactly one word from its list a
 - A main spec: `review`, `active`, `decided`, `done`.
 
 When a spec closes, its status becomes `done` or `dropped`. The date and any note go to its Short Changelog.
+
+### Header task
+
+The optional `**Task:**` line holds one task id and nothing after it. The skill names no tool that tracks tasks or reads the line: a repository that uses one says so in its AGENTS.md. Leave the line out when it names none. A spec keeps the line when it moves, and a closed spec is never edited to add it.
 
 ### Short Tracker status
 
