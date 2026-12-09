@@ -116,6 +116,7 @@ Use this template for one independently deliverable capability inside a module f
    - **Areas:** `{paths, modules, or contracts}`
    - **Changes:** {specific work without unresolved design choices}
    - **Verification:** {test layer, command, assertion, or inspection}
+   - **Verified:** {only once the step is verified: what passed, who checked it, and the date, such as "unit tests pass; the walkthrough in the host passes (user, 2026-12-03)"}
 
 2. **P1.2 - {Testable step title}**
    - **Outcome:** {concrete behavior/artifact}

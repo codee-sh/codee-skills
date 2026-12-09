@@ -73,6 +73,8 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] Short Tracker points to the current phase/step and material remaining gates without duplicating the full plan.
 - [ ] `done` means implemented and verified in code.
 - [ ] At most one tracker item is `in_progress`.
+- [ ] Every tracker entry starts with its state and the phase or step, and has no date or attribution.
+- [ ] Every verified step has its `Verified` line, and no other step has one.
 - [ ] Every `blocked` item names the concrete blocker.
 - [ ] Changelog entries take one line each and record a change of decision, scope, or boundary, not the writing, review, or close of a sub-spec.
 - [ ] A closed sub-spec's decisions were shortened in the main spec, in the same change.

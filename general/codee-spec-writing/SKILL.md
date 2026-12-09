@@ -220,15 +220,28 @@ When a spec closes, its status becomes `done` or `dropped`. The date and any not
 
 ### Short Tracker status
 
-A Short Tracker entry takes one of `pending`, `in_progress`, `blocked`, `done`, and `dropped`.
+A Short Tracker entry takes one of `pending`, `in_progress`, `blocked`, `deferred`, `done`, and `dropped`.
 
 - `done` means implemented and verified in the codebase, not merely specified.
 - `in_progress` identifies the one currently active item when work is underway.
 - `blocked` states the concrete unresolved dependency.
+- `deferred` means put aside by the user's decision: it is not the next step, and nothing waits for it.
 - Keep only current phase/step pointers and material remaining work in Short Tracker.
 - Do not copy every implementation step into Short Tracker.
 - Do not use changelog entries as execution status.
 - A changelog entry is one line. Writing, reviewing, or closing a sub-spec is not a main spec changelog entry: the Active and Ended lists record it.
+
+The tracker says where the work is and what comes next. It holds no history:
+
+- An entry starts with its state, then the phase or step, then the next action. Tools read the start of an entry as the next step.
+- An entry has no date and no attribution, such as `(user, 2026-11-29)`. Who decided and when goes to the decision. How and when a step was verified goes to the step's `Verified` line.
+- Finished work is one `done` entry that names the phases and steps, not a log of what was done.
+
+```md
+- `done` - Phases 1 and 2, and 3a to 3d
+- `in_progress` - Phase 3 / 3e: images from the media library
+- `deferred` - 1e, 3f, 3g
+```
 
 ## Hard Rules
 
