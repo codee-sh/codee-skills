@@ -67,6 +67,10 @@ with the branch's first commit subject - a conventional commit - and with `.ai/p
 `codee-generate-pr-description` as its body when it exists. The template in
 `.github/PULL_REQUEST_TEMPLATE.md` asks for What, Why, How and Testing.
 
+The PR's title names what the branch delivers, the feature or the fix, never a spec, a sub-spec, a phase
+or a spec's close: a spec closes inside the PR of its work. The branch's first commit subject becomes the
+title, so it follows the same rule. A `docs/` PR that changes specs alone names the change it makes to them.
+
 A user-facing change carries a changeset (`yarn changeset`), whose text becomes the release note: the
 version bump follows "Plugin Contract" in [AGENTS.md](AGENTS.md), and a breaking change also says so in its
 commit message. A change to tooling or process (`chore/`) needs none.

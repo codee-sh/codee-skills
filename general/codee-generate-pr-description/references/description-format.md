@@ -51,6 +51,10 @@ For example:
 ## Writing Rules
 
 - Describe outcomes rather than listing changed files.
+- Say little about specs: at most one line that links the spec the change
+  implements, in the section that asks why, and often none. Leave out a
+  spec's phases, step numbers, tracker state and lifecycle, such as a spec
+  written, reviewed or closed.
 - Consolidate related changes into one bullet.
 - Use changed Changesets as the primary source for user-facing changes when
   the repository uses Changesets.
