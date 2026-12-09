@@ -6,7 +6,7 @@ Use this template for the stable source of truth of one module or initiative. Ke
 # {Module / Initiative Title}
 
 **Date:** YYYY-MM-DD
-**Status:** review | active | decided
+**Status:** review | active | decided | done
 **Area:** backend | frontend | integration | device | tooling | cross-cutting
 
 > Folder: `.ai/specs/{module-name}/`

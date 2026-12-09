@@ -6,7 +6,7 @@ Use this template for one independently deliverable capability inside a module f
 # {Focused Change Title}
 
 **Date:** YYYY-MM-DD
-**Status:** review | active
+**Status:** draft | review | active | blocked | done | dropped
 **Area:** backend | frontend | integration | device | tooling | cross-cutting
 **Related:** [main-spec](./YYYY-MM-DD-main-spec.md), {the main spec's decisions it relies on, such as D3}
 
@@ -135,6 +135,12 @@ Use this template for one independently deliverable capability inside a module f
 
 - `pending` - Phase 1 / P1.1: {current next action}
 - `pending` - Phase 1 exit gate
+
+## Short Changelog
+
+> One line per entry, such as the close with its date and note.
+
+- YYYY-MM-DD - {a decision, a scope change, or the close}
 ```
 
 Remove Open Questions before approval. Use as many phases and steps as the capability needs; do not preserve placeholder phases or inapplicable sections.

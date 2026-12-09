@@ -69,6 +69,7 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 
 ## Status and Lifecycle
 
+- [ ] The header's `**Status:**` holds one word from its list and nothing after it.
 - [ ] Short Tracker points to the current phase/step and material remaining gates without duplicating the full plan.
 - [ ] `done` means implemented and verified in code.
 - [ ] At most one tracker item is `in_progress`.

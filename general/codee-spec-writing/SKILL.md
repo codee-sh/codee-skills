@@ -209,7 +209,18 @@ Use [references/main-spec-template.md](references/main-spec-template.md) for mai
 
 ## Tracker and Status Rules
 
-Allowed statuses are `pending`, `in_progress`, `blocked`, `done`, and `dropped`.
+### Header status
+
+The `**Status:**` line of a spec's header holds exactly one word from its list and nothing after it: no date, no note, no punctuation. Tools read the line as one word.
+
+- A sub-spec: `draft`, `review`, `active`, `blocked`, `done`, `dropped`.
+- A main spec: `review`, `active`, `decided`, `done`.
+
+When a spec closes, its status becomes `done` or `dropped`. The date and any note go to its Short Changelog.
+
+### Short Tracker status
+
+A Short Tracker entry takes one of `pending`, `in_progress`, `blocked`, `done`, and `dropped`.
 
 - `done` means implemented and verified in the codebase, not merely specified.
 - `in_progress` identifies the one currently active item when work is underway.
