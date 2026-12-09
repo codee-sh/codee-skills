@@ -20,13 +20,21 @@ Do not treat ordinary permission to write a spec as permission to enter autonomo
 
 ### Main spec
 
-One stable source of truth per module or initiative. It owns boundaries, shared architecture, cross-cutting contracts, references, active sub-specs, and their dependency order. It does not duplicate execution detail from sub-specs.
+A small map of one module or initiative. It holds what stays true and needed when every current sub-spec is closed: purpose, scope, shared decisions and cross-cutting contracts, architecture at the level of its parts, references, the lists of active and ended sub-specs, their dependency order, shared risks, and status. It holds no contract detail of one sub-spec, no phases or steps, no rejected variants of a sub-spec's decision, and no history of how a decision changed.
 
 ### Sub-spec
 
-One independently deliverable capability or coherent implementation slice. It owns detailed behavior, affected code, contracts, failure scenarios, acceptance criteria, phases, steps, and active execution state.
+One independently deliverable capability or coherent implementation slice. It owns detailed behavior, affected code, contracts, failure scenarios, acceptance criteria, phases, steps, and active execution state. It owns its decisions in full, each with its date, who decided, and the variants it rejected.
 
 If two capabilities could be designed, implemented, shipped, or rolled back independently, raise splitting them into separate sub-specs as a critical scope question.
+
+A sub-spec ends. It closes when its phases are built and verified. An item that waits on something outside it, such as a check in a host, moves to a new sub-spec or to the main spec's Implementation Order and does not keep the sub-spec open. New work is a new sub-spec, not a new phase of a finished one. A sub-spec that spans more than one release is a signal to split it.
+
+### Where a decision lives
+
+A decision lives in the sub-spec it affects. It goes to the main spec only when it binds two or more sub-specs or sets the module's boundary, and there it takes two to four lines: the decision, why, and a link to the sub-spec that carries the detail. Test: if the decision loses its meaning once one sub-spec is dropped, it belongs to that sub-spec.
+
+A changed decision is rewritten in place, and its earlier form stays in git. A withdrawn decision keeps its number as one line, because other specs, the frozen ones included, cite it.
 
 ### Supporting locations
 
@@ -158,7 +166,8 @@ Approval requires no Critical, High, or unresolved Medium findings. Low findings
 
 - Update the main spec's active/ended references and dependency order.
 - Keep Current Status and Short Tracker aligned with actual implementation state.
-- Add a short dated changelog entry for material decision or lifecycle changes.
+- Add a one-line dated changelog entry for a change of decision, scope, or boundary, or of the module's own lifecycle.
+- When a sub-spec closes, prune the main spec in the same change: shorten every decision whose detail the sub-spec carries, give the sub-spec a one-line Ended entry, and remove it from Implementation Order.
 - Before closing a spec or module, make sure nothing in it depends on a working note: what it relies on is recorded in the spec, and the note is trimmed or deleted.
 - Close and move specs only according to repository lifecycle rules.
 - Do not edit production code while the task is specifically spec writing or review.
@@ -171,6 +180,7 @@ Use [references/main-spec-template.md](references/main-spec-template.md) for mai
 
 - title and metadata
 - TLDR
+- Decisions, when the module has shared ones
 - Scope
 - Architecture
 - Evidence and References
@@ -207,12 +217,15 @@ Allowed statuses are `pending`, `in_progress`, `blocked`, `done`, and `dropped`.
 - Keep only current phase/step pointers and material remaining work in Short Tracker.
 - Do not copy every implementation step into Short Tracker.
 - Do not use changelog entries as execution status.
+- A changelog entry is one line. Writing, reviewing, or closing a sub-spec is not a main spec changelog entry: the Active and Ended lists record it.
 
 ## Hard Rules
 
 - Repository instructions override this skill.
 - A spec's prose follows `codee-writing-style`. The template's fixed layout, such as a step's title, keeps its own separators.
-- One independently deliverable capability per sub-spec.
+- One independently deliverable capability per sub-spec, and it ends in one release.
+- The main spec holds only what stays true when every current sub-spec is closed.
+- A decision lives in the sub-spec it affects; the main spec keeps only shared and boundary decisions, briefly, with a link.
 - Skeleton first; critical Open Questions are a hard gate in interactive mode.
 - Every implementation-changing statement must be evidenced, explicitly decided, or labeled as an assumption.
 - Specs describe the unique architectural diff, not generic framework behavior.

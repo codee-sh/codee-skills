@@ -8,7 +8,7 @@ Use this template for one independently deliverable capability inside a module f
 **Date:** YYYY-MM-DD
 **Status:** review | active
 **Area:** backend | frontend | integration | device | tooling | cross-cutting
-**Related:** [main-spec](./YYYY-MM-DD-main-spec.md)
+**Related:** [main-spec](./YYYY-MM-DD-main-spec.md), {the main spec's decisions it relies on, such as D3}
 
 > Folder: same module folder as the main spec
 > Filename: `YYYY-MM-DD-sub-{focused-topic}.md`
@@ -41,6 +41,8 @@ Use this template for one independently deliverable capability inside a module f
 ## Proposed Solution
 
 {Feature-specific architecture, ownership, boundaries, and data flow. Name existing repository primitives that are reused.}
+
+{This capability's decisions, in full, each with its date and who decided. A shared decision of the main spec is linked, not restated.}
 
 ### Alternatives Considered
 
@@ -136,3 +138,5 @@ Use this template for one independently deliverable capability inside a module f
 ```
 
 Remove Open Questions before approval. Use as many phases and steps as the capability needs; do not preserve placeholder phases or inapplicable sections.
+
+When the last phase is `done`, close the sub-spec and move it to `ended/`. An item still waiting goes to a new sub-spec or to the main spec's Implementation Order. A sub-spec past about 800 lines, or one spanning more than one release, is a signal to split it.

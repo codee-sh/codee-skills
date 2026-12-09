@@ -21,6 +21,14 @@ Use this template for the stable source of truth of one module or initiative. Ke
 
 - Q1. {Short decision-oriented question}
 
+## Decisions
+
+> Only decisions that bind two or more sub-specs or set the module's boundary, two to four lines each.
+> Numbers never change: a withdrawn decision stays as one line.
+
+- **D1. {Decision} (user, YYYY-MM-DD).** {Why, in one to three lines.} Detail: [sub-{topic}](./YYYY-MM-DD-sub-{topic}.md).
+- **D2. Withdrawn (YYYY-MM-DD).** See [sub-{topic}](./YYYY-MM-DD-sub-{topic}.md).
+
 ## Scope
 
 ### In scope
@@ -33,7 +41,11 @@ Use this template for the stable source of truth of one module or initiative. Ke
 
 ## Architecture
 
-{Stable component boundaries, ownership, data flow, canonical mechanisms reused, and cross-cutting decisions. Link to sub-specs for details.}
+{Stable component boundaries, ownership, and data flow at the level of parts, and canonical mechanisms reused. No contract detail: link to the sub-spec that holds it.}
+
+### Alternatives Considered
+
+- **{Module-level alternative}:** {why it lost, in one line}
 
 ## Evidence and References
 
@@ -42,13 +54,15 @@ Use this template for the stable source of truth of one module or initiative. Ke
 
 ## Active Sub-specs
 
-- [sub-{topic}](./YYYY-MM-DD-sub-{topic}.md) - {one independently deliverable capability}
+- [sub-{topic}](./YYYY-MM-DD-sub-{topic}.md) - {status}, {version or "not numbered"}. {The capability, in one line.}
 
 ## Ended Sub-specs
 
-- [ended/sub-{topic}](./ended/YYYY-MM-DD-sub-{topic}.md) - {closed capability}
+- [ended/sub-{topic}](./ended/YYYY-MM-DD-sub-{topic}.md) - done YYYY-MM-DD, {version}. {The capability, in one line.}
 
 ## Implementation Order
+
+> Only work still ahead. A done sub-spec is in Ended Sub-specs.
 
 1. {Sub-spec/dependency order and why}
 2. {Sub-spec/dependency order and why}
@@ -61,11 +75,17 @@ Use this template for the stable source of truth of one module or initiative. Ke
 
 ## Current Status
 
+As of YYYY-MM-DD. A few lines: what each sub-spec built is in its own file.
+
 - `{status}` - {current initiative-level state}
 
 ## Short Changelog
 
-- YYYY-MM-DD - {material decision, scope change, or lifecycle change}
+> One line per entry. Not the writing, review, or close of a sub-spec.
+
+- YYYY-MM-DD - {a decision, scope, or boundary change, with its D number}
 ```
 
 Remove the Open Questions section once resolved. Omit an empty changelog, but retain the other sections and keep them concise.
+
+Test every line: is it still true and needed when every current sub-spec is closed? If not, it belongs to a sub-spec. A main spec past about 400 lines is a signal to review it against this test.

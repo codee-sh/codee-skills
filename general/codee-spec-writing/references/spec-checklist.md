@@ -17,6 +17,8 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] Correct document type was chosen: main spec or sub-spec. Working notes go to `.ai/notes/` through `codee-spec-notes`, never into the spec tree.
 - [ ] The document is in the correct module folder and follows repository naming/lifecycle rules.
 - [ ] The sub-spec contains one independently deliverable capability.
+- [ ] The sub-spec ends in one release; new work was not added to it as a further phase.
+- [ ] Shared decisions of the main spec are linked, not restated.
 - [ ] Bundled capabilities that can ship independently were split or explicitly resolved through the Open Questions gate.
 - [ ] Repeated detail was replaced with links to its source of truth.
 - [ ] The spec describes the unique architectural diff, not standard framework boilerplate.
@@ -49,6 +51,9 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] Implementation Order describes dependencies between sub-specs without duplicating their plans.
 - [ ] Cross-cutting risks and contracts are represented.
 - [ ] No large operational tracker or detailed step plan is embedded.
+- [ ] Every decision binds two or more sub-specs or sets the module's boundary, in two to four lines with a link.
+- [ ] No rejected variant of a sub-spec's decision and no history of a decision's changes.
+- [ ] Active and Ended entries take one line each; Implementation Order lists only work still ahead.
 
 ## Sub-spec Phasing and Plan
 
@@ -68,7 +73,8 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] `done` means implemented and verified in code.
 - [ ] At most one tracker item is `in_progress`.
 - [ ] Every `blocked` item names the concrete blocker.
-- [ ] Changelog records only material decisions or lifecycle changes.
+- [ ] Changelog entries take one line each and record a change of decision, scope, or boundary, not the writing, review, or close of a sub-spec.
+- [ ] A closed sub-spec's decisions were shortened in the main spec, in the same change.
 - [ ] Nothing in a spec being closed depends on a working note.
 - [ ] Closed sub-specs and modules are moved according to repository rules, with cross-references updated.
 
