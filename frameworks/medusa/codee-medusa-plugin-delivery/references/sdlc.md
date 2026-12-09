@@ -71,7 +71,7 @@ A user-facing change carries a changeset (`yarn changeset`), whose text becomes 
 version bump follows "Plugin Contract" in [AGENTS.md](AGENTS.md), and a breaking change also says so in its
 commit message. A change to tooling or process (`chore/`) needs none.
 
-A change that renames files carries the rename in its own commit, before the content edits.
+A file moved and edited in one commit must still show as `R` after `git add`. When it shows `D` plus `A`, commit the move alone first, then the edit.
 
 An agent commits only when the person asks it to, and says where the change went.
 

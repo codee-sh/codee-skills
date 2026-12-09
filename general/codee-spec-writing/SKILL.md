@@ -169,7 +169,7 @@ Approval requires no Critical, High, or unresolved Medium findings. Low findings
 - Add a one-line dated changelog entry for a change of decision, scope, or boundary, or of the module's own lifecycle.
 - When a sub-spec closes, prune the main spec in the same change: shorten every decision whose detail the sub-spec carries, give the sub-spec a one-line Ended entry, and remove it from Implementation Order.
 - Before closing a spec or module, make sure nothing in it depends on a working note: what it relies on is recorded in the spec, and the note is trimmed or deleted.
-- Close and move specs only according to repository lifecycle rules.
+- Close a spec in the pull request that finishes its work, before that pull request merges. Its status, the move to `ended/`, the main spec's pruning and the links to its new place go in that pull request, not in a commit or a pull request of their own. Where a closed spec goes follows the repository's lifecycle rules.
 - Do not edit production code while the task is specifically spec writing or review.
 
 ## Required Formats

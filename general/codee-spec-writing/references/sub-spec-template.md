@@ -139,4 +139,4 @@ Use this template for one independently deliverable capability inside a module f
 
 Remove Open Questions before approval. Use as many phases and steps as the capability needs; do not preserve placeholder phases or inapplicable sections.
 
-When the last phase is `done`, close the sub-spec and move it to `ended/`. An item still waiting goes to a new sub-spec or to the main spec's Implementation Order. A sub-spec past about 800 lines, or one spanning more than one release, is a signal to split it.
+When the last phase is `done`, close the sub-spec and move it to `ended/`, in the pull request that finishes it. An item still waiting goes to a new sub-spec or to the main spec's Implementation Order. A sub-spec past about 800 lines, or one spanning more than one release, is a signal to split it.

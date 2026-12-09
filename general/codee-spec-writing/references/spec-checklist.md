@@ -77,6 +77,7 @@ Apply this checklist before finalizing any document written with `codee-spec-wri
 - [ ] A closed sub-spec's decisions were shortened in the main spec, in the same change.
 - [ ] Nothing in a spec being closed depends on a working note.
 - [ ] Closed sub-specs and modules are moved according to repository rules, with cross-references updated.
+- [ ] A spec whose work this pull request finishes is closed in it, not left for a later commit or pull request.
 
 ## Review Verdict
 
