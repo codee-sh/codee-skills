@@ -1,6 +1,6 @@
 ---
 name: codee-writing-style
-description: How any prose reads, in English or in Polish, whoever reads it and whatever it is for. It sets the sentences, the punctuation and the words. Use whenever you write or edit prose longer than a line or two, such as a spec or a sub-spec, a working note, a lesson, a README, a docs page, a guide, a pull request description, a changeset, a brand file such as BRAND.md, a post, or a landing page's text. Use it together with the skill or file that owns what the text says and how it sounds (codee-technical-writing for a docs page, a brand's BRAND.md for marketing text). Trigger on "this reads badly", "fix the wording", "too many semicolons", "too long", "rewrite this paragraph", "proofread", "clean up the text", and before you hand over or commit any prose. Not for the text an interface shows, which is codee-ui-copy.
+description: How any prose reads, in English or Polish - sentences, punctuation and words. Use whenever you write or edit prose longer than a line or two, such as a spec, a note, a lesson, a README, a PR description or a post, and on "fix the wording", "proofread", "too long". Not for UI text, which is codee-ui-copy.
 ---
 
 # Writing Style

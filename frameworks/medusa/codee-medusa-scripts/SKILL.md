@@ -1,17 +1,6 @@
 ---
 name: codee-medusa-scripts
-description: >-
-  Conventions for one-off and operational scripts in this Medusa backend - `src/scripts/`
-  (manual `medusa exec`) and `src/migration-scripts/` (automatic on `medusa db:migrate`).
-  Load it BEFORE writing, moving, reviewing or deleting anything in either directory, not
-  after: it decides which of the two directories a script belongs in, whether the script
-  defaults to writing or to a dry run, how it parses arguments, how it reaches data, where
-  its shared helpers live, and when it may be deleted. Trigger on "write a script",
-  "backfill", "migrate existing data", "one-off script", "clean up rows", "medusa exec",
-  "seed", "reset", "audit script", on every new file under `src/scripts/` or
-  `src/migration-scripts/`, and whenever a feature needs existing rows fixed up. Also load
-  when deciding whether an existing script is still needed, when a script wants raw SQL or
-  `PG_CONNECTION`, and when tempted to put script helpers in `src/utils/`.
+description: Conventions for one-off and operational scripts in a Medusa backend, in `src/scripts/` and `src/migration-scripts/`. Load it BEFORE writing, moving, reviewing or deleting a script there, when existing rows need fixing up, and on "write a script", "backfill", "migrate existing data", "seed", "medusa exec".
 ---
 
 # Medusa Scripts

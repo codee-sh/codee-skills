@@ -1,6 +1,6 @@
 ---
 name: codee-medusa-plugin-docs
-description: What a Medusa plugin says to the people who install it - the README, the `docs/` folder, the package's name, description and keywords in `package.json`, the listing on npm and in Medusa's integrations directory, and the GitHub repository's description and topics. Use it whenever a plugin's README or a `docs/` page is written, restructured or reviewed, when a feature or a config option needs documenting, when a plugin is named or renamed, when its `description`, `keywords`, `repository`, `homepage` or `bugs` change, and before a plugin's first publication. Trigger on "write the README", "document this option", "add a docs page", "split the README", "npm keywords", "how will Medusa find the plugin", "GitHub description", "topics", "rename the package". Only for a Medusa plugin; the release tooling and the text of a changeset are codee-medusa-plugin-delivery, and the text the product itself shows - its labels and messages - is codee-ui-copy.
+description: What a Medusa plugin says to its users - the README, `docs/`, the package's name, description and keywords, and the GitHub description and topics. Use when they are written or reviewed, an option needs documenting, or a plugin is named, and on "write the README", "add a docs page", "npm keywords". Not for changesets, which is codee-medusa-plugin-delivery, nor for UI text, which is codee-ui-copy.
 ---
 
 # Medusa Plugin Docs

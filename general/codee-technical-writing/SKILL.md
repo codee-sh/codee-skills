@@ -1,6 +1,6 @@
 ---
 name: codee-technical-writing
-description: The voice of English text that explains something, such as a documentation page, a plugin's README and docs/, an Admin guide, or a how-to, and how such a text quotes the text a product shows. Its sentences, punctuation and words follow codee-writing-style, which loads with it. Use whenever such prose is written, rewritten or reviewed, together with the skill or file that says what the text holds and who reads it (codee-medusa-plugin-docs for a plugin's docs, the guide's own README for an Admin guide). Trigger on "rewrite this page", "this reads badly", "fix the wording", "proofread the docs", "make the guide clearer", "write a docs page", "review the README text". Not for the text an interface shows, which is codee-ui-copy, nor for marketing copy, whose voice lives in the brand's repository.
+description: The voice of English text that explains something - a docs page, a plugin's README, an Admin guide, a how-to. Use it with codee-writing-style whenever such text is written or reviewed, and on "rewrite this page", "proofread the docs", "write a docs page". Not for UI text, which is codee-ui-copy, nor for marketing copy.
 ---
 
 # Technical Writing

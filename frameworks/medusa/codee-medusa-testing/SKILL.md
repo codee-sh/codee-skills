@@ -1,18 +1,6 @@
 ---
 name: codee-medusa-testing
-description: >-
-  Decide what test to write and at which layer for ANY Medusa backend change, then write
-  it to the repository's conventions. Covers steps, workflows, module services, custom
-  API routes, middleware/validators, subscribers, scheduled jobs, and plain
-  utils/builders/mappers. Load it BEFORE writing or reviewing the code, not after:
-  it names the test you owe, the runner, the file location and name, and the mock harness
-  for that layer. Trigger on "add a test", "write tests", "how do I test this
-  step/workflow/module/route", "test coverage for X", on every new createStep /
-  createWorkflow / MedusaService / API route / exported util, and whenever finishing a
-  backend feature that still has no test. Also load when a step test needs the createStep
-  mock harness, when choosing between a plain unit test and moduleIntegrationTestRunner /
-  medusaIntegrationTestRunner, or when a test fails on cache mocks, generated DML method
-  names, MikroORM metadata, or workflow error serialization.
+description: Which test a Medusa backend change owes, at which layer, and how to write it - steps, workflows, module services, API routes, subscribers, jobs, utils. Load it BEFORE writing or reviewing such code, when a test fails on mocks or MikroORM metadata, and on "add a test", "write tests", "test coverage".
 ---
 
 # Medusa Testing

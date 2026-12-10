@@ -1,6 +1,6 @@
 ---
 name: codee-lessons
-description: Record and retrieve non-obvious engineering findings as one tagged file per lesson, indexed by a catalog. Use when a bug's cause was surprising, when something failed in one environment and not another, when the same mistake shows up a second time, or when a fix only makes sense with an explanation that does not belong in the code. Trigger on "write this down", "save a lesson", "this bit me again", "why does it work locally but not in production", "note this for next time", and after any debugging session whose conclusion was not obvious from the code. Also load before answering a question whose answer may already be recorded, to route through the catalog instead of re-deriving it.
+description: Record and look up non-obvious engineering findings, one file per lesson with a catalog. Use after a surprising bug cause or debugging session, before answering a question a lesson may already cover, and on "save a lesson", "note this for next time", "this bit me again".
 ---
 
 # Lessons
