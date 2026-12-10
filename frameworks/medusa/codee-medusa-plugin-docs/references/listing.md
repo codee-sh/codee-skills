@@ -19,7 +19,7 @@ without "medusa": the scope names the product, the keywords name Medusa. Its `ke
 plugin stays `@codee-sh/medusa-plugin-<domain>`.
 
 Choose it before the first publication. A published name cannot change: a new name is a new package,
-and the old one is deprecated with `npm deprecate` - the steps are in `codee-medusa-plugin-delivery`,
+and the old one is retired - the steps are in `codee-medusa-plugin-delivery`,
 `references/changesets.md`, "A package under a new name". Check that it is free first:
 
 ```bash
