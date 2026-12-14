@@ -1,7 +1,7 @@
 # The docs folder
 
-`docs/` holds one page per topic a host developer looks up after the basic setup works. The README
-links to every page. A page links to the README only for installation and setup, never repeats it.
+`docs/`, in the package's folder `packages/<name>/docs/`, holds one page per topic a host developer looks
+up after the basic setup works. The package's README links to every page. A page links to the README only for installation and setup, never repeats it.
 
 ## Pages
 

@@ -7,14 +7,16 @@ shows the same words.
 
 `@codee-sh/medusa-plugin-<domain>`: the domain in one or two plain words, the way a developer would
 search for it - `cms`, `inpost`, `automations`, `notification-emails`. No brand names in the domain,
-no word repeated (`content-cms` says "content" twice). The repository and its folder take the same
-`medusa-plugin-<domain>`.
+no word repeated (`content-cms` says "content" twice). The repository takes the same
+`medusa-plugin-<domain>`, and the package sits in its `packages/<domain>/`: a plugin repository is a
+workspace, even with one package (`codee-medusa-plugin-delivery`, `references/workspace.md`).
 
-**A product with a brand of its own.** A plugin that grows into a product under its own name - its own
-domain, documentation and family of packages - publishes under the product's scope:
-`@<brand>/<product>`, from the repository `<brand>/<product>`. Mostra, for example, is `@mostrajs/cms`
-from `mostrajs/cms`. The name is the product first, then the layer (`cms`, `cms-react`, `cms-mcp`),
-without "medusa": the scope names the product, the keywords name Medusa. Its `keywords` stay as below,
+**A product with a brand of its own.** A plugin that grows into a product under its own name (its own
+domain, documentation and family of packages) publishes under the product's scope, `@<brand>/<layer>`.
+All its packages come from one repository named after the brand, `<brand>/<brand>`, each in
+`packages/<layer>/`. Mostra, for example, publishes `@mostrajs/cms` from `mostrajs/mostra`, in
+`packages/cms/`. The package's name is the layer (`cms`, `cms-react`, `cms-mcp`), without "medusa": the
+scope names the product, the keywords name Medusa. Its `keywords` stay as below,
 `medusa-plugin-<type>` included. The user decides that a plugin becomes such a product; every other
 plugin stays `@codee-sh/medusa-plugin-<domain>`.
 
@@ -44,9 +46,10 @@ npm view medusa-plugin-<domain> name             # an unscoped namesake confuses
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/codee-sh/medusa-plugin-<domain>.git"
+    "url": "https://github.com/codee-sh/medusa-plugin-<domain>.git",
+    "directory": "packages/<domain>"
   },
-  "homepage": "https://github.com/codee-sh/medusa-plugin-<domain>#readme",
+  "homepage": "https://github.com/codee-sh/medusa-plugin-<domain>/tree/develop/packages/<domain>#readme",
   "bugs": { "url": "https://github.com/codee-sh/medusa-plugin-<domain>/issues" },
   "license": "MIT",
   "author": "Codee"
@@ -64,8 +67,10 @@ npm view medusa-plugin-<domain> name             # an unscoped namesake confuses
   - `medusa`, `medusajs`, `medusa-plugin` for npm's own search.
   - Two to four words a developer types for the domain (`cms`, `headless-cms`; `email`,
     `notifications`). Not `plugin` alone, and not the package's own name, which npm already searches.
-- **`repository`, `homepage`, `bugs`** - npm links to them from the package page; without them it
-  links nowhere.
+- **`repository`, `homepage`, `bugs`** - npm links to them from the package page. Without them it links
+  nowhere. `repository.directory` names the package's folder, and `homepage` opens the package's README
+  on `develop`, the default branch. The repository's own front page is the root README, which only lists
+  the packages (`readme.md`, "The root README").
 - Medusa compatibility is stated by `peerDependencies` on the `@medusajs/*` packages, and repeated in
   the README's Compatibility section.
 
@@ -88,10 +93,11 @@ Read them again before relying on a detail; the keyword list has changed between
 
 Set by hand when the repository is created, and kept in step with `package.json`:
 
-- **Name:** `medusa-plugin-<domain>`, as the package and the folder. A branded product's repository is
-  `<product>` in the product's organisation.
-- **Description:** `package.json` `description`, word for word.
-- **Website:** the npm package page, once published.
+- **Name:** `medusa-plugin-<domain>`, as the package. A branded product's repository is `<brand>` in the
+  brand's organisation.
+- **Description:** the package's `description`, word for word. A repository of several packages takes
+  the `description` of its root `package.json` instead, which says what the packages share.
+- **Website:** the npm package page, once published. A branded product links its docs site.
 - **Topics:** `medusa`, `medusajs`, `medusa-v2`, `medusa-plugin`, `typescript`, and the domain's
   search words from `keywords`.
 - **Visibility:** public only when every commit in its history is free of client names and secrets;
@@ -99,9 +105,12 @@ Set by hand when the repository is created, and kept in step with `package.json`
 
 ## Before the first publication
 
+In the package's folder, `packages/<domain>/`:
+
 ```bash
 npm pack --dry-run
 ```
 
 Check the name, the version, the description, the keywords and the file list (`files` in
-`package.json`): the build, `index.d.ts`, the README, the licence - and nothing else.
+`package.json`): the build, `index.d.ts`, the README, the licence, and nothing else. The README and
+`LICENSE` are files of the package's folder: npm packs nothing from the repository's root.
