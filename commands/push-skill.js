@@ -295,7 +295,7 @@ async function doPush(item, dryRun, cwd) {
   // Sync do drugiej lokalizacji
   await syncOtherLocation(cwd, skillName, localDir);
 
-  console.log(`\nTo pull this update in other projects: ags skills update`);
+  console.log(`\nTo pull this update in other projects: npx skills update`);
 }
 
 export async function pushSkill(args) {

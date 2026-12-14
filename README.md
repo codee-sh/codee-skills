@@ -12,7 +12,7 @@ repositories.
 
 **Always install from GitHub.** `codee-sh/codee-skills` is the source every
 installation should name, so that `skills-lock.json` records the same source for
-everyone on the project and `ags skills update` pulls the same published version
+everyone on the project and `npx skills update` pulls the same published version
 for all of them. A local clone is for developing the skills themselves, not for
 installing them - see [Develop against a local clone](#develop-against-a-local-clone).
 
@@ -262,7 +262,7 @@ developing a skill; install the published version with
 
 For local sources, `ags skills update` pulls the latest version of this repository,
 compares the installed copies, and reinstalls skills that changed. External GitHub
-or URL sources are updated through `npx skills`.
+or URL sources are updated with `npx skills update`.
 
 ### Push an edited skill
 
