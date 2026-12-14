@@ -7,8 +7,9 @@ description: How any prose reads, in English or Polish - sentences, punctuation 
 
 How the sentences of a text read, in English or in Polish. What the text says, who reads it and how it
 sounds come from the skill or file that owns it: `codee-technical-writing` for a docs page, a README or
-a guide, a brand's `BRAND.md` for marketing text, `codee-spec-writing` for a spec. This skill is the
-sentences, the punctuation and the words around that content.
+a guide, the brand's voice for marketing text, where the repository's `AGENTS.md` points to it,
+`codee-spec-writing` for a spec. This skill is the sentences, the punctuation and the words around that
+content.
 
 ## When to use
 
