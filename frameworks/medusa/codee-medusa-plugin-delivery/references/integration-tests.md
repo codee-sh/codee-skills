@@ -1,30 +1,34 @@
 # Integration tests in the plugin
 
 A plugin runs its HTTP and workflow integration tests in its own repository, against a test app made of
-its `src` and a Docker Postgres, instead of in a project that installs it. The files are at the end of
-this reference; replace `<plugin-name>`, `<plugin_name>` and the module placeholders.
+a package's `src` and a Docker Postgres, instead of in a project that installs it. Each package has its
+own test app, and every package shares one Postgres, started at the root. The files are at the end of
+this reference. Replace `<repository>`, `<repository_name>` and the module placeholders.
 
 ## The parts
 
+Paths are written from the package's folder, `packages/<name>/`, except `docker-compose.test.yml`.
+
 | File | Role |
 |---|---|
-| `medusa-config.ts` (root) | The test app: the plugin's own modules, and a test module when needed. |
-| `docker-compose.test.yml` | Postgres 16 on `localhost:5432`, named after the plugin. |
+| `docker-compose.test.yml` (the repository's root) | Postgres 16 on `localhost:5432`, named after the repository. |
+| `medusa-config.ts` | The test app: the package's own modules, and a test module when needed. |
 | `jest.config.js` | A `TEST_TYPE` switch: unit by default, `integration:http`, `integration:modules`. |
 | `integration-tests/setup.js` | Clears MikroORM's metadata, loads `.env.test`, and defaults `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD` to the Docker values, so no credentials sit in a `.env`. |
 | `integration-tests/utils/admin.ts` | `createAdminHeaders(container)`: an admin user and a token signed with `generateJwtToken` and the app's `jwtSecret` - no `jsonwebtoken` or `scrypt-kdf` dependency. |
 | `integration-tests/http/<area>/<name>.spec.ts` | The HTTP and workflow tests, on `medusaIntegrationTestRunner`. |
 
-The `package.json` scripts:
+The scripts of the package's `package.json`:
 
 ```json
 "test:unit": "TEST_TYPE=unit jest --silent --runInBand",
 "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
 "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
-"test:db:up": "docker compose -f docker-compose.test.yml up -d",
-"test:db:down": "docker compose -f docker-compose.test.yml down -v",
 "test:db:generate": "DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres medusa db:generate <moduleKey>"
 ```
+
+`test:db:up` and `test:db:down` are scripts of the root `package.json` (`workspace.md`), as the Postgres
+serves every package.
 
 ## A test module, when the plugin owns no models
 
@@ -104,7 +108,7 @@ export default defineConfig({
 services:
   postgres-test:
     image: postgres:16-alpine
-    container_name: <plugin-name>-test-db
+    container_name: <repository>-test-db
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -112,7 +116,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - <plugin_name>_test_db:/var/lib/postgresql/data
+      - <repository_name>_test_db:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -120,7 +124,7 @@ services:
       retries: 10
 
 volumes:
-  <plugin_name>_test_db:
+  <repository_name>_test_db:
 ```
 
 ### `jest.config.js`
@@ -228,9 +232,9 @@ about agents: what an agent runs is in `AGENTS.md`. Keep the sentence inside the
 when the plugin has a test module, and remove the comment markers.
 
 ````markdown
-## Testing the plugin
+## Testing <Package>
 
-This section covers how the plugin's tests run and where a new test goes.
+This section covers how the tests of `<package name>` run and where a new test goes. Run its commands in `packages/<name>/`, unless a comment says otherwise.
 
 ### Unit tests
 
@@ -242,14 +246,16 @@ Unit tests sit next to the code they test, as `src/**/__tests__/<name>.unit.spec
 
 ### Integration tests
 
-Integration tests boot a Medusa app with a real Postgres, so they run manually, and only when the risk is real. One cycle looks like this:
+Integration tests boot a Medusa app with a real Postgres, so they run manually, and only when the risk is real. The database starts and stops at the repository's root, and the tests run in `packages/<name>/`. One cycle looks like this:
 
 ```bash
-yarn test:db:up                 # Postgres 16 in Docker on localhost:5432
+yarn test:db:up                 # at the root: Postgres 16 in Docker on localhost:5432
+cd packages/<name>
 yarn test:db:generate           # only after a change to a model
 yarn test:integration:http      # integration-tests/http/**/*.spec.ts
 yarn test:integration:modules   # src/modules/*/__tests__/**/*.integration.spec.ts
-yarn test:db:down               # stop it and drop its volume, freeing port 5432
+cd ../..
+yarn test:db:down               # at the root: stop it and drop its volume, freeing port 5432
 ```
 
 Run the cycle by hand. CI runs the unit tests only.
@@ -258,11 +264,11 @@ Run the cycle by hand. CI runs the unit tests only.
 
 #### Test app
 
-The test app is the `medusa-config.ts` in the plugin's root. It loads the plugin's own `src` and its modules. <!-- TEST MODULE -->It also loads a test module in `integration-tests/modules/<test-module-name>/`, which stands in for a project's module.<!-- END --> None of it is in the published package, because `tsconfig.json` keeps it out of the build.
+The test app is the `medusa-config.ts` in `packages/<name>/`. It loads the package's own `src` and its modules. <!-- TEST MODULE -->It also loads a test module in `integration-tests/modules/<test-module-name>/`, which stands in for a project's module.<!-- END --> None of it is in the published package, because `tsconfig.json` keeps it out of the build.
 
 #### Test migrations
 
-`medusaIntegrationTestRunner` creates the tables by running the modules' migrations. Generate them in the plugin's root while the test database is up:
+`medusaIntegrationTestRunner` creates the tables by running the modules' migrations. Generate them in `packages/<name>/` while the test database is up:
 
 ```bash
 yarn test:db:generate
