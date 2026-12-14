@@ -52,7 +52,9 @@ owed and which bump it takes is `references/sdlc.md`.
 - Only the first line follows the links; keep the lead sentence on it.
 - The rest stays inside the bullet. Bold labels and nested bullets render there, a heading does not read
   as one, so the groups are bold labels, as in the shape above.
-- `#123` and `@login` in the text become links.
+- `#123` and `@login` in the text become links, inside a code span too: `` `photo #1.jpg` `` renders as a
+  broken span with a link to issue 1. In an example, such as a file name, never put a digit right after
+  `#`: write `#A`, not `#1`.
 - The links come from the commit that added the changeset, looked up on GitHub when the release PR is
   built; a commit merged through a PR links that PR. A line `pr: 12`, `commit: <sha>` or
   `author: <login>` of its own overrides the lookup.
