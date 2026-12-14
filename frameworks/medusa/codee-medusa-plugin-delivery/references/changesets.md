@@ -1,16 +1,16 @@
 # Changesets
 
 A changeset is the release note a host developer reads before upgrading. The release PR
-(`chore: release`) shows it as the next `CHANGELOG.md` section, the merge of that PR makes the section
-the body of the GitHub release, and `yarn pr:create` uses its first paragraph as the PR summary when
-there is no PR description. Write it for all three. When a changeset is owed and which bump it takes is
-`references/sdlc.md`.
+(`chore: release`) shows it as the next section of each named package's `CHANGELOG.md`. The merge of that
+PR makes the section the body of the package's GitHub release, and `yarn pr:create` uses its first
+paragraph as the PR summary when there is no PR description. Write it for all three. When a changeset is
+owed and which bump it takes is `references/sdlc.md`.
 
 ## Shape
 
 ```markdown
 ---
-"@codee-sh/medusa-plugin-<domain>": minor
+"@<scope>/<package>": minor
 ---
 
 <One sentence: what a host can now do, or what changed for them.>
@@ -25,6 +25,9 @@ there is no PR description. Write it for all three. When a changeset is owed and
 - <What is new: the option, export, route or screen, by its public name.>
 ```
 
+- The front matter names each package the change reaches, each with its own bump. A change to two
+  packages that a host meets differently gets one changeset per package, each written for that
+  package's reader.
 - The first paragraph is one sentence on one line and stands alone: the PR summary and the changelog's
   lead line.
 - Use only the groups that apply, in this order. A small change is the first sentence alone.
@@ -56,7 +59,7 @@ there is no PR description. Write it for all three. When a changeset is owed and
 
 ## One changeset for a release
 
-Changesets pile up between releases, one per user-facing change. When they describe the same feature
+Changesets pile up between releases, one per user-facing change, and are merged per package. When they describe the same feature
 in steps - before a first release above all, where the reader has never seen the earlier steps - merge
 them into one before the release PR is merged:
 
@@ -94,8 +97,8 @@ A published name cannot change, so a renamed plugin is a new package (`codee-med
   Changesets inserts a release before the first heading that starts with a version, and the release
   action takes a version's notes from the heading that is exactly that version. An old `### 0.1.0`
   puts the new release inside the old section, and the old notes into the new GitHub release.
-- **The old tags** `v<version>` would collide with the new name's: rename them with the old name's
-  prefix (`<old-domain>-v0.1.0`) before the first release, and point their GitHub releases at the
-  renamed tags or delete those releases. Keep the tags: the old changelog links to them.
+- **The old tags** stay as they are. The release tags each version with the package's name,
+  `<new name>@<version>`, so no old tag collides with a new one, and the old changelog still links to
+  them. `SDLC.md`, "Earlier tags", says which name they belong to.
 - **The old package** is deprecated with `npm deprecate <old name> "Moved to <new name>"` once the new
   version is on npm.

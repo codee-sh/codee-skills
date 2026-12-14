@@ -1,15 +1,16 @@
 # Release tooling
 
-The files that make a plugin a package: Yarn 4, Changesets, the PR script, the package's publication
+The files that make a plugin a package: Yarn 4, Changesets, the scripts, the package's publication
 fields and the contributor's guide. The release itself runs in `.github/workflows/release.yml`
-(`github.md`). Write each file at the path in its heading. A file that already exists is compared and
-merged, never replaced wholesale.
+(`github.md`), and the root `package.json` is in `workspace.md`. Write each file at the path in its
+heading, from the repository's root. A file that already exists is compared and merged, never replaced
+wholesale.
 
 ## Yarn 4
 
 Write `.yarnrc.yml` before the first Yarn 4 install: without `nodeLinker: node-modules` the install runs in
 Plug'n'Play and removes `node_modules`, which the Medusa CLI, the Admin's Vite and yalc need. Then the user
-runs, with `yarn dev` stopped:
+runs at the root, with `yarn dev` stopped:
 
 ```bash
 corepack enable
@@ -30,9 +31,10 @@ nodeLinker: node-modules
 
 ## Changesets
 
-`@changesets/cli` v3 and `@changesets/changelog-github` are dev dependencies (`"changeset": "changeset"`
-in the scripts). `changesets/action` v2, which the release workflow runs, needs the CLI v3. No `version`
-script: Yarn has its own `yarn version`, and the workflow runs `changeset version`.
+`@changesets/cli` v3 and `@changesets/changelog-github` are dev dependencies of the root `package.json`,
+with `"changeset": "changeset"` in its scripts (`workspace.md`). `changesets/action` v2, which the release
+workflow runs, needs the CLI v3. No `version` script: Yarn has its own `yarn version`, and the workflow
+runs `changeset version`.
 
 ```json
 "devDependencies": {
@@ -59,9 +61,17 @@ GitHub repository, `<owner>/<repository>`.
   "access": "public",
   "baseBranch": "develop",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [],
+  "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {
+    "onlyUpdatePeerDependentsWhenOutOfRange": true
+  }
 }
 ```
+
+Without `onlyUpdatePeerDependentsWhenOutOfRange`, a release of one package bumps every package that
+names it as a peer, even when the new version stays in the peer's range. With it, a dependent package is
+bumped only when the new version leaves that range. The option is experimental, so check it on every
+upgrade of `@changesets/cli`.
 
 A maintainer who runs `changeset version` locally needs `GITHUB_TOKEN` for the links; the release flow
 never asks for it.
@@ -77,7 +87,8 @@ Each file here describes one user-facing change and its version bump. Add one wi
 
 ## Scripts
 
-Executable (`chmod +x`), run through `package.json`. Check each with `bash -n`.
+In `scripts/` at the root, executable (`chmod +x`), run through a `package.json`. Check each with
+`bash -n`.
 
 ### `scripts/create-pr.sh`
 
@@ -164,7 +175,48 @@ gh pr create \
   --body-file "$BODY_FILE"
 ```
 
-## package.json
+### `scripts/check-pack.sh`
+
+Run by each package's `pack:check`, after its build. It stops the release before it publishes a tarball
+without the build: Yarn, which packs the release, reads `files` differently from npm (see `files` below).
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Checks that a package's tarball holds the files it must ship, before the release publishes it.
+# Yarn packs by the "files" of package.json; a pattern it reads differently from npm once left the
+# whole build out of a published version.
+# Runs in the package's folder, as `yarn run` starts it there, after the package's build.
+# Usage: bash ../../scripts/check-pack.sh <path in the tarball>...
+
+if [[ $# -eq 0 ]]; then
+  echo "Error: name at least one file the package must ship." >&2
+  exit 1
+fi
+
+PACK_CONTENTS="$(yarn pack --dry-run)"
+
+MISSING=0
+for REQUIRED_PATH in "$@"; do
+  if ! grep -qF "$REQUIRED_PATH" <<<"$PACK_CONTENTS"; then
+    echo "Error: the package would ship without ${REQUIRED_PATH}." >&2
+    MISSING=1
+  fi
+done
+
+if [[ "$MISSING" -ne 0 ]]; then
+  echo "$PACK_CONTENTS"
+  exit 1
+fi
+
+echo "The package holds $# required file(s)."
+```
+
+## The package's `package.json`
+
+`packages/<name>/package.json`, the package npm publishes. Its name, description, keywords, `repository`
+(with `directory`), `homepage` and `bugs` are `codee-medusa-plugin-docs`, `references/listing.md`.
 
 ```json
 "files": [
@@ -176,38 +228,41 @@ gh pr create \
   "provenance": true
 },
 "scripts": {
+  "build": "medusa plugin:build",
+  "dev": "medusa plugin:develop",
   "typecheck:admin": "tsc --noEmit -p src/admin/tsconfig.json",
   "prepublishOnly": "medusa plugin:build",
-  "changeset": "changeset",
-  "pr:create": "bash scripts/create-pr.sh"
+  "pack:check": "bash ../../scripts/check-pack.sh .medusa/server/src/lib/index.js .medusa/server/src/admin/index.js"
 }
 ```
 
 - **`files`** - `.medusa/server/**`, never `.medusa/server`. Yarn, which packs the release, reads the
   bare folder as the few declaration files the `exports` name, where npm takes the whole folder; a
-  package published that way holds no build and Medusa cannot load it. The release workflow checks the
-  packed list before publishing.
+  package published that way holds no build and Medusa cannot load it.
+- **`pack:check`** - names the files the tarball must hold: the entry of the package root and, when the
+  package has an Admin, the Admin's. A package that exports no Admin leaves its path out.
 - **`publishConfig.provenance`** - the release workflow's `yarn npm publish` signs the package's
   provenance from it, through the job's OIDC token.
 - **`prepublishOnly`** - kept, so the one publication by hand, the first version, still builds.
 
-`packageManager` comes from `corepack use`; the test scripts are in `integration-tests.md`.
+The test scripts are in `integration-tests.md`. `packageManager`, `changeset` and `pr:create` belong to
+the root `package.json` (`workspace.md`).
 
 ### `CONTRIBUTING.md`
 
 Everything a contributor needs is in this file, at the repository's root, and none of it in `docs/`, which
 is for the people who use the plugin.
 
-- **Testing the plugin** takes its text from `integration-tests.md`, "The tests section of
+- **One file at the root** serves every package. The sections on running and testing repeat per package
+  and carry its name, such as `Testing the CMS`. `<Package>` below is that name.
+- **Testing `<Package>`** takes its text from `integration-tests.md`, "The tests section of
   `CONTRIBUTING.md`".
-- **The `dedupe` step** stays only when the plugin has an Admin.
-- **A trap of this plugin's own**, such as an entry point that Vite pre-bundles, joins the list under
+- **The `dedupe` step** stays only when the package has an Admin.
+- **A trap of this package's own**, such as an entry point that Vite pre-bundles, joins the list under
   `yarn dev`.
 - **A guide too long for a section**, such as how to add a template, is `contributing/<topic>.md` beside
   this file, linked from the list at its top and from nowhere in the README or `docs/`.
-- **In a monorepo** the file stays at the root. The sections on running and testing repeat per package and
-  carry its name, such as `Testing the CMS`, and each command says which folder it runs in. The links to
-  `#testing-the-plugin` in `AGENTS.md` and `SDLC.md` follow the heading.
+- **The links** to `#testing-<package>` in `AGENTS.md` and `SDLC.md` follow the heading.
 - **A plugin that has `docs/development.md`, `docs/tests.md` or `docs/contributing/`** moves their text
   here, deletes the pages, and removes their links from the README.
 
@@ -217,11 +272,12 @@ is for the people who use the plugin.
 - [SDLC.md](SDLC.md) - how a change goes from an idea to a release: specs, branches, changesets, the
   validation gate and the release.
 - [CODE_REVIEW.md](CODE_REVIEW.md) - what a review checks and how severe a finding is.
-- [AGENTS.md](AGENTS.md) - the rules AI agents follow here, the plugin's public contract among them.
+- [AGENTS.md](AGENTS.md) - the rules AI agents follow here. Each package adds its own in its `AGENTS.md`,
+  such as [packages/<name>/AGENTS.md](packages/<name>/AGENTS.md) with the package's public contract.
 
-## Running the plugin in a Medusa project
+## Running <Package> in a Medusa project
 
-This section shows how to run the plugin linked into a Medusa project while you change it.
+This section shows how to run the plugin linked into a Medusa project while you change it. The plugin lives in `packages/<name>/`. Run `yarn install` at the repository's root, and the plugin's commands in `packages/<name>/`.
 
 ### Requirements
 
@@ -237,7 +293,8 @@ This section shows how to run the plugin linked into a Medusa project while you 
 In the plugin:
 
 ```bash
-yarn install
+yarn install                # at the root
+cd packages/<name>
 npx medusa plugin:publish   # once, to the local yalc registry
 yarn dev                    # recompiles and pushes on every change
 ```
@@ -248,7 +305,7 @@ In the project, once:
 npx medusa plugin:add <package-name>
 ```
 
-Register the plugin in the project's `medusa-config.ts`, as [Basic setup](README.md#basic-setup) shows.
+Register the plugin in the project's `medusa-config.ts`, as [Basic setup](packages/<name>/README.md#basic-setup) shows.
 
 In the same file, add the packages that the dashboard and the plugin's Admin share to the Admin's `dedupe`:
 
@@ -283,13 +340,13 @@ Then start the project with `medusa develop`.
 - Do not run `yarn build` while `yarn dev` runs. `yarn build` replaces `.medusa/server` and cuts the link to the Admin source until you start `yarn dev` again.
 - `yarn dev` writes no type declarations. When the project's typecheck must see a changed type, run `npx tsc -p tsconfig.json --emitDeclarationOnly`, then `npx yalc publish --push --no-scripts`.
 
-## Testing the plugin
+## Testing <Package>
 
 <The tests section, from `integration-tests.md`.>
 
 ## Pull requests
 
-Run the validation gate, as [SDLC.md](SDLC.md) lists it:
+Run the validation gate at the root, as [SDLC.md](SDLC.md) lists it:
 
 ```bash
 yarn lint
@@ -303,6 +360,9 @@ When a project would notice your change, add a changeset with `yarn changeset`.
 ````
 
 ## Leaving the earlier process
+
+A plugin whose package sits at the repository's root moves into the workspace first (`workspace.md`,
+"Moving a plugin of one package into the workspace").
 
 A plugin that released from `main` with its own scripts and published with a token removes, when it is
 aligned: `scripts/prepare-release.sh`, `scripts/publish-package.sh`, the `prepare-release` and

@@ -7,8 +7,9 @@ description: What a Medusa plugin says to its users - the README, `docs/`, the p
 
 Every Codee plugin presents itself the same way: a short README that gets someone from "what is this"
 to a running plugin, one `docs/` page per topic behind it, and package metadata that npm and Medusa can
-find. This skill holds that shape. How the plugin is released and published, and the changesets that
-become its release notes, are `codee-medusa-plugin-delivery`.
+find. They live in the package's folder, `packages/<name>/`, as a plugin repository is a workspace. The
+root README only lists the packages. This skill holds that shape. How the plugin is released and
+published, and the changesets that become its release notes, are `codee-medusa-plugin-delivery`.
 
 ## When to use
 
@@ -21,7 +22,7 @@ become its release notes, are `codee-medusa-plugin-delivery`.
 
 | Topic | Reference |
 |---|---|
-| `README.md`: its sections, their order, what stays out | `references/readme.md` |
+| The package's `README.md`: its sections, their order, what stays out, and the root `README.md` | `references/readme.md` |
 | `docs/`: one topic per file, names, links, section layout and headings, the API reference, what stays in Medusa's docs, splitting the README | `references/docs-folder.md` |
 | `package.json` name, description, keywords and links; npm, Medusa's directory, GitHub | `references/listing.md` |
 
@@ -42,9 +43,9 @@ The prose follows `codee-technical-writing` for its voice and `codee-writing-sty
 
 ## Steps
 
-1. **Read what is there**: `README.md`, `docs/`, `package.json` (`name`, `description`, `keywords`,
-   `exports`, `peerDependencies`, `engines`), and the README of the most recently updated
-   Codee plugin as the working example. Run `git status` and keep what the user changed.
+1. **Read what is there**: in `packages/<name>/`, `README.md`, `docs/` and `package.json` (`name`,
+   `description`, `keywords`, `exports`, `peerDependencies`, `engines`, `repository`, `homepage`), the
+   root `README.md`, and the README of the most recently updated Codee plugin as the working example. Run `git status` and keep what the user changed.
 2. **Load only the reference the task needs.** A new option touches `docs-folder.md`, and `readme.md`
    only when it changes the Features list. For any prose you write or edit, load `codee-technical-writing` and `codee-writing-style`, with the voice and terms below.
 3. **Write for the plugin's user**, a developer installing it into a Medusa project: the config keys,
@@ -54,7 +55,7 @@ The prose follows `codee-technical-writing` for its voice and `codee-writing-sty
    is edited after, so the diff of the move is reviewable.
 5. **Check**: every relative link and anchor resolves, each code example matches the current exports
    and config types, every image, video, aside and HTML tag is one `references/docs-folder.md`,
-   "Allowed elements", allows, every heading follows its "Headings", and the README still follows
+   "Allowed elements", allows, every heading follows its "Headings", and both READMEs still follow
    `references/readme.md`.
 
 ## Output format
