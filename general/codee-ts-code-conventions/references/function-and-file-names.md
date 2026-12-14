@@ -19,9 +19,10 @@ difference, linking here. The names of variables, callback parameters and props 
 - **A file is named after its export, in kebab-case.** `validate-order-lines.ts` exports
   `validateOrderLines`; a component file exports the PascalCase component of the same name. A reader who
   sees the symbol finds the file, and the other way round.
-- **A file holds one subject:** an exported function with the helpers only it uses. A pair that writes
-  and reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors`
-  in `errors.ts` - as splitting them would put the format in two places.
+- **A file holds one subject:** one named function, its export. A helper it calls by name has a file of
+  its own beside it (see `code-layout.md`, "When a helper leaves its unit"). A pair that writes and
+  reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors` in
+  `errors.ts` - as splitting them would put the format in two places.
 - **Constants and types go by their scope** (see `code-layout.md`): the domain's to a file of its
   folder's `constants/` and `types/`, named after the subject it holds (`types/link-policy.ts`), a
   unit's own to the unit's file. A table that holds components or functions - a data table's `columns`,

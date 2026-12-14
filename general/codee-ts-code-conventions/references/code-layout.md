@@ -86,15 +86,13 @@ from there.
 A unit is the function, component, route or framework step whose body holds the code. A helper leaves
 it in one of two ways, each with its own rule.
 
-- **By default the logic stays in its unit,** with private helpers in the same file: a step of the
-  unit's own algorithm - picking keys, writing one line of a message - is no subject of its own.
-- **To a file of its own beside its caller, only when the caller runs several subjects side by side.**
-  When a caller runs a set of parallel rules or parts - the checks of one config, the parts of one
-  structure it assembles - each a contract of its own, kept together they make the caller a file of
-  several subjects. Each then goes to its own file in the caller's folder, even with one consumer, and
-  is found by its name. A single helper of a caller stays private in the caller's file, however long:
-  splitting it off only moves the reading elsewhere. A framework skill may keep its units out of this
-  case.
+- **The unit's own algorithm stays in its body.** A step of it - picking keys, writing one line of a
+  message - is no subject of its own and gets no name.
+- **A named helper goes to a file of its own beside its caller, even with one consumer.** A function the
+  unit calls by name - a check, a builder, a formatter, with its parameters, its result and its JSDoc -
+  is a subject of its own. It goes to the caller's folder, in a file named after it, so it is found by
+  its name and the caller's file holds only the caller. One helper moves as a set of parallel ones does,
+  such as the checks of one config. A framework skill may keep its units out of this case.
 - **Up, out of its owner's folder, for a second consumer** (see [The narrowest owner](#the-narrowest-owner)).
   Before moving, check that something else calls it:
   `grep -rl '\bmyFunction\b' src | grep -v __tests__` lists more than the file it came from.
@@ -159,8 +157,8 @@ as a finding.
 4. **Scope.** Is each constant and type in its scope: the domain's in a subject's file of its folder's
    `constants/` or `types/`, a unit's contract and algorithm parts in the unit's file, a table of
    components or functions in a file of its own? See [Folders by domain](#folders-by-domain).
-5. **Subject.** Does the file hold one subject, and does a caller that runs several subjects side by
-   side give each a file? See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
+5. **Subject.** Does the file hold one subject, with every named helper its unit calls in a file of its
+   own beside it? See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
 6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of
    the framework or of the app's other folders? See [Folders by domain](#folders-by-domain) and
    [Folder roles](#folder-roles).
