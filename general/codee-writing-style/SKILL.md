@@ -1,28 +1,30 @@
 ---
 name: codee-writing-style
-description: How any prose reads, in English or Polish - sentences, punctuation and words. Use whenever you write or edit prose longer than a line or two, such as a spec, a note, a lesson, a README, a PR description or a post, and on "fix the wording", "proofread", "too long". Not for UI text, which is codee-ui-copy.
+description: How every text a person reads is written, in English or Polish - sentences, punctuation and words. Load it for any text you write or edit, of any length and in any file - a page, a heading, a label, a message, a code comment, a spec, a README, a PR description, a post - and on "fix the wording", "proofread", "too long". A skill that owns the text, such as codee-ui-copy or codee-ts-code-conventions, is loaded with it and wins where it is more specific.
 ---
 
 # Writing Style
 
 How the sentences of a text read, in English or in Polish. What the text says, who reads it and how it
 sounds come from the skill or file that owns it: `codee-technical-writing` for a docs page, a README or
-a guide, the brand's voice for marketing text, where the repository's `AGENTS.md` points to it,
-`codee-spec-writing` for a spec. This skill is the sentences, the punctuation and the words around that
-content.
+a guide, `codee-ui-copy` for UI text, `codee-ts-code-conventions` for a comment in TypeScript,
+`codee-spec-writing` for a spec, and the brand's voice for marketing text, where the repository's
+`AGENTS.md` links to it. This skill is the sentences, the punctuation and the words around that content.
+A text no skill owns, such as a post or an email, follows this skill alone.
 
 ## When to use
 
-- You write or edit prose: a spec, a note, a lesson, a README, a docs page, a PR description, a
-  changeset, a brand file, a post, or a landing page's text.
+- You write or edit any text a person reads, of any length and in any file: a spec, a note, a README, a
+  docs page, a PR description, a changeset, a post, a landing page's text, a label, a message, or a
+  comment in code. The names of functions and variables are not text.
 - A reader or the user says a text reads badly, is hard to follow, or is full of semicolons.
-- Prose is checked before it is handed over or committed.
+- A text is checked before it is handed over or committed.
 
 ## Steps
 
 1. **Read what the text is for**: its audience, its voice and its terms, from the skill or file that
-   owns it. That file wins where it is more specific, such as the imperative of a task guide or the
-   fixed layout of a spec template.
+   owns it. That file wins where it is more specific, such as the imperative of a task guide, the fixed
+   layout of a spec template, the period a label leaves out, or the ` - ` of a JSDoc `@param`.
 2. **Load the rules of the text's language**, with their examples:
    - English: [references/rules-en.md](references/rules-en.md)
    - Polish: [references/rules-pl.md](references/rules-pl.md)
@@ -40,7 +42,7 @@ content.
 - **One idea per sentence**, 25 words at most. Split a longer one, or make it a list. A sentence with
   more than two commas is usually a list.
 - **One idea per paragraph**, about 60 words at most.
-- **Name the thing.** When a pronoun could point at two nouns, repeat the noun.
+- **Name the thing.** When a pronoun could refer to two nouns, repeat the noun.
 - **Plain word order**: subject, verb, object.
 - **The condition first** when the sentence depends on it.
 - **A term is explained where it first appears**, in a clause or a link to the page that explains it.
@@ -64,6 +66,8 @@ content.
   lists the names.
 - **Code names in code spans**, exactly as the code spells them: `defineConfig`, `store.list`.
 - **What a screen shows in bold**, exactly as it shows it.
+- **A plain verb for a plain fact.** Write what the thing is, has or does. A thing does not sit, know or
+  hold. Keep a figurative verb only when it is the usual word for it. The language's rules give examples.
 - **Plain words.** Leave out the empty words the language's rules list. The owning file may forbid
   more, such as a brand's words to avoid.
 
@@ -72,5 +76,6 @@ content.
 - Search each text for `;`, `--`, an en dash, an em dash, and ` - ` outside a list item's bold term or a
   template's fixed layout.
 - Read again every sentence over 25 words.
-- Check that every pronoun points at one noun.
+- Check each verb against its subject: can the subject do that?
+- Check that every pronoun refers to one noun.
 - Compare a rewritten text with its version before: no fact is dropped, changed or added.

@@ -28,9 +28,19 @@ Apply these rules, with the shared ones in `SKILL.md`, to English prose.
 ## Words
 
 - Leave out "simply", "just", "obviously", "of course", and "easy".
+- A plain verb, not a figurative one:
+
+  | Not | But |
+  |---|---|
+  | The file sits in the main folder. | The file is in the main folder. |
+  | The report holds three sections. | The report has three sections. |
+  | The form knows your address. | The form fills in your address. |
+  | The link points at the price list. | The link opens the price list. |
 
 ## Check
 
 - Read again every sentence that opens with a verb turned into a noun: "A save", "A read", "A publish",
   "The start".
-- Check that every "it" and "its" points at one noun.
+- Check that every "it" and "its" refers to one noun.
+- Search for "sits", "holds", "knows", "points at" and "lives", and keep one only where it is the usual
+  word.
