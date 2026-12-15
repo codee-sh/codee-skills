@@ -132,7 +132,7 @@ you rarely call them by name.
 | `codee-code-review` | Starts a read-only review of any scope (a change, the code a spec built, a domain, files or a folder) and runs it the way the repository's `CODE_REVIEW.md` says. | "Code review", "review this", before a commit or a pull request. |
 | `codee-ts-code-conventions` | Comments, JSDoc and identifier names in TypeScript; function and file names, and where plain code goes. | Writing or reviewing TypeScript, naming a function or a file, placing a helper. |
 | `codee-ui-copy` | Polish and English rules for interface text. | Labels, buttons, messages, empty states, tooltips. |
-| `codee-writing-style` | How any prose reads, in English or Polish: sentences, punctuation, and words. | Writing or editing prose: a spec, a note, a README, a docs page, a PR description, a brand file. |
+| `codee-writing-style` | How every text a person reads is written, in English or Polish: sentences, punctuation, and words. The skill that owns the text wins where it is more specific. | Writing or editing any text, of any length: a page, a label, a message, a code comment, a spec, a README, a PR description. |
 | `codee-technical-writing` | The voice of a text that explains something, and how it quotes the product's text. Its sentences follow `codee-writing-style`. | Writing or reviewing a docs page, a README or an Admin guide. |
 | `codee-lessons` | Records non-obvious findings, one file each, in a catalog, and looks them up. | After a surprising bug or a fix that needs an explanation; before answering what may be recorded. |
 | `codee-generate-pr-description` | Writes `.ai/pr-description.md` from the branch, in the repository's pull request template when it has one. | "Prepare the PR description". |

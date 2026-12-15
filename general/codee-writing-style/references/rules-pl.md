@@ -37,10 +37,20 @@ Apply these rules, with the shared ones in `SKILL.md`, to Polish prose.
 ## Words
 
 - Leave out "po prostu", "wystarczy", "oczywiście", "łatwo", "jedynie".
+- A plain verb, not a figurative one:
+
+  | Not | But |
+  |---|---|
+  | Plik siedzi w głównym folderze. | Plik jest w głównym folderze. |
+  | Raport trzyma trzy sekcje. | Raport ma trzy sekcje. |
+  | Formularz zna Twój adres. | Formularz sam wpisuje Twój adres. |
+  | Link wskazuje na cennik. | Link otwiera cennik. |
 
 ## Check
 
 - Search for "został", "zostanie" and "zostały", and rewrite in the active voice where the actor
   matters.
 - Search for sentences with two "który".
+- Search for "siedzi", "trzyma", "zna", "wie", "wskazuje na" and "żyje", and keep one only where it is the
+  usual word.
 - Read again every sentence that opens with a noun ending in -nie or -cie.

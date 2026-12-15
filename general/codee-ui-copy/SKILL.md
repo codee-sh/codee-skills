@@ -15,11 +15,13 @@ Prevent recurring copy mistakes when creating or revising text shown to users.
    - English: [references/rules-en.md](references/rules-en.md)
    - Polish: [references/rules-pl.md](references/rules-pl.md)
    - Both languages: load both files
-3. Read adjacent UI text and relevant specs to identify established terminology,
+3. Load `codee-writing-style` for the sentences and the words. Where the two
+   differ, such as on the period after a single sentence, this skill wins.
+4. Read adjacent UI text and relevant specs to identify established terminology,
    tone, and capitalization.
-4. Create or revise the copy using the shared rules and the selected
+5. Create or revise the copy using the shared rules and the selected
    language-specific rules.
-5. Check every changed string before returning or applying it.
+6. Check every changed string before returning or applying it.
 
 If the language remains ambiguous and the choice changes the result, ask which
 locale is required.

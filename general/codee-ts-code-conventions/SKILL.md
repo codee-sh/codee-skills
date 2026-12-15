@@ -45,6 +45,13 @@ to 3"), dates, measurements and the names of callers: they go stale while the
 code stays the same, and nothing flags them. Measurements and decisions belong
 in specs or commit messages; callers are found with search.
 
+### Wording
+
+MUST load `codee-writing-style` before writing or editing a comment or JSDoc. It
+says how the sentences and the words read. This skill says when to comment and
+in which format, and wins where the two differ, such as on the ` - ` after the
+name of an `@param`.
+
 ### Format
 
 | Situation | Format |
