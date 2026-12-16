@@ -22,7 +22,8 @@ difference, linking here. The names of variables, callback parameters and props 
 - **A file holds one subject:** one named function, its export. A helper it calls by name has a file of
   its own beside it (see `code-layout.md`, "When a helper leaves its unit"). A pair that writes and
   reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors` in
-  `errors.ts` - as splitting them would put the format in two places.
+  `errors.ts` - as splitting them would put the format in two places. So are functions that call each
+  other, in a file named after the one called from outside, as two files would import each other.
 - **Constants and types go by their scope** (see `code-layout.md`): the domain's to a file of its
   folder's `constants/` and `types/`, named after the subject it holds (`types/link-policy.ts`), a
   unit's own to the unit's file. A table that holds components or functions - a data table's `columns`,

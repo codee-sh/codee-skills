@@ -43,10 +43,11 @@ cases its framework brings; it does not restate these rules.
 - **A subfolder's entry is the file named after its main export,** such as `validate/validate-document.ts`
   or `render/build-render-tree.ts`. `index.ts` is only a package's entry, or a component folder's where a
   framework skill says so.
-- **A domain folder with subfolders keeps its helpers in `utils/`.** A folder that holds only its
-  domain's functions keeps them flat, as a `utils/` inside it would be a helper folder in a helper folder.
-  `types/` and `constants/` do not count as subfolders here: a domain with only these two keeps its
-  functions flat.
+- **A domain folder is split into parts.** A part is the functions that do one job of the domain, such as
+  its schema or what the store reads of it. It gets a subfolder named after the job, with the helpers
+  only it uses beside its main function. What several parts use goes to the domain's `utils/`. A folder
+  stays flat only while the whole domain is one part, such as `cache/`. The jobs decide, not the number
+  of files. `types/` and `constants/` are no parts.
 - **No two folders import each other.** A folder reads only the folders it builds on. When two need
   each other, the part both need moves to the lower one, or the caller composes them: it calls the
   first and hands the result to the second.
@@ -96,6 +97,9 @@ it in one of two ways, each with its own rule.
   is a subject of its own. It goes to the caller's folder, in a file named after it, so it is found by
   its name and the caller's file holds only the caller. One helper moves as a set of parallel ones does,
   such as the checks of one config. A framework skill may keep its units out of this case.
+- **Functions that call each other stay in one file,** named after the one called from outside. They are
+  one subject, such as a block's schema and the schema of the areas inside it, and two files would import
+  each other.
 - **Up, out of its owner's folder, for a second consumer** (see [The narrowest owner](#the-narrowest-owner)).
   Before moving, check that something else calls it:
   `grep -rl '\bmyFunction\b' src | grep -v __tests__` lists more than the file it came from.
@@ -151,9 +155,9 @@ as a finding.
 1. **Role.** Is the file a unit - a function the app calls, a component, a workflow, a step - a helper,
    technical code or shared code? See [Folder roles](#folder-roles).
 2. **Folder.** Does it sit where its role and domain put it: in a folder named after its subject, a
-   helper in the `utils/` beside its owner or flat in a folder of only domain functions, in a subfolder
-   only when it is part of a unit the rest reads as one? See [Folders by domain](#folders-by-domain) and
-   [The narrowest owner](#the-narrowest-owner).
+   helper in the subfolder of the one part that uses it or in the `utils/` of what several parts use, and
+   flat in the domain folder only while the domain is one part? See
+   [Folders by domain](#folders-by-domain) and [The narrowest owner](#the-narrowest-owner).
 3. **Name.** Is the file named after its export, a subfolder's entry after its main export, a file in
    `types/` or `constants/` after its subject, and no file or folder after a kind of code but those two
    folders? See `function-and-file-names.md`, "Files".
@@ -161,7 +165,8 @@ as a finding.
    `constants/` or `types/`, a unit's contract and algorithm parts in the unit's file, a table of
    components or functions in a file of its own? See [Folders by domain](#folders-by-domain).
 5. **Subject.** Does the file hold one subject, with every named helper its unit calls in a file of its
-   own beside it? See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
+   own beside it? A pair that writes and reads one format is one subject, and so are functions that call
+   each other. See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
 6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of
    the framework or of the app's other folders? See [Folders by domain](#folders-by-domain) and
    [Folder roles](#folder-roles).
