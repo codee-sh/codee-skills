@@ -47,6 +47,7 @@ import { HttpTypes } from "@medusajs/types"
 import { useMemo, useState } from "react"
 import { DetailWidgetProps } from "@medusajs/framework/types"
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { sdk } from "../lib/client"
 import { PencilSquare } from "@medusajs/icons"
 
@@ -97,7 +98,7 @@ const ProductRelatedProductsWidget = ({
       })
       return response
     },
-    queryKey: ["related-products-display", initialIds],
+    queryKey: productsQueryKeys.list({ id: initialIds }),
     enabled: initialIds.length > 0, // Only fetch if there are IDs
   })
 
@@ -111,7 +112,7 @@ const ProductRelatedProductsWidget = ({
       offset,
       q: searchValue || undefined,
     }),
-    queryKey: ["products-selection", limit, offset, searchValue],
+    queryKey: productsQueryKeys.list({ limit, offset, q: searchValue }),
     placeholderData: keepPreviousData, // Smooth pagination
     enabled: open, // Only load when modal is open
   })
@@ -128,8 +129,8 @@ const ProductRelatedProductsWidget = ({
     },
     onSuccess: () => {
       // Invalidate queries to refresh the display
-      queryClient.invalidateQueries({ queryKey: ["product", product.id] })
-      queryClient.invalidateQueries({ queryKey: ["related-products-display"] })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(product.id) })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
       toast.success("Success", {
         description: "Related products updated successfully",
         dismissLabel: "Close",
@@ -302,7 +303,7 @@ const { data: displayProducts } = useQuery({
   queryFn: () => sdk.admin.product.list({
     id: initialIds, // Fetch specific products by IDs
   }),
-  queryKey: ["related-products-display", initialIds],
+  queryKey: productsQueryKeys.list({ id: initialIds }),
   enabled: initialIds.length > 0,
 })
 
@@ -311,7 +312,7 @@ const { data: modalProducts } = useQuery({
   queryFn: () => sdk.admin.product.list({
     limit, offset, q: searchValue,
   }),
-  queryKey: ["products-selection", limit, offset, searchValue],
+  queryKey: productsQueryKeys.list({ limit, offset, q: searchValue }),
   enabled: open, // Only when modal is open
   placeholderData: keepPreviousData,
 })
@@ -329,11 +330,11 @@ const updateProduct = useMutation({
   mutationFn: (payload) => sdk.admin.product.update(id, payload),
   onSuccess: () => {
     // Invalidate BOTH the product and display queries
-    queryClient.invalidateQueries({ queryKey: ["product", id] })
-    queryClient.invalidateQueries({ queryKey: ["related-products-display"] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(id) })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
     toast.success("Updated successfully")
 
-    // Note: No need to invalidate ["products-selection"] - that's modal data
+    // Note: lists() reaches the modal's list too; a closed modal's query is not refetched
   },
 })
 ```
@@ -372,7 +373,7 @@ const table = useDataTable({
 ```tsx
 const { data, isLoading } = useQuery({
   queryFn: () => sdk.admin.productCategory.list({ limit, offset }),
-  queryKey: ["categories", limit, offset],
+  queryKey: categoryQueryKeys.list({ limit, offset }),
 })
 ```
 
@@ -380,7 +381,7 @@ const { data, isLoading } = useQuery({
 ```tsx
 const { data, isLoading } = useQuery({
   queryFn: () => sdk.admin.region.list({ limit, offset }),
-  queryKey: ["regions", limit, offset],
+  queryKey: regionsQueryKeys.list({ limit, offset }),
 })
 ```
 
@@ -390,7 +391,7 @@ const { data, isLoading } = useQuery({
   queryFn: () => sdk.client.fetch("/admin/custom-endpoint", {
     query: { limit, offset, search: searchValue }
   }),
-  queryKey: ["custom-data", limit, offset, searchValue],
+  queryKey: customDataQueryKeys.list({ limit, offset, search: searchValue }),
 })
 ```
 

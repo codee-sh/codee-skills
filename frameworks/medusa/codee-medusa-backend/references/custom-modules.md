@@ -45,7 +45,8 @@ Create these tasks in your todo list:
   `npx medusa db:generate [module-name]` and `npx medusa db:migrate`. Never run either command
   yourself and never hand-write a migration file.
 - Use module service in API routes/workflows
-- **CRITICAL: Run build to validate implementation** (catches type errors and issues)
+- **Validate the implementation** with the checks in `SKILL.md`, "Validating Implementation". The full build
+  belongs to the user.
 
 ## Step 1: Create the Data Model
 

@@ -72,14 +72,14 @@ const displayItems = data?.filter((item) => ids.includes(item.id)) // No data un
 // Display data - loads immediately
 const { data: displayData } = useQuery({
   queryFn: () => fetchDisplayData(),
-  queryKey: ["display-data", product.id],
+  queryKey: displayDataQueryKeys.detail(product.id),
   // No 'enabled' condition - loads on mount
 })
 
 // Modal data - loads when needed
 const { data: modalData } = useQuery({
   queryFn: () => fetchModalData(),
-  queryKey: ["modal-data"],
+  queryKey: modalDataQueryKeys.list(),
   enabled: modalOpen, // OK for modal-only data
 })
 
@@ -88,9 +88,9 @@ const updateMutation = useMutation({
   mutationFn: updateFunction,
   onSuccess: () => {
     // Invalidate display data query to refresh UI
-    queryClient.invalidateQueries({ queryKey: ["display-data", product.id] })
+    queryClient.invalidateQueries({ queryKey: displayDataQueryKeys.detail(product.id) })
     // Also invalidate the entity if it caches the data
-    queryClient.invalidateQueries({ queryKey: ["product", product.id] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(product.id) })
   },
 })
 ```
@@ -163,7 +163,7 @@ TanStack Query 5 removed the `keepPreviousData: true` option. Pass the helper in
 Every resource gets one key object from a `queryKeysFactory`, and every query and invalidation of
 that resource uses it - never a hand-written array. Invalidating `keys.lists()` then reaches every
 page and filter of the list, and a detail key can never drift from the one the mutation clears.
-The factory is the one the Medusa dashboard uses; keep a copy in the admin's `lib/`:
+The dashboard does not export its factory, so keep a copy in the admin's `lib/`:
 
 ```ts
 // admin/lib/query-key-factory.ts
@@ -171,9 +171,10 @@ export const queryKeysFactory = <T, TListQuery = unknown, TDetailQuery = string>
   const keys = {
     all: [globalKey] as const,
     lists: () => [...keys.all, "list"] as const,
-    list: (query?: TListQuery) => [...keys.lists(), { query }] as const,
+    list: (query?: TListQuery) => (query ? [...keys.lists(), { query }] : keys.lists()),
     details: () => [...keys.all, "detail"] as const,
-    detail: (id: TDetailQuery, query?: TListQuery) => [...keys.details(), id, { query }] as const,
+    detail: (id: TDetailQuery, query?: TListQuery) =>
+      query ? [...keys.details(), id, { query }] : [...keys.details(), id],
   }
   return keys
 }
@@ -185,19 +186,31 @@ useQuery({ queryKey: reviewQueryKeys.list({ limit, offset }), queryFn: ... })
 queryClient.invalidateQueries({ queryKey: reviewQueryKeys.lists() })
 ```
 
+**A key without a query leaves the `{ query }` part out.** Invalidating `keys.detail(id)` then reaches every
+query of that record, with parameters too. A key that ends in `{ query: undefined }` matches none of them.
+
+**A core entity takes the dashboard's own keys**, such as `productsQueryKeys` from
+`@medusajs/dashboard/hooks`, so a mutation on either side refreshes both. Put every parameter of the request
+into the key: a request with its own `fields` under the dashboard's plain key would put a record of another
+shape into its cache. An entity whose keys the dashboard does not export, such as a product category, gets a
+factory of the project.
+
+The examples below use `reviewQueryKeys` and similar names for the project's own keys.
+
 ## Fetching Data with useQuery
 
 ### Basic Query
 
 ```tsx
 import { useQuery } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { sdk } from "../lib/client"
 
 const { data, isLoading, error } = useQuery({
   queryFn: () => sdk.admin.product.retrieve(productId, {
     fields: "+metadata,+variants.*",
   }),
-  queryKey: ["product", productId],
+  queryKey: productsQueryKeys.detail(productId, { fields: "+metadata,+variants.*" }),
 })
 ```
 
@@ -214,7 +227,7 @@ const { data: products } = useQuery({
       offset,
       q: searchTerm, // for search
     }),
-  queryKey: ["products", limit, offset, searchTerm],
+  queryKey: productsQueryKeys.list({ limit, offset, q: searchTerm }),
   placeholderData: keepPreviousData, // Prevents UI flicker during pagination
 })
 ```
@@ -225,7 +238,7 @@ const { data: products } = useQuery({
 // Only fetch if productId exists
 const { data } = useQuery({
   queryFn: () => sdk.admin.product.retrieve(productId),
-  queryKey: ["product", productId],
+  queryKey: productsQueryKeys.detail(productId),
   enabled: !!productId, // Only run when productId is truthy
 })
 ```
@@ -244,7 +257,7 @@ const { data: displayProducts } = useQuery({
     })
     return response
   },
-  queryKey: ["related-products-display", selectedIds],
+  queryKey: productsQueryKeys.list({ id: selectedIds }),
   enabled: selectedIds.length > 0, // Only fetch if there are IDs
 })
 ```
@@ -263,7 +276,7 @@ const updateProduct = useMutation({
   mutationFn: (payload) => sdk.admin.product.update(productId, payload),
   onSuccess: () => {
     // Invalidate and refetch
-    queryClient.invalidateQueries({ queryKey: ["product", productId] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(productId) })
     toast.success("Product updated successfully")
   },
   onError: (error) => {
@@ -299,7 +312,7 @@ const handleSave = () => {
 const createProduct = useMutation({
   mutationFn: (data) => sdk.admin.product.create(data),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["products"] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
     toast.success("Product created successfully")
     setOpen(false)
   },
@@ -312,7 +325,7 @@ const createProduct = useMutation({
 const deleteProduct = useMutation({
   mutationFn: (id) => sdk.admin.product.delete(id),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["products"] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
     toast.success("Product deleted")
   },
 })
@@ -325,13 +338,12 @@ After mutations, invalidate the queries that affect what the user sees:
 ```tsx
 onSuccess: () => {
   // Invalidate the entity itself if it stores the data
-  queryClient.invalidateQueries({ queryKey: ["product", productId] })
+  queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(productId) })
 
   // Invalidate display-specific queries
-  queryClient.invalidateQueries({ queryKey: ["related-products", productId] })
+  queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
 
-  // Don't need to invalidate modal selection queries
-  // queryClient.invalidateQueries({ queryKey: ["products-list"] }) // Not needed
+  // lists() reaches a modal's selection list too; a closed modal's query is not refetched
 }
 ```
 
@@ -340,7 +352,7 @@ onSuccess: () => {
 - Use specific query keys with IDs for targeted invalidation
 - Invalidate both the entity and display data queries when needed
 - Consider what the user sees and ensure those queries refresh
-- Modal/selection queries typically don't need invalidation
+- A modal's selection list needs no invalidation of its own
 
 ## Important Notes about Metadata
 
@@ -377,7 +389,7 @@ const offset = pagination.pageIndex * limit
 
 const { data } = useQuery({
   queryFn: () => sdk.admin.product.list({ limit, offset }),
-  queryKey: ["products", limit, offset],
+  queryKey: productsQueryKeys.list({ limit, offset }),
   placeholderData: keepPreviousData, // Prevents UI flicker during pagination
 })
 ```
@@ -392,7 +404,7 @@ const [debouncedSearch] = useDebouncedValue(search, 300)
 
 const { data } = useQuery({
   queryFn: () => sdk.admin.product.list({ q: debouncedSearch }),
-  queryKey: ["products", debouncedSearch],
+  queryKey: productsQueryKeys.list({ q: debouncedSearch }),
 })
 ```
 
@@ -402,7 +414,7 @@ const { data } = useQuery({
 const updateMetadata = useMutation({
   mutationFn: (metadata) => sdk.admin.product.update(productId, { metadata }),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["product", productId] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(productId) })
     toast.success("Updated successfully")
   },
 })
@@ -425,19 +437,19 @@ const updateMetadata = useMutation({
 // ❌ WRONG - Missing required headers
 const { data } = useQuery({
   queryFn: () => fetch('http://localhost:9000/admin/products').then(r => r.json()),
-  queryKey: ["products"]
+  queryKey: productsQueryKeys.list(),
 })
 
 // ✅ CORRECT - SDK handles headers automatically
 const { data } = useQuery({
   queryFn: () => sdk.admin.product.list(),
-  queryKey: ["products"]
+  queryKey: productsQueryKeys.list(),
 })
 
 // ✅ CORRECT - For custom routes
 const { data } = useQuery({
   queryFn: () => sdk.client.fetch('/admin/custom-route'),
-  queryKey: ["custom-data"]
+  queryKey: customDataQueryKeys.list()
 })
 ```
 
@@ -476,6 +488,7 @@ queryFn: () => sdk.admin.product.list({ q: searchValue })
 
 ```tsx
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { useState, useMemo } from "react"
 import { Container, Heading, Button, FocusModal, toast } from "@medusajs/ui"
 import { sdk } from "../lib/client"
@@ -507,14 +520,14 @@ const RelatedProductsWidget = ({ data: product }) => {
       })
       return response
     },
-    queryKey: ["related-products-display", relatedIds],
+    queryKey: productsQueryKeys.list({ id: relatedIds }),
     enabled: relatedIds.length > 0,
   })
 
   // Query 2: Fetch products for modal selection (only when modal is open)
   const { data: modalProducts, isLoading } = useQuery({
     queryFn: () => sdk.admin.product.list({ limit: 10, offset: 0 }),
-    queryKey: ["products-selection"],
+    queryKey: productsQueryKeys.list({ limit: 10, offset: 0 }),
     enabled: open, // Only load when modal is open
   })
 
@@ -529,8 +542,8 @@ const RelatedProductsWidget = ({ data: product }) => {
       })
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["product", product.id] })
-      queryClient.invalidateQueries({ queryKey: ["related-products-display"] })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(product.id) })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
       toast.success("Related products updated")
       setOpen(false)
     },

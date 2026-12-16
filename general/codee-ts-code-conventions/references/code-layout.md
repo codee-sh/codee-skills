@@ -70,6 +70,9 @@ defaults below apply only where there is none.
 
 ## The narrowest owner
 
+**Search before you write a helper.** Search the whole package by what the helper does, not by its name. When
+one exists, import it, and extend it when it misses a case. Never write a second copy.
+
 A helper sits with the narrowest code that uses it, and moves up only when a consumer outside that
 owner appears:
 

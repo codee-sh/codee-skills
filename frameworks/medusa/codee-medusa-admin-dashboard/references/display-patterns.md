@@ -48,6 +48,7 @@ import {
 } from "@medusajs/ui"
 import { useState, useMemo } from "react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { sdk } from "../lib/client"
 
 const columnHelper = createDataTableColumnHelper<HttpTypes.AdminProduct>()
@@ -87,7 +88,7 @@ export function ProductTable() {
         offset,
         q: searchValue || undefined, // Search query
       }),
-    queryKey: ["products", limit, offset, searchValue],
+    queryKey: productsQueryKeys.list({ limit, offset, q: searchValue }),
     placeholderData: keepPreviousData, // Smooth pagination
   })
 

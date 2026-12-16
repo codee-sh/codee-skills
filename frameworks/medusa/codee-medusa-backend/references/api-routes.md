@@ -551,7 +551,7 @@ throw new MedusaError(MedusaError.Types.UNAUTHORIZED, "Authentication required")
 // Conflict (message is replaced by a default; use NOT_ALLOWED if the client needs details)
 throw new MedusaError(MedusaError.Types.CONFLICT, "Operation conflicts with an ongoing transaction")
 
-// Other types: INVALID_STATE, NOT_ALLOWED, DUPLICATE_ERROR
+// Other types: NOT_ALLOWED (400), FORBIDDEN (403), DUPLICATE_ERROR (422), UNEXPECTED_STATE (500)
 ```
 
 ### Error Response Format
@@ -664,18 +664,12 @@ import { myCustomWorkflow } from "../../workflows/my-workflow"
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const { data } = req.validatedBody
 
-  try {
-    const { result } = await myCustomWorkflow(req.scope).run({
-      input: { data },
-    })
+  // No try/catch: the error of a step keeps its type, and the error handler picks the status
+  const { result } = await myCustomWorkflow(req.scope).run({
+    input: { data },
+  })
 
-    return res.json({ result })
-  } catch (error) {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_DATA,
-      error.message
-    )
-  }
+  return res.json({ result })
 }
 ```
 

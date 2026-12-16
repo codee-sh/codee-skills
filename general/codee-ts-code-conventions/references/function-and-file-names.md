@@ -44,6 +44,7 @@ file name.
 | `retrieve-` | in the code that holds the data - a module service, a provider - reads one record from its store by id or key | the record; throws when it is missing | `retrieveActiveVersion(id)` |
 | `fetch-` | in technical code - a client, an adapter - and in the framework's units that call it, reads from outside the app: a foreign API, a foreign database, a file | what it read; throws an error its caller can act on | `fetchProduct(client, id)` |
 | `list-` | gathers every item of what it was given that fits a rule | a list, empty when none fits | `listActiveUsers(users)` |
+| `count-` | counts the items of what it was given that fit a rule | a number | `countFormErrors(errors)` |
 | `find-` | searches for one item, or for the problems of a value | the item or `undefined`; the problems, empty when none | `findUserByEmail(users, email)`, `findFormErrors(values)` |
 | `describe-` | reads a definition as it is, judging nothing | a plain description of it | `describeSchema(schema)` |
 | `validate-` | checks its input against rules | nothing, or what it matched; throws at the first violation, or returns the verdict when the caller records failures instead of stopping | `validateOrderLines(lines)` |
@@ -51,15 +52,20 @@ file name.
 | `build-` | builds a new object from a description | the object | `buildQuery(filters)` |
 | `map-` | copies a list or a tree with each item turned by a function the caller gives | the copy | `mapTree(tree, mapNode)` |
 | `pick-` | copies a value keeping only the keys or items it is told to keep | the copy | `pickKeys(row, keys)` |
+| `omit-` | copies a value leaving out the keys or items it is told to leave out | the copy | `omitKeys(row, keys)` |
 | `add-` | puts an item into a collection, or a rule onto a schema, that its caller holds in memory - or finds the item already there | the entry it added or found, or the value it extended | `addCall(calls, key, open)`, `addFieldRules(schema, fields)` |
 | `push-` | puts an item into a list, a map or an object its caller holds in memory | nothing | `pushRow(calls, key, row)`, `pushError(errors, path, message)` |
 | `apply-` | writes a value into an object with a state of its own that its caller holds, such as an editor or a form, through that object's API | nothing | `applyMarkdown(editor, markdown, features, tag)` |
 | `split-` | divides one value into named parts | the parts | `splitAddress(address)` |
 | `format-` / `parse-` | turns a value into text / text back into the value; a pair is the reverse of each other | the text / the value | `formatPrice(amount)`, `parsePrice(text)` |
+| `translate-` | puts the text of the reader's language in place of each translation key a value holds | the text, or the copy with its texts | `translateMenu(menu, t)` |
 | `normalize-` | brings a value to its canonical form | a value of the same kind | `normalizeEmail(email)` |
 | `sanitize-` | makes a value safe to output, dropping what is unsafe | the safe value, or a fallback | `sanitizeHtml(html)` |
 | `escape-` | encodes the characters a target format gives a meaning to, so a text shows as written | the encoded text | `escapeHtml(text)` |
 | `report-` | hands a finding to the handler its caller gave, or to the log when there is none | nothing | `reportUnknownNode(node, reason, context)` |
+| `render-` | in a component, or for one, draws a part of its output | elements of the UI framework, or nothing to draw | `renderSelectOptions(options)` |
+| `register-` | adds a handler, a listener or an extension to an object with a state of its own, such as an editor or a registry | the function that removes it, or nothing when it stays for good | `registerPasteHandler(editor, onPaste)` |
+| `upload-` | in technical code, sends a file outside the app, itself or through a function its caller gives | what the other side answered, or the value with the stored files in place | `uploadChosenFiles(values, upload)` |
 | `wait-` | in technical code, holds its caller until a state outside the code is reached, such as a page's fonts loaded and its images decoded, and changes nothing | nothing; throws when a wait with a limit runs out | `waitForPageAssets(page)` |
 | `restore-` | puts back a state its caller saved before, such as a selection or a scroll position | nothing | `restoreSelection(saved)` |
 | `throw-` | raises an error, for a callback that must never return normally | never returns | `throwEditorError(error)` |
@@ -81,6 +87,8 @@ table names the project's own functions.
 - **`get-` or `find-`:** `get-` when the thing must exist and its absence is an error; `find-` when
   coming back empty is a normal answer.
 - **`list-` or `find-`:** `list-` returns every item that fits; `find-` the first one, or the problems.
+- **`list-` or `count-`:** `count-` when the caller needs the number alone; a caller that reads the items
+  too takes `list-` and its length.
 - **`validate-` or `prepare-`:** `validate-` judges and changes nothing; `prepare-` shapes and judges
   nothing itself. A function that does both is a `prepare-` that calls a `validate-`.
 - **`prepare-` or `build-`:** `prepare-` readies input for a known next consumer - the registry a server
@@ -89,6 +97,9 @@ table names the project's own functions.
 - **`build-` or `map-`:** `map-` keeps the shape of its input and turns each item; `build-` makes a
   shape of its own.
 - **`pick-` or `map-`:** `pick-` keeps items as they are and drops the rest; `map-` turns each one.
+- **`pick-` or `omit-`:** by what the caller names. `pick-` gets what to keep, `omit-` what to leave out. A
+  function that drops the items failing a rule is a `pick-` named after what stays: `pickFilledValues`,
+  not `omitEmptyValues`.
 - **`add-` or `push-`:** both extend what the caller holds; `add-` returns something - the entry, or
   the extended value - and `push-` returns nothing.
 - **`apply-` or `push-` / `add-`:** `push-` and `add-` extend a plain collection in memory; `apply-`
@@ -101,6 +112,15 @@ table names the project's own functions.
 - **`add-` / `push-` or `build-`:** `add-` and `push-` extend what their caller already holds - a list
   of calls being gathered, a schema being refined; `build-` starts from nothing. Both touch memory
   only: a function that writes to a database or a file is no plain function.
+- **`translate-` or `format-`:** `translate-` looks a text up by its key in the reader's language;
+  `format-` writes a value as text by a rule, such as a date or a price, even when the rule depends on
+  the language.
+- **`render-` or `build-`:** `render-` returns elements the UI framework draws; `build-` returns data, such
+  as a render tree or an element's props. A part with a state or props of its own is a component, not a
+  `render-` function.
+- **`register-`, `add-` or `define-`:** `register-` connects code that runs later, when the object calls it;
+  `add-` and `push-` put a value into a plain collection; `define-` types a registration where it is
+  written.
 - **`escape-`, `sanitize-` or `format-`:** `escape-` keeps every character and encodes the ones the
   target format reads as markup, so `<b>` shows as text; `sanitize-` drops or replaces what is unsafe;
   `format-` turns a value of another kind into text.

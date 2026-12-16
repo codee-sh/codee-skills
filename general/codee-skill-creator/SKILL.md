@@ -24,6 +24,9 @@ lean — a skill is just a `SKILL.md` plus optional bundled resources.
    If the conversation already contains the workflow, extract these from history
    and just confirm them.
 
+   **A skill holds rules of how to work well in any project.** How a feature
+   behaves is decided in the project's spec, so it stays out of the skill.
+
 2. **Pick the location.** New skills live under `.agents/skills/<skill-name>/`.
    Use a short, kebab-case `<skill-name>`.
 
