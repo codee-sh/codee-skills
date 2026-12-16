@@ -25,7 +25,8 @@ two commits older, because only its `reference/` files had changed in between.
 ## Codee changes
 
 Every skill: the `name:` field carries the `codee-` name, and references to other upstream skills
-use the `codee-` names. The full set of Codee changes is always
+use the `codee-` names. `codee-medusa-backend` and `codee-medusa-admin-dashboard` also cover a review: they ask
+for every reference the reviewed files need, where upstream asks for one or two before implementing. The full set of Codee changes is always
 `git diff <baseline> HEAD -- frameworks/medusa/<skill>`, where the baseline is the last commit that
 copied upstream verbatim.
 
@@ -35,6 +36,8 @@ copied upstream verbatim.
   - `keepPreviousData: true` replaced by `placeholderData: keepPreviousData` (TanStack Query 5
     removed the option);
   - `Spinner` imported from `@medusajs/icons`, with `animate-spin`;
+  - query keys in the examples taken from `queryKeysFactory` and the dashboard's exported keys, where
+    upstream writes arrays by hand;
   - `Thumbnail` imported from `@medusajs/dashboard/components` - `@medusajs/ui` does not export it.
 - **`references/forms.md` replaced by Codee's own.** Upstream's builds forms from `useState` with
   hand-written validation; Codee's uses route modal forms, `react-hook-form`, Zod v4 and
@@ -53,6 +56,10 @@ copied upstream verbatim.
   lists and never the full build, which belongs to the user; upstream tells the agent to run the
   build and not to finish until it passes. The Linting bullet loses "alongside the build" for the
   same reason.
+- **Fixes to upstream text** - candidates to report to Medusa: `NOT_ALLOWED` is answered as a 400 and
+  `FORBIDDEN` as a 403, `INVALID_STATE` does not exist, and a route does not turn every workflow error into
+  `INVALID_DATA` (`error-handling.md`, `api-routes.md`); no "Run build" in the checklists of `workflows.md`,
+  `module-links.md` and `custom-modules.md`.
 - **`SKILL.md`, "Tests" instead of upstream's "Next Steps":** testing is delegated to
   `codee-medusa-testing`.
 - **Codee rules** across `SKILL.md` and the references, from the org's own way of building on

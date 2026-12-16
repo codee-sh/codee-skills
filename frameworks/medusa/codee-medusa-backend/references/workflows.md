@@ -15,7 +15,8 @@ Create these tasks in your todo list:
 - Follow workflow composition rules (no async, no arrow functions, etc.)
 - Return WorkflowResponse with results
 - Test idempotency (workflow can be retried safely)
-- **CRITICAL: Run build to validate implementation** (catches type errors and issues)
+- **Validate the implementation** with the checks in `SKILL.md`, "Validating Implementation". The full build
+  belongs to the user.
 
 ## Basic Workflow Structure
 

@@ -78,6 +78,7 @@ Use `useNavigate` for navigation after actions (e.g., after creating an entity):
 ```tsx
 import { useNavigate } from "react-router-dom"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { toast, Button } from "@medusajs/ui"
 import { sdk } from "../lib/client"
 
@@ -88,7 +89,7 @@ const CreateProductWidget = () => {
   const createProduct = useMutation({
     mutationFn: (data) => sdk.admin.product.create(data),
     onSuccess: (result) => {
-      queryClient.invalidateQueries({ queryKey: ["products"] })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
       toast.success("Product created successfully")
 
       // Navigate to the new product's page
@@ -152,6 +153,7 @@ In custom pages, access URL parameters with `useParams`:
 // Custom page at: /custom/products/:id
 import { useParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
+import { productsQueryKeys } from "@medusajs/dashboard/hooks"
 import { sdk } from "../lib/client"
 import { Container, Heading } from "@medusajs/ui"
 
@@ -162,7 +164,7 @@ const ProductDetailsPage = () => {
     queryFn: () => sdk.admin.product.retrieve(id, {
       fields: "+metadata,+variants.*",
     }),
-    queryKey: ["product", id],
+    queryKey: productsQueryKeys.detail(id, { fields: "+metadata,+variants.*" }),
     enabled: !!id, // Only fetch if ID exists
   })
 
@@ -187,7 +189,7 @@ const { orderId, itemId } = useParams()
 
 const { data } = useQuery({
   queryFn: () => sdk.client.fetch(`/admin/orders/${orderId}/items/${itemId}`),
-  queryKey: ["order-item", orderId, itemId],
+  queryKey: orderItemQueryKeys.detail(itemId, { order_id: orderId }),
   enabled: !!orderId && !!itemId,
 })
 ```
@@ -210,7 +212,7 @@ const ProductsPage = () => {
       status,
       offset: (parseInt(page) || 0) * 15,
     }),
-    queryKey: ["products", status, page],
+    queryKey: productsQueryKeys.list({ status, page }),
   })
 
   // Update query params
@@ -459,7 +461,7 @@ Perform an action then navigate:
 const deleteProduct = useMutation({
   mutationFn: (id) => sdk.admin.product.delete(id),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["products"] })
+    queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
     toast.success("Product deleted")
     navigate("/products") // Navigate to list after deletion
   },

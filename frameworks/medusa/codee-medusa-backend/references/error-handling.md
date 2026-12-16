@@ -70,6 +70,18 @@ throw new MedusaError(
 )
 ```
 
+**HTTP Status**: 400. When the client must get a 403, use `FORBIDDEN`.
+
+### FORBIDDEN
+Use when the user is authenticated and the answer must be a 403:
+
+```typescript
+throw new MedusaError(
+  MedusaError.Types.FORBIDDEN,
+  "You don't have permission to delete this product"
+)
+```
+
 **HTTP Status**: 403
 
 ### CONFLICT
@@ -96,17 +108,21 @@ throw new MedusaError(
 
 **HTTP Status**: 422
 
-### INVALID_STATE
-Use when the resource is in an invalid state for the operation:
+### UNEXPECTED_STATE
+Use when the code meets a state that should never happen, which the client cannot fix:
 
 ```typescript
 throw new MedusaError(
-  MedusaError.Types.INVALID_STATE,
-  "Cannot cancel an order that has already been fulfilled"
+  MedusaError.Types.UNEXPECTED_STATE,
+  "Order 'order_123' has no currency"
 )
 ```
 
-**HTTP Status**: 400
+**HTTP Status**: 500
+
+When the resource's state refuses the operation, such as cancelling an order that is already fulfilled, use
+`NOT_ALLOWED`. `MedusaError.Types` has no `INVALID_STATE`: an error with an unknown type is answered as a 500
+with the message "An unknown error occurred."
 
 ## Error Response Format
 
@@ -202,10 +218,22 @@ throw new MedusaError(
 
 ### 4. Handle Workflow Errors
 
-When calling workflows from API routes, catch and transform errors:
+Let the error of a workflow reach Medusa's error handler. `run()` throws the error of the failed step, and a
+`MedusaError` keeps its type, so a `NOT_FOUND` thrown in a step is answered as a 404:
 
 ```typescript
-// ✅ GOOD: Catches and transforms workflow errors
+// ✅ GOOD: The step's error decides the status
+export async function POST(req: MedusaRequest, res: MedusaResponse) {
+  const { data } = req.validatedBody
+
+  const { result } = await myWorkflow(req.scope).run({
+    input: { data },
+  })
+
+  return res.json({ result })
+}
+
+// ❌ BAD: A 404 and a failed database both become a 400
 export async function POST(req: MedusaRequest, res: MedusaResponse) {
   const { data } = req.validatedBody
 
@@ -216,7 +244,6 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
     return res.json({ result })
   } catch (error) {
-    // Transform workflow errors into API errors
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,
       `Failed to create resource: ${error.message}`
@@ -224,6 +251,8 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
   }
 }
 ```
+
+When a route must answer one error in its own way, catch that error alone, per "Catch Narrowly" below.
 
 ### 5. Use Validation Middleware
 

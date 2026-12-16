@@ -158,7 +158,8 @@ function MyComponent({ userId }: { userId: string }) {
 
 ## Query Key Best Practices
 
-Structure query keys for effective cache management:
+In the Admin, the keys come from `queryKeysFactory`, see `codee-medusa-admin-dashboard`
+`references/data-loading.md`, "Query Keys". In a storefront, structure them for effective cache management:
 
 ```typescript
 // Good: Hierarchical structure

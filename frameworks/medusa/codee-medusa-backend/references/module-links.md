@@ -33,7 +33,8 @@ Create these tasks in your todo list:
   `npx medusa db:migrate`. Never run it yourself.
 - Create links in code using link.create() or createRemoteLinkStep
 - Query linked data using query.graph()
-- **CRITICAL: Run build to validate implementation** (catches type errors and issues)
+- **Validate the implementation** with the checks in `SKILL.md`, "Validating Implementation". The full build
+  belongs to the user.
 
 ## Optional: Add Linked ID in Custom Data Model
 

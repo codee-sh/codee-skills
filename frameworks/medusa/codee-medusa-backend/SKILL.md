@@ -1,6 +1,6 @@
 ---
 name: codee-medusa-backend
-description: Load automatically when planning, researching, or implementing ANY Medusa backend features (custom modules, API routes, workflows, data models, module links, business logic). REQUIRED for all Medusa backend work in ALL modes (planning, implementation, exploration). Contains architectural patterns, best practices, and critical rules that MCP servers don't provide.
+description: Load automatically when planning, researching, implementing, or reviewing ANY Medusa backend features (custom modules, API routes, workflows, data models, module links, business logic). REQUIRED for all Medusa backend work in ALL modes (planning, implementation, exploration, review). Contains architectural patterns, best practices, and critical rules that MCP servers don't provide.
 ---
 
 # Medusa Backend Development
@@ -38,7 +38,7 @@ own conventions, its test rules, or its frontend guidance - load the skill that 
 
 **The quick reference below is NOT sufficient for implementation.** You MUST load relevant reference files before writing code for that component.
 
-**Load these references based on what you're implementing:**
+**Load these references based on what you write or review:**
 
 - **Creating a module?** → MUST load `references/custom-modules.md` first
 - **Creating workflows?** → MUST load `references/workflows.md` first
@@ -46,8 +46,13 @@ own conventions, its test rules, or its frontend guidance - load the skill that 
 - **Creating module links?** → MUST load `references/module-links.md` first
 - **Querying data?** → MUST load `references/querying-data.md` first
 - **Adding authentication?** → MUST load `references/authentication.md` first
+- **Defining a data model?** → MUST load `references/data-models.md` first
+- **Throwing or catching an error?** → MUST load `references/error-handling.md` first
+- **Writing a subscriber, a scheduled job or a workflow hook?** → MUST load
+  `references/subscribers-and-events.md`, `references/scheduled-jobs.md` or `references/workflow-hooks.md` first
 
-**Minimum requirement:** Load at least 1-2 reference files relevant to your specific task before implementing.
+**Load every reference that covers the task, not one or two.** A review loads the reference of everything the
+reviewed files contain, even when nothing new is created: a route is reviewed with the reference on API routes.
 
 ## Critical Architecture Pattern
 
@@ -172,7 +177,7 @@ const myWorkflow = createWorkflow(
 
 ## Common Mistakes Checklist
 
-Before implementing, verify you're NOT doing these:
+Before you finish an implementation, and on every file you review, verify the code does NOT do these:
 
 **Architecture:**
 - [ ] Calling module services directly from API routes

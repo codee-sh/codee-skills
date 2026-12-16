@@ -1,6 +1,6 @@
 ---
 name: codee-medusa-admin-dashboard
-description: Load automatically when planning, researching, or implementing Medusa Admin dashboard UI (widgets, custom pages, forms, tables, data loading, navigation). REQUIRED for all admin UI work in ALL modes (planning, implementation, exploration). Contains design patterns, component usage, and data loading patterns that MCP servers don't provide.
+description: Load automatically when planning, researching, implementing, or reviewing Medusa Admin dashboard UI (widgets, custom pages, forms, tables, data loading, navigation). REQUIRED for all admin UI work in ALL modes (planning, implementation, exploration, review). Contains design patterns, component usage, and data loading patterns that MCP servers don't provide.
 ---
 
 # Medusa Admin Dashboard Customizations
@@ -26,7 +26,7 @@ Build custom UI extensions for the Medusa Admin dashboard using the Admin SDK an
 
 **The quick reference below is NOT sufficient for implementation.** You MUST load relevant reference files before writing code for that component.
 
-**Load these references based on what you're implementing:**
+**Load these references based on what you write or review:**
 
 - **Choosing a component, hook or helper?** → MUST load `references/components.md` first
 - **Creating a file in `src/admin`, or deciding where code goes?** → MUST load `references/file-structure.md` first
@@ -37,7 +37,8 @@ Build custom UI extensions for the Medusa Admin dashboard using the Admin SDK an
 - **Adding navigation?** → MUST load `references/navigation.md` first
 - **Styling components?** → MUST load `references/typography.md` first
 
-**Minimum requirement:** Load at least 1-2 reference files relevant to your specific task before implementing.
+**Load every reference that covers the task, not one or two.** A review loads the reference of everything the
+reviewed files contain, even when nothing new is created: a form is reviewed with the reference on forms.
 
 ## When to Use This Skill vs MedusaDocs MCP Server
 
@@ -170,14 +171,14 @@ const RelatedProductsWidget = ({ data: product }) => {
   // Display query - loads on mount
   const { data: displayProducts } = useQuery({
     queryFn: () => fetchSelectedProducts(selectedIds),
-    queryKey: ["related-products-display", product.id],
+    queryKey: productsQueryKeys.list({ id: selectedIds }),
     // No 'enabled' condition - loads immediately
   })
 
   // Modal query - loads when needed
   const { data: modalProducts } = useQuery({
     queryFn: () => sdk.admin.product.list({ limit: 10, offset: 0 }),
-    queryKey: ["products-selection"],
+    queryKey: productsQueryKeys.list({ limit: 10, offset: 0 }),
     enabled: modalOpen, // OK for modal-only data
   })
 
@@ -186,10 +187,10 @@ const RelatedProductsWidget = ({ data: product }) => {
     mutationFn: updateFunction,
     onSuccess: () => {
       // Invalidate display data query to refresh UI
-      queryClient.invalidateQueries({ queryKey: ["related-products-display", product.id] })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
       // Also invalidate the entity query
-      queryClient.invalidateQueries({ queryKey: ["product", product.id] })
-      // Note: No need to invalidate modal selection query
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.detail(product.id) })
+      // Note: lists() reaches the modal's list too; a closed modal's query is not refetched
     },
   })
 
@@ -228,7 +229,7 @@ const BrokenWidget = ({ data: product }) => {
 
 ## Common Mistakes Checklist
 
-Before implementing, verify you're NOT doing these:
+Before you finish an implementation, and on every file you review, verify the code does NOT do these:
 
 **Data Loading:**
 - [ ] Using regular fetch() instead of Medusa JS SDK (causes missing auth header errors)
@@ -297,19 +298,19 @@ import { sdk } from "[LOCATE SDK INSTANCE IN PROJECT]"
 
 // ✅ CORRECT - Built-in endpoint: Use existing SDK method
 const { data: product } = useQuery({
-  queryKey: ["product", productId],
+  queryKey: productsQueryKeys.detail(productId),
   queryFn: () => sdk.admin.product.retrieve(productId),
 })
 
 // ✅ CORRECT - Custom endpoint: Use sdk.client.fetch()
 const { data: reviews } = useQuery({
-  queryKey: ["reviews", product.id],
+  queryKey: reviewQueryKeys.list({ product_id: product.id }),
   queryFn: () => sdk.client.fetch(`/admin/products/${product.id}/reviews`),
 })
 
 // ❌ WRONG - Using regular fetch
 const { data } = useQuery({
-  queryKey: ["reviews", product.id],
+  queryKey: reviewQueryKeys.list({ product_id: product.id }),
   queryFn: () => fetch(`http://localhost:9000/admin/products/${product.id}/reviews`),
   // ❌ Error: Missing Authorization header!
 })
@@ -321,7 +322,7 @@ const createReview = useMutation({
     body: data
   }),
   onSuccess: () => {
-    queryClient.invalidateQueries({ queryKey: ["reviews", product.id] })
+    queryClient.invalidateQueries({ queryKey: reviewQueryKeys.lists() })
     toast.success("Review created")
   },
 })
