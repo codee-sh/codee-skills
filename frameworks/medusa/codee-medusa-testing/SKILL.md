@@ -1,11 +1,11 @@
 ---
 name: codee-medusa-testing
-description: Which test a Medusa backend change owes, at which layer, and how to write it - steps, workflows, module services, API routes, subscribers, jobs, utils. Load it BEFORE writing or reviewing such code, when a test fails on mocks or MikroORM metadata, and on "add a test", "write tests", "test coverage".
+description: Which test a Medusa change owes, at which layer, and how to write it - steps, workflows, module services, API routes, subscribers, jobs, utils, and Admin forms and pages. Load it BEFORE writing or reviewing such code, when a test fails on mocks or MikroORM metadata, and on "add a test", "write tests", "test coverage".
 ---
 
 # Medusa Testing
 
-Pick the right test layer for a backend change and write it the way the repository
+Pick the right test layer for a change and write it the way the repository
 already does. Apply after `codee-ts-code-conventions` and
 `codee-medusa-backend-conventions` — those still govern naming, JSDoc, and clarity inside
 the test file.
@@ -29,6 +29,7 @@ Find the row for what you just wrote. The default is a fast unit test. A workflo
 | Custom API route — validator, middleware, handler, response shape | HTTP integration in `integration-tests/http/` — **required, run manually** | `medusaIntegrationTestRunner` + `api.*` | `references/api-routes-tests.md` |
 | A route's middleware or Zod validator | through that route's HTTP integration test — no test of its own | `medusaIntegrationTestRunner` + `api.*` | `references/api-routes-tests.md` |
 | Subscriber / scheduled job | unit for the handler's own logic; integration only if it must touch the container | plain Jest / `medusaIntegrationTestRunner` | `references/workflows-tests.md` |
+| Admin form or page, when its behavior changes | browser scenario, in a project that has such tests — **required, run manually** | the project's own, such as Playwright | the README of the project's browser tests |
 
 `references/medusa-test-utils.md` — condensed `@medusajs/test-utils` reference (runner
 signatures, `testSuite` shape, options) plus upstream doc links.
