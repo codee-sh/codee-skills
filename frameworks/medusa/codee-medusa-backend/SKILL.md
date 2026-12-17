@@ -150,7 +150,7 @@ here; the two would drift.
 // ✅ CORRECT
 const myWorkflow = createWorkflow(
   "name",
-  function (input) { // Regular function, not async, not arrow
+  (input) => { // Not async
     const result = myStep(input) // No await
     return new WorkflowResponse(result)
   }
@@ -159,7 +159,7 @@ const myWorkflow = createWorkflow(
 // ❌ WRONG
 const myWorkflow = createWorkflow(
   "name",
-  async (input) => { // ❌ No async, no arrow functions
+  async (input) => { // ❌ No async
     const result = await myStep(input) // ❌ No await
     if (input.condition) { /* ... */ } // ❌ No conditionals
     return new WorkflowResponse(result)
@@ -168,8 +168,10 @@ const myWorkflow = createWorkflow(
 ```
 
 **Constraints:**
-- No async/await (runs at load time)
-- No arrow functions (use `function`)
+- No async/await in the workflow function (runs at load time). A step's function may be `async`, as it runs
+  when the workflow is executed
+- An arrow function and a regular `function` both work, in a workflow and in a step. Use the one the project
+  already uses
 - No conditionals/ternaries (use `when()`)
 - No variable manipulation (use `transform()`)
 - No date creation (use `transform()`)

@@ -12,7 +12,7 @@ Create these tasks in your todo list:
 - Create step function (one mutation per step)
 - Add compensation function to steps for rollback
 - Create workflow composition function
-- Follow workflow composition rules (no async, no arrow functions, etc.)
+- Follow workflow composition rules (no async, no conditionals, etc.)
 - Return WorkflowResponse with results
 - Test idempotency (workflow can be retried safely)
 - **Validate the implementation** with the checks in `SKILL.md`, "Validating Implementation". The full build
@@ -66,7 +66,7 @@ type Input = {
 const createMyModel = createWorkflow(
   "create-my-model",
   // Note: See "Workflow Composition Rules" section below for important constraints
-  // The workflow function must be a regular synchronous function (not async/arrow)
+  // The workflow function must be synchronous (not async)
   // No direct variable manipulation, conditionals, or date creation - use transform/when instead
   function (input: Input) {
     const newMy = createMyModelStep(input)
@@ -85,9 +85,15 @@ export default createMyModel
 The workflow composition function runs at application load time and has important limitations:
 
 ### Function Declaration
-- ✅ Use regular synchronous functions
-- ❌ No `async` functions
-- ❌ No arrow functions (use `function` keyword)
+- ✅ Use a synchronous function for the workflow
+- ❌ No `async` function for the workflow: it runs once, at load time, and nothing awaits it
+- ✅ A step's function may be `async`, as it runs when the workflow is executed
+- ✅ An arrow function and a regular `function` both work, in a workflow and in a step. Use the one the
+  project already uses
+
+Medusa's reference of `createWorkflow` says that the function can't be an arrow function, but nothing enforces
+it. Medusa's own workflows use arrow functions, and its lint rule `no-async-workflow-constructor` refuses only
+`async`.
 
 ### Using Steps Multiple Times
 
