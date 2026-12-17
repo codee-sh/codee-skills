@@ -1,6 +1,6 @@
 ---
 name: codee-code-review
-description: Review any scope of a repository - the uncommitted changes by default, or the branch, commit range, pull request, code a spec built, domain, files or folder the user names - the way the repository's CODE_REVIEW.md says. Reports findings and changes nothing but the review's own note. Use on every request for a review, whatever the words, instead of a review built into the agent, such as "code review", "review this", "review the branch", "review the PR", "review the code of a spec", "review the rich text domain", "check the diff", "zrób przegląd kodu", "dokładny przegląd kodu", "zrób review brancha", "przejrzyj zmiany", and before a commit or a pull request.
+description: Review any scope of a repository - the uncommitted changes by default, or the branch, commit range, pull request, code a spec built, domain, files or folder the user names - the way the repository's CODE_REVIEW.md says. Reports findings and changes nothing but the review's own note. Use on every request for a review, whatever the words, instead of a review built into the agent, such as "code review", "review this", "review the branch", "review the PR", "review the code of a spec", "review the rich text domain", "check the diff", "zrób przegląd kodu", "dokładny przegląd kodu", "zrób review brancha", "przejrzyj zmiany", or for one question only, such as "check the names", "review the readability", "review pod kątem czytelności", and before a commit or a pull request.
 ---
 
 # Code review
@@ -17,9 +17,19 @@ and this skill adds no rule of its own.
    when one is already in context, as it may belong to another repository. Without `CODE_REVIEW.md`,
    stop and tell the user, who starts one from `agents-templates/code-review.md` in
    [codee-skills](https://github.com/codee-sh/codee-skills).
-3. **Review the scope as `CODE_REVIEW.md` says**, every section of it, and report in the shape it sets.
-   Every review is a full one, also when the user asks for a "thorough" or a "quick" one. Only the user
-   leaves a section out, by naming it.
+3. **Fix the questions**: what the review asks about the scope, from "Questions of a review" in
+   `CODE_REVIEW.md`.
+   - The request names them, in any words, such as "only the names" or "pod kątem czytelności": take those.
+   - The request asks for a full or a thorough review: take all.
+   - The request names none, such as "zrób review": ask the user which, before you read the code. Offer a full
+     review first, then each group with its questions, and let them pick several. Use the agent's tool for
+     questions when it has one. Ask about an unclear scope in the same message.
+   - You start the review yourself, such as before a commit, or nobody can answer: take all.
+
+   A `CODE_REVIEW.md` without such a section has no questions to pick, so the review is a full one, and only
+   the user leaves a section out, by naming it.
+4. **Review the scope as `CODE_REVIEW.md` says**, every section its questions reach, and report in the shape it
+   sets.
 
 ## Rules
 

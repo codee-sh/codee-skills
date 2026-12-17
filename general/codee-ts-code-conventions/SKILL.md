@@ -11,8 +11,8 @@ formatting.
 
 ## References
 
-This file holds comments, JSDoc, identifier names and function bodies. Load a
-reference before the work it covers:
+This file holds comments, JSDoc, identifier names and function bodies, with the
+Readability check. Load a reference before the work it covers:
 
 - **Naming a function, a symbol or a file?** MUST load
   `references/function-and-file-names.md` first: the verb table, file names, the
@@ -123,6 +123,8 @@ by that name alone. The file's name already says whose props they are.
 A body reads from top to bottom, one decision or one computation at a time. The
 rules hold for every function, a framework's units included.
 
+- **One body does one job.** A body that reads, then builds, then logs calls a named
+  helper for each part, and itself only says in which order they run.
 - **Compute first, then build.** An object, an array or a call's arguments take
   values that are ready. Work that takes more than one short expression gets a
   constant or a named helper above it:
@@ -162,6 +164,25 @@ rules hold for every function, a framework's units included.
   }
   ```
 
+- **One decision is made in one place.** The same condition is not checked again
+  further down, and a value is not set by one condition and extended by another.
+  Both become one helper that returns the whole value. An object's optional keys,
+  as above, are the exception:
+
+  ```ts
+  // Wrong
+  const fields = selection ? listSelectedFields(selection) : ["*"]
+
+  if (withLines && !selection) {
+    fields.push("lines.*")
+  }
+
+  // Correct
+  const fields = selection
+    ? listSelectedFields(selection)
+    : listAllFields(withLines)
+  ```
+
 - **No condition inside a condition.** A nested ternary becomes a helper with
   early returns.
 - **A condition of more than one part gets a name.** A `filter`, `some` or `find`
@@ -190,6 +211,27 @@ rules hold for every function, a framework's units included.
 
 Where a helper goes is in `references/code-layout.md`, "When a helper leaves its
 unit".
+
+### Readability check
+
+Run it on every function a review or a change touches, one at a time, with its
+private helpers and its callbacks. A review reports each "no" as a finding, with
+the line and what a reader has to work out there.
+
+1. **Job.** Does the body do one job, with a named helper for each part of it?
+2. **Values.** Is every value that takes more than one short expression computed and
+   named before it goes into an object, an array or a call?
+3. **Decisions.** Is each decision made once, and each value set in one place, an
+   object's optional keys apart?
+4. **Optional keys.** Is each added by an `if`, with no spread of a condition?
+5. **Conditions.** Is there no condition inside a condition, and does each one that
+   does not read at a glance have a name?
+6. **Errors.** Is everything that can throw on a line of its own?
+7. **Chains.** Is there no second chain inside a callback?
+8. **Names.** Does each variable say what it contains? See "Identifier names".
+
+The length of a file is no answer to any of them: JSDoc and named helpers make a
+file longer and its bodies shorter.
 
 ## Related Skills
 
