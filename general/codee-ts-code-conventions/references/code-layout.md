@@ -106,8 +106,9 @@ from there.
 A unit is the function, component, route or framework step whose body holds the code. A helper leaves
 it in one of two ways, each with its own rule.
 
-- **The unit's own algorithm stays in its body.** A step of it - picking keys, writing one line of a
-  message - is no subject of its own and gets no name.
+- **The unit's own algorithm stays in its body** while it reads at a glance. A short step of it, such as
+  writing one line of a message, is no subject of its own and gets no name. A step that would put work
+  inside a literal, or a second chain inside a callback, gets one (see `SKILL.md`, "Function bodies").
 - **A named helper goes to a file of its own beside its caller, even with one consumer.** A function the
   unit calls by name - a check, a builder, a formatter, with its parameters, its result and its JSDoc -
   is a subject of its own. It goes to the caller's folder or to the `utils/` of that folder, as
