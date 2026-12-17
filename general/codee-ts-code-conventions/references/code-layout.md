@@ -34,20 +34,35 @@ cases its framework brings; it does not restate these rules.
     step: its contract, such as a workflow's input and output or a component's props, and the parts of
     its algorithm, such as a mask built from other constants or the context its walk carries. A
     contract stays there for good: another caller imports it from the unit's file, as it imports the
-    unit. A message, a limit or a rule of the domain is the domain's even while one unit reads it, so
-    it goes to `constants/` from the start.
+    unit. The one exception is a contract that a helper in another folder needs too, such as the part's
+    `utils/`. It goes to the domain's `types/`, as the two folders would import each other. A message, a
+    limit or a rule of the domain is the domain's even while one unit reads it, so it goes to
+    `constants/` from the start.
   - **A table that holds components or functions,** such as a toolbar's controls or a registry of
     definitions, is neither: it keeps a file named after it.
 - **A subfolder groups a part of the domain the rest reads as a unit** - a family of implementations,
   one provider per file in `providers/` - never a kind of file.
-- **A subfolder's entry is the file named after its main export,** such as `validate/validate-document.ts`
-  or `render/build-render-tree.ts`. `index.ts` is only a package's entry, or a component folder's where a
-  framework skill says so.
-- **A domain folder is split into parts.** A part is the functions that do one job of the domain, such as
-  its schema or what the store reads of it. It gets a subfolder named after the job, with the helpers
-  only it uses beside its main function. What several parts use goes to the domain's `utils/`. A folder
-  stays flat only while the whole domain is one part, such as `cache/`. The jobs decide, not the number
-  of files. `types/` and `constants/` are no parts.
+- **A subfolder's entry is the file named after its main export,** such as
+  `schema/build-document-schema.ts` or `table/validate-table.ts`. `index.ts` is only a package's entry,
+  or a component folder's where a framework skill says so.
+- **A domain folder is split into parts by topic.** A part is the functions about one topic of the domain,
+  such as its schema or its table. It gets a subfolder named after the topic, never after an action:
+  `schema/` or `table/`, not `prepare/` or `validate/`. A folder stays flat only while the whole domain is
+  one topic, such as `cache/`. The topics decide, not the number of files. `types/` and `constants/` are
+  no parts.
+- **In a domain folder, `utils/` is for small helpers only.** What a function does decides where it goes,
+  not who calls it:
+  - **A step of the domain** prepares, validates or builds something of it, such as
+    `validateTableColumns`. It goes to the top of its part, even with one caller. A helper that runs a
+    step is a step too.
+  - **A small helper** answers a question, finds, lists, picks or formats something, or puts an item into
+    a list, such as `isSortableColumn`. It goes to the `utils/` of its part, or to the domain's `utils/`
+    when several parts use it.
+  - **A part's main functions** stay at its top whatever they do. So a part made of small helpers alone
+    has no `utils/`.
+- **Beside a unit of the framework, every plain function is a helper.** In the folder of a component or a
+  workflow, the unit is the main thing. A function beside it goes to `utils/`, also when it builds or
+  validates something.
 - **No two folders import each other.** A folder reads only the folders it builds on. When two need
   each other, the part both need moves to the lower one, or the caller composes them: it calls the
   first and hands the result to the second.
@@ -77,7 +92,8 @@ one exists, import it, and extend it when it misses a case. Never write a second
 A helper sits with the narrowest code that uses it, and moves up only when a consumer outside that
 owner appears:
 
-1. one feature or one unit - its own file, or the feature's `utils/`;
+1. one part of a domain, one feature or one unit - a file of its own, in the part or in the feature's
+   `utils/`;
 2. several features of one domain - the domain's helper folder;
 3. several domains - the app's helper folder, by the domain the helper is about;
 4. code outside the app or package - the shared folder.
@@ -94,8 +110,9 @@ it in one of two ways, each with its own rule.
   message - is no subject of its own and gets no name.
 - **A named helper goes to a file of its own beside its caller, even with one consumer.** A function the
   unit calls by name - a check, a builder, a formatter, with its parameters, its result and its JSDoc -
-  is a subject of its own. It goes to the caller's folder, in a file named after it, so it is found by
-  its name and the caller's file holds only the caller. One helper moves as a set of parallel ones does,
+  is a subject of its own. It goes to the caller's folder or to the `utils/` of that folder, as
+  [Folders by domain](#folders-by-domain) says. The file is named after it, so it is found by its name
+  and the caller's file holds only the caller. One helper moves as a set of parallel ones does,
   such as the checks of one config. A framework skill may keep its units out of this case.
 - **Functions that call each other stay in one file,** named after the one called from outside. They are
   one subject, such as a block's schema and the schema of the areas inside it, and two files would import
@@ -154,9 +171,9 @@ as a finding.
 
 1. **Role.** Is the file a unit - a function the app calls, a component, a workflow, a step - a helper,
    technical code or shared code? See [Folder roles](#folder-roles).
-2. **Folder.** Does it sit where its role and domain put it: in a folder named after its subject, a
-   helper in the subfolder of the one part that uses it or in the `utils/` of what several parts use, and
-   flat in the domain folder only while the domain is one part? See
+2. **Folder.** Does it sit where its role and domain put it: in a part named after its topic and not after
+   an action, a step of the domain at the top of its part, a small helper in the `utils/` of its part or
+   of the domain, and flat in the domain folder only while the domain is one topic? See
    [Folders by domain](#folders-by-domain) and [The narrowest owner](#the-narrowest-owner).
 3. **Name.** Is the file named after its export, a subfolder's entry after its main export, a file in
    `types/` or `constants/` after its subject, and no file or folder after a kind of code but those two
@@ -165,8 +182,8 @@ as a finding.
    `constants/` or `types/`, a unit's contract and algorithm parts in the unit's file, a table of
    components or functions in a file of its own? See [Folders by domain](#folders-by-domain).
 5. **Subject.** Does the file hold one subject, with every named helper its unit calls in a file of its
-   own beside it? A pair that writes and reads one format is one subject, and so are functions that call
-   each other. See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
+   own, beside it or in `utils/`? A pair that writes and reads one format is one subject, and so are
+   functions that call each other. See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
 6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of
    the framework or of the app's other folders? See [Folders by domain](#folders-by-domain) and
    [Folder roles](#folder-roles).
