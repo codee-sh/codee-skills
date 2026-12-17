@@ -129,7 +129,7 @@ entry per package.
 
 ## Why
 
-<!-- The problem or the need behind it; link the issue or the spec. -->
+<!-- The problem or the need behind it; link the issue, if there is one. -->
 
 ## How
 

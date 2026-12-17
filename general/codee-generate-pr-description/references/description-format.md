@@ -51,10 +51,9 @@ For example:
 ## Writing Rules
 
 - Describe outcomes rather than listing changed files.
-- Say little about specs: at most one line that links the spec the change
-  implements, in the section that asks why, and often none. Leave out a
-  spec's phases, step numbers, tracker state and lifecycle, such as a spec
-  written, reviewed or closed.
+- Do not mention or link specs, even when the template asks for one. State
+  the reason for the change in the description itself. Only a pull request
+  that changes nothing but specs describes what changes in them.
 - Consolidate related changes into one bullet.
 - Use changed Changesets as the primary source for user-facing changes when
   the repository uses Changesets.
@@ -77,7 +76,7 @@ The template's headings, their order and its checklist are the description's str
 headings above are not added. The writing rules above still apply to every section.
 
 - Fill each heading with what it asks for, from the same evidence: user-facing changes and
-  Changesets where it asks what changed, the reason or the linked issue or spec where it asks why,
+  Changesets where it asks what changed, the reason or the linked issue where it asks why,
   boundaries, data flow, public API and database impact where it asks how, and observed results only
   where it asks about testing.
 - Drop the template's HTML comments and placeholder text once the section is filled.
