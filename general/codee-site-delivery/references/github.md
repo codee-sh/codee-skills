@@ -79,7 +79,7 @@ gh pr create \
 
 ## Why
 
-<!-- The problem or the need behind it. Link the issue or the spec. -->
+<!-- The problem or the need behind it. Link the issue, if there is one. -->
 
 ## How
 
