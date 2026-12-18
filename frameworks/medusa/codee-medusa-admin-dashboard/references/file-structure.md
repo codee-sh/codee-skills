@@ -40,6 +40,8 @@ src/admin/
 │   ├── brand-create-form/               config.ts, brand-create-form.tsx, index.ts
 │   ├── brand-edit-form/
 │   └── common/                          shared inside this feature only
+│       ├── brand-form/utils/            the hooks and helpers of one topic
+│       └── utils/                       helpers of several topics only
 ├── components/                          shared by two or more features
 │   ├── common/
 │   ├── inputs/
@@ -93,8 +95,13 @@ component, named `<item>-<role>`, where `<item>` is the resource in the singular
 | Form | `<item>-<action>-form/` | `config.ts`, `<item>-<action>-form.tsx`, `index.ts` - see "File structure" in `forms.md` |
 | Picker, modal content | `<item>-<name>-picker/` | as a component |
 
-Code used by two components of one feature goes to the feature's `common/`. Code used by two features
-moves to `components/` - not before the second one needs it.
+Code used by two components of one feature goes to the feature's `common/`. A component gets a folder of
+its own there, as anywhere. Hooks and helpers go to a folder named after their topic, with `hooks/` and
+`utils/` inside, such as `common/brand-form/utils/`. A reader finds a helper by its topic, while one flat
+`utils/` grows into a list that nothing groups. Only a helper or a hook of several topics, which belongs
+to none of them, goes to `common/utils/` or `common/hooks/`.
+
+Code used by two features moves to `components/` - not before the second one needs it.
 
 ## Shared components
 
