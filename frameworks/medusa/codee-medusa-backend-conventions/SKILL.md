@@ -38,6 +38,7 @@ Each is stated in full in its reference; this list only points there.
   reach data through a workflow, reads included.
 - A step reads, decides or writes - one of the three - and takes only the step prefixes.
 - Every `when()` is named, and a `transform()` callback stays one level deep.
+- A step whose result one branch alone uses runs in that branch's `when()`.
 - Every `createWorkflow` and `createStep` has a JSDoc block.
 - A helper leaves a step for a second consumer, or for one of the cases `file-layout.md` lists;
   testability is never a reason.
