@@ -35,6 +35,26 @@ what the workflow engine shows for the branch, and it lets several `when()` bloc
 another in the same workflow. Medusa's own constraint - a nested `when()` breaks the outer block at
 composition - is in `codee-medusa-backend` `references/workflows.md`, "Conditional Logic".
 
+**A step whose result one branch alone uses runs in that branch's `when()`.** It does not run for
+every input while a `transform()` drops its result. A read that runs for nothing costs a query on
+every call, and the workflow's JSDoc then lists a step that does nothing for that input:
+
+```ts
+// Wrong: the versions are read for every save, and used with drafts only
+const versions = listVersionsStep({ document_id: input.id })
+const latest = transform({ versions, options }, ({ versions, options }) =>
+  options.drafts ? versions[0] : undefined
+)
+
+// Correct: the read runs only where its result is used
+const versions = when("list-draft-versions", { options }, ({ options }) => options.drafts)
+  .then(() => listVersionsStep({ document_id: input.id }))
+const latest = transform({ versions }, ({ versions }) => versions?.[0])
+```
+
+A `when()` that is skipped returns `undefined`. A later step that needs a value either way gets it
+from a `transform()` that fills in the skipped case, as `latest` does above.
+
 **A `transform()` callback stays one level deep.** It takes the step results and assembles the
 output. The work done for each item - finding its related records, deciding a value from them -
 goes into a named function that the callback calls once per item:
