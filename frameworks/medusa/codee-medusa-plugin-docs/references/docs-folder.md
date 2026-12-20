@@ -35,6 +35,10 @@ when it has one, introduces the folder. A page and a folder of the same name (`g
 - Code examples use the package's public entry points and the current config types. An example that no
   longer compiles is a bug.
 - Links are relative (`./configuration.md#subscribers`), and an anchor is the heading's GitHub slug.
+- **A link carries words, never code.** The code stays a plain code span beside the link:
+  ``when its [Store config](./fields.md#store-config) sets `filterable: true` ``, not
+  ``with [`store: { filterable: true }`](./fields.md#store-config)``. A code span in a link reads as a
+  second kind of badge, and its underline runs under the space beside it.
 - A rule is explained in one page and linked from the others, never copied.
 - **What Medusa documents stays in Medusa's docs.** Authentication, the publishable API key, `fields`,
   pagination, the error format, the JS SDK, and Medusa's own modules and workflows get a link, not an
@@ -49,14 +53,15 @@ when it has one, introduces the folder. A page and a folder of the same name (`g
 
 ## Section layout
 
-A reader scans a section for the option, the shape or the error they need. Prose explains, and a table,
-a list or a code block holds what they look up.
+A reader scans a section for the option, the shape or the error they need. Prose explains, and a list
+of properties, a list or a code block holds what they look up. A table only compares things side by
+side, such as what each kind of field matches.
 
 - **Opening.** One to three sentences on what the feature is and what it is for, then the smallest
   example that works, before any option.
-- **Options.** A table, one row per key: `| Option | Type | Default | Description |`, with a description
-  of one sentence. An option that needs an example, or more than two sentences, gets a `###` of its own
-  below the table.
+- **Options.** A list of properties, as [Properties](#properties) shows, one item per key, with a
+  description of one or two sentences. An option that needs an example, or more than two sentences,
+  gets a `###` of its own below the list.
 - **Values of an option.** A list, each value in bold code: ``- **`"create"`** - adds a document``.
 - **Data shapes.** A config object, a request body, a response or a stored value is a code block, never
   a sentence: a `ts` block for its type, and a `json` block for an example value. Name the exported type
@@ -72,6 +77,56 @@ a list or a code block holds what they look up.
 - **Sentences and paragraphs** follow `codee-writing-style`, and a list item is one or two sentences.
 - **Code blocks** always name their language. Code from a file starts with a comment naming it,
   `// src/cms/config.ts`, and `// ...` marks what is left out.
+- **Lines of code** stay within 70 characters, so an example beside its text reads without a scroll.
+  Prettier with `--print-width 70` wraps a `ts` block. A fragment, such as an object alone, goes
+  through a wrapper Prettier reads as an expression, `const __x = <fragment>`, stripped after: read as
+  statements, `{ a, b }` becomes `{ ;(a, b) }`, so a line that starts with `;` marks a broken block.
+  A `json` block is printed as `JSON.stringify(value, null, 2)` prints it, every object and array on
+  lines of its own, however short. Prettier would join a short one back into one line. A cURL request puts the URL without
+  its query on the first line, and each parameter on a line of its own with `-G` and `-d`:
+
+  ```bash
+  curl -G 'http://localhost:9000/store/cms/post' \
+    -d 'featured=true' \
+    -d '$or[0][tag_ids]=cnttag_01JD8R2B' \
+    -H "x-publishable-api-key: pk_..."
+  ```
+
+  A parameter with a `$` goes in `'` quotes. A JS SDK request does the same: every object in `query`
+  and `body`, a short or nested one included, breaks after its `{`, so each key has a line of its own,
+  and Prettier keeps them so:
+
+  ```ts
+  const { documents } = await sdk.client.fetch<{
+    documents: { id: string }[]
+  }>("/store/cms/post", {
+    query: {
+      featured: true,
+      published_on: {
+        $gte: "2026-10-01",
+      },
+    },
+  })
+  ```
+
+  A path too long for one line, such as one with two IDs, stays whole.
+
+### Properties
+
+A list of properties holds the keys of an option, the parameters of a route and the fields of an
+answer, one item per key. Each item of the first level is the key in bold code, its type and
+`optional` in parentheses, and its description after ` - `. A default ends the description. A key of
+an object nests under it by two spaces:
+
+```markdown
+- **`limit`** (number, optional) - The most documents to answer. Default: `20`.
+- **`store`** (object, optional) - How the collection serves the Store API.
+  - **`hidden`** (boolean, optional) - Keeps the collection out of the Store API.
+```
+
+Every item of the first level has its type, so a docs site can tell a list of properties from any
+other list and render each item as a row, as mostrajs.com does. Keys that share one description are
+named together: ``- **`created_at`**, **`updated_at`** (string) - ...``.
 
 ### Headings
 
@@ -83,8 +138,7 @@ A docs site lists a page's headings in its table of contents, so a heading is re
   `When the plugin refuses a slug`.
 - **One level per idea.** A `##` with a single `###` under it merges into one, and a part of a topic
   sits under the topic's `##`, not beside it.
-- **Every 200 to 300 words.** A page whose table of contents passes about 15 entries holds two topics,
-  and splits.
+- **Every 200 to 300 words.**
 - **A renamed heading** changes its slug, so every link to it changes along.
 
 ## API reference
@@ -94,15 +148,31 @@ a reader finds a route where Medusa's own docs taught them to look:
 
 1. **The opening** says what the routes are for and their prefix, such as `/store/cms`.
 2. **General sections**, only for what the plugin adds, each linking Medusa's section for the rest:
-   authentication, field selection, pagination, and the workflows behind the routes.
+   authentication, field selection, pagination, filters, and the workflows behind the routes. Each
+   subsection that shows a request has prose first, then the request as code tabs, `JS SDK` and
+   `cURL`. A docs site puts the tabs beside the prose when the page is wide enough, as Medusa does.
 3. **The routes, grouped by resource**, a `##` per resource. Each route has:
    - a `###` title in words, such as `### List documents`, with the method and path under it in a code
      span, such as `` `GET /store/cms/:collection` ``
    - one sentence on what it does, and the workflow it runs
-   - **Path parameters**, **Query parameters** and **Request body**, each a bold label over a table,
-     left out when the route has none
-   - **Responses**: the success answer and its shape, then each error status the route gives, with the
-     plugin's message
+   - **Path parameters**, **Query parameters**, **Header parameters** and **Request body**, each a
+     bold label over a list of properties, left out when the route has none
+   - **Responses**, a bold label over one group per status, in ascending order. A group is the status
+     alone on a line in a code span, such as `` `200` ``, then the fields of the answer as a list of
+     properties, or a list of the cases that give the status, each with the plugin's message:
+
+     ```markdown
+     **Responses**
+
+     `200`
+
+     - **`document`** (object) - The document.
+
+     `404`
+
+     - An unknown document, with `Document "<id>" was not found in collection "<slug>"`.
+     ```
+
    - **Example**: a request and its answer, as code tabs: `JS SDK`, `cURL`, and `Result`
 
    The parts of a route are bold labels, not headings. A docs site builds its table of contents from
