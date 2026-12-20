@@ -35,8 +35,9 @@ module's rules there, beside its service. Only the module's `clients/` talk to t
 A unit in Medusa is a step, a workflow's composition function, a route handler, a subscriber or a
 job. The rule of `code-layout.md` holds, with one narrowing: a step keeps its logic and its named
 helpers in its own file, even when it runs several checks side by side, as the `createStep` harness
-tests them there. The line limit of that rule does not apply to a step. A helper leaves a step for a
-second consumer, or for one of these cases, with one consumer:
+tests them there. The rule that a named helper gets a file of its own beside its caller is for plain
+functions only. A helper leaves a step for a second consumer, or for one of these cases, with one
+consumer:
 
 - **A function a `transform()` callback calls** goes to `<domain>/utils/` with the unit test an
   exported util owes - see `workflows-and-steps.md`, "Workflow composition".

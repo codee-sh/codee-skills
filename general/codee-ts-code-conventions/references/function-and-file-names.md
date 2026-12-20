@@ -19,10 +19,9 @@ difference, linking here. The names of variables, callback parameters and props 
 - **A file is named after its export, in kebab-case.** `validate-order-lines.ts` exports
   `validateOrderLines`; a component file exports the PascalCase component of the same name. A reader who
   sees the symbol finds the file, and the other way round.
-- **A file holds one subject:** one exported function, named after the file. A helper that only this
-  file calls stays in it, not exported. A helper that a second file calls has a file of its own (see
-  `code-layout.md`, "When a helper leaves its unit"). A pair that writes and reads one format, with
-  the constant they share, is one subject - `formatErrors` and `parseErrors` in
+- **A file holds one subject:** one named function, its export. A helper it calls by name has a file of
+  its own beside it (see `code-layout.md`, "When a helper leaves its unit"). A pair that writes and
+  reads one format, with the constant they share, is one subject - `formatErrors` and `parseErrors` in
   `errors.ts` - as splitting them would put the format in two places. So are functions that call each
   other, in a file named after the one called from outside, as two files would import each other.
 - **Constants and types go by their scope** (see `code-layout.md`): the domain's to a file of its
@@ -31,9 +30,8 @@ difference, linking here. The names of variables, callback parameters and props 
   a toolbar's controls, a registry of definitions - keeps a file named after it.
 - **No file is named after a kind of code:** `helpers.ts`, `utils.ts`, `string.ts`, `misc.ts`,
   `types.ts` or `constants.ts` collect what has nothing in common but its kind, and each grows without a
-  limit. Each exported function goes to a file of its own. The domain's `types/` and `constants/`
-  folders are the one exception, as each holds one kind of declaration of one domain, a file per
-  subject.
+  limit. Each function goes to a file of its own. The domain's `types/` and `constants/` folders are the
+  one exception, as each holds one kind of declaration of one domain, a file per subject.
 
 ## Verbs
 
