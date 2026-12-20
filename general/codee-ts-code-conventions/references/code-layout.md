@@ -50,11 +50,11 @@ cases its framework brings; it does not restate these rules.
   `schema/` or `table/`, not `prepare/` or `validate/`. A folder stays flat only while the whole domain is
   one topic, such as `cache/`. The topics decide, not the number of files. `types/` and `constants/` are
   no parts.
-- **In a domain folder, `utils/` is for small helpers only.** What a function does decides where it goes,
-  not who calls it:
+- **In a domain folder, `utils/` is for small helpers only.** A helper that one file calls stays in that
+  file (see [When a helper leaves its unit](#when-a-helper-leaves-its-unit)). For a function with a file
+  of its own, what it does decides where it goes, not who calls it:
   - **A step of the domain** prepares, validates or builds something of it, such as
-    `validateTableColumns`. It goes to the top of its part, even with one caller. A helper that runs a
-    step is a step too.
+    `validateTableColumns`. It goes to the top of its part. A helper that runs a step is a step too.
   - **A small helper** answers a question, finds, lists, picks or formats something, or puts an item into
     a list, such as `isSortableColumn`. It goes to the `utils/` of its part, or to the domain's `utils/`
     when several parts use it.
@@ -92,11 +92,12 @@ one exists, import it, and extend it when it misses a case. Never write a second
 A helper sits with the narrowest code that uses it, and moves up only when a consumer outside that
 owner appears:
 
-1. one part of a domain, one feature or one unit - a file of its own, in the part or in the feature's
-   `utils/`;
-2. several features of one domain - the domain's helper folder;
-3. several domains - the app's helper folder, by the domain the helper is about;
-4. code outside the app or package - the shared folder.
+1. one file - in that file, not exported (see [When a helper leaves its unit](#when-a-helper-leaves-its-unit));
+2. several files of one part of a domain or one feature - a file of its own, in the part or in the
+   feature's `utils/`;
+3. several features of one domain - the domain's helper folder;
+4. several domains - the app's helper folder, by the domain the helper is about;
+5. code outside the app or package - the shared folder.
 
 A rule belongs to the domain that owns it, even when another domain reads it; the reader imports it
 from there.
@@ -109,12 +110,22 @@ it in one of two ways, each with its own rule.
 - **The unit's own algorithm stays in its body** while it reads at a glance. A short step of it, such as
   writing one line of a message, is no subject of its own and gets no name. A step that would put work
   inside a literal, or a second chain inside a callback, gets one (see `SKILL.md`, "Function bodies").
-- **A named helper goes to a file of its own beside its caller, even with one consumer.** A function the
-  unit calls by name - a check, a builder, a formatter, with its parameters, its result and its JSDoc -
-  is a subject of its own. It goes to the caller's folder or to the `utils/` of that folder, as
-  [Folders by domain](#folders-by-domain) says. The file is named after it, so it is found by its name
-  and the caller's file holds only the caller. One helper moves as a set of parallel ones does,
-  such as the checks of one config. A framework skill may keep its units out of this case.
+- **A named helper that one file calls stays in that file, not exported.** A function the unit calls
+  by name, such as a check, a builder or a formatter, keeps its name, its parameters and its JSDoc, and
+  sits above the unit. The file still exports one function, the unit, and is named after it. A reader
+  opens one file to read the unit, and the file's export is all the rest of the code can use.
+- **A helper gets a file of its own in one of these cases:**
+  - a second file calls it: it moves to the narrowest owner of both (see
+    [The narrowest owner](#the-narrowest-owner));
+  - the caller's file would pass 300 lines with it, JSDoc included: the largest helper moves to a file
+    of its own beside the caller, with the private helpers only it calls;
+  - one of the exceptions below.
+
+  Its file goes to the caller's folder or to the `utils/` of that folder, as
+  [Folders by domain](#folders-by-domain) says. A set of parallel helpers, such as the checks of one
+  config, moves together or stays together. A framework skill may narrow both rules for its units, such
+  as a step that keeps every helper whatever its length, or a component file that only renders and
+  leaves every helper to a `.ts` file.
 - **Functions that call each other stay in one file,** named after the one called from outside. They are
   one subject, such as a block's schema and the schema of the areas inside it, and two files would import
   each other.
@@ -182,9 +193,10 @@ as a finding.
 4. **Scope.** Is each constant and type in its scope: the domain's in a subject's file of its folder's
    `constants/` or `types/`, a unit's contract and algorithm parts in the unit's file, a table of
    components or functions in a file of its own? See [Folders by domain](#folders-by-domain).
-5. **Subject.** Does the file hold one subject, with every named helper its unit calls in a file of its
-   own, beside it or in `utils/`? A pair that writes and reads one format is one subject, and so are
-   functions that call each other. See [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
+5. **Subject.** Does the file export one function, keep unexported each named helper that only it
+   calls, stay under 300 lines, and leave a helper that a second file calls to a file of its own? A pair
+   that writes and reads one format is one subject, and so are functions that call each other. See
+   [When a helper leaves its unit](#when-a-helper-leaves-its-unit).
 6. **Imports.** Does no folder import one that imports it back, and does shared code import nothing of
    the framework or of the app's other folders? See [Folders by domain](#folders-by-domain) and
    [Folder roles](#folder-roles).

@@ -22,10 +22,14 @@ The scripts of the package's `package.json`:
 
 ```json
 "test:unit": "TEST_TYPE=unit jest --silent --runInBand",
-"test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
+"test:integration:http": "TEST_TYPE=integration:http LOG_LEVEL=error NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
 "test:integration:modules": "TEST_TYPE=integration:modules NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
 "test:db:generate": "DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres medusa db:generate <moduleKey>"
 ```
+
+`LOG_LEVEL=error` quiets Medusa's logger for the HTTP tests only. `medusaIntegrationTestRunner` leaves
+it at `http`, so the migrations of every Medusa module print before the result, and a terminal cuts a
+failed run's summary off. `moduleIntegrationTestRunner` sets `error` itself.
 
 `test:db:up` and `test:db:down` are scripts of the root `package.json` (`workspace.md`), as the Postgres
 serves every package.
