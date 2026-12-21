@@ -48,7 +48,7 @@ file name.
 | `count-` | counts the items of what it was given that fit a rule | a number | `countFormErrors(errors)` |
 | `find-` | searches for one item, or for the problems of a value | the item or `undefined`; the problems, empty when none | `findUserByEmail(users, email)`, `findFormErrors(values)` |
 | `describe-` | reads a definition as it is, judging nothing | a plain description of it | `describeSchema(schema)` |
-| `validate-` | checks its input against rules | nothing, or what it matched; throws at the first violation, or returns the verdict when the caller records failures instead of stopping | `validateOrderLines(lines)` |
+| `validate-` | checks its input against rules | nothing, or what it matched; throws at the first violation, or returns the verdict when the caller records failures instead of stopping. A check that also warns throws at an error and returns its warnings, empty when none | `validateOrderLines(lines)` |
 | `prepare-` | shapes its input into what a known consumer reads next; holds no check of its own, and runs the `validate-` helpers of its domain | the shaped value | `prepareInvoice(order, customer)` |
 | `build-` | builds a new object from a description | the object | `buildQuery(filters)` |
 | `map-` | copies a list or a tree with each item turned by a function the caller gives | the copy | `mapTree(tree, mapNode)` |
@@ -91,7 +91,8 @@ table names the project's own functions.
 - **`list-` or `count-`:** `count-` when the caller needs the number alone; a caller that reads the items
   too takes `list-` and its length.
 - **`validate-` or `prepare-`:** `validate-` judges and changes nothing; `prepare-` shapes and judges
-  nothing itself. A function that does both is a `prepare-` that calls a `validate-`.
+  nothing itself. A function that does both is a `prepare-` that calls a `validate-`. A `validate-`
+  that warns returns its warnings, and the `prepare-` that calls it gathers them.
 - **`prepare-` or `build-`:** `prepare-` readies input for a known next consumer - the registry a server
   reads, the rows a write makes; `build-` produces an object that stands on its own - a schema, a
   query, a message.
