@@ -10,8 +10,7 @@ A repository's pull request template, when it has one, sets the structure ("With
 
 ## Architecture
 
-- Describe meaningful boundaries, data-flow changes, public API changes, or
-  structural refactors.
+- Describe meaningful boundaries, data-flow changes, public API changes, or structural refactors.
 
 ## Database
 

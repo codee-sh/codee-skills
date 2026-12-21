@@ -52,8 +52,7 @@ One file at `<lessons.path>/<slug>.md`. The slug is the kebab-cased title, trunc
 # Clear a cache key before rewriting it
 
 <What happens, with the concrete evidence: the file, the API, the observed
-behavior, and what made it invisible. Name why it reproduces in one environment
-and not another when that is the point.>
+behavior, and what made it invisible. Name why it reproduces in one environment and not another when that is the point.>
 
 <The durable rule, stated as an instruction.>
 ```

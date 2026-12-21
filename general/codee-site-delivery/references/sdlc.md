@@ -7,22 +7,16 @@ The site's `SDLC.md`, at the repository's root. Fill every `<placeholder>` from 
 
 ## Purpose
 
-This file documents how work reaches `develop` and how `develop` reaches `<the site's domain>`. Humans read
-the process here, and the agent rules are in [AGENTS.md](AGENTS.md). <When the site has CONTRIBUTING.md:
-The branch model, the commands and the host's setup are in [CONTRIBUTING.md](CONTRIBUTING.md).>
+This file documents how work reaches `develop` and how `develop` reaches `<the site's domain>`. Humans read the process here, and the agent rules are in [AGENTS.md](AGENTS.md). <When the site has CONTRIBUTING.md: The branch model, the commands and the host's setup are in [CONTRIBUTING.md](CONTRIBUTING.md).>
 
-This repository runs the process **without autonomous agents**. No skill claims work, commits, or merges on
-its own. Every outward action is taken by a human or after explicit approval, per `Ask First` in
-[AGENTS.md](AGENTS.md).
+This repository runs the process **without autonomous agents**. No skill claims work, commits, or merges on its own. Every outward action is taken by a human or after explicit approval, per `Ask First` in [AGENTS.md](AGENTS.md).
 
-The site has no version of its own: nothing installs it, so there are no changesets, tags or releases. A
-merge into `develop` is the release.
+The site has no version of its own: nothing installs it, so there are no changesets, tags or releases. A merge into `develop` is the release.
 
 ## Roles
 
 - **Author** - the human or agent who writes the change.
-- **Reviewer** - reads the diff before the commit. The rules in [CODE_REVIEW.md](CODE_REVIEW.md) apply
-  whether the reviewer is a human or a skill.
+- **Reviewer** - reads the diff before the commit. The rules in [CODE_REVIEW.md](CODE_REVIEW.md) apply whether the reviewer is a human or a skill.
 - **Maintainer** - owns this document, and decides what is merged into `develop`.
 
 ## Work lifecycle
@@ -37,8 +31,7 @@ merge into `develop` is the release.
 
 ## Validation gate
 
-Every change passes the checks in [AGENTS.md, "Validation Commands"](AGENTS.md#validation-commands)
-before it lands, in their order. Any non-zero exit fails the gate and blocks the commit.
+Every change passes the checks in [AGENTS.md, "Validation Commands"](AGENTS.md#validation-commands) before it lands, in their order. Any non-zero exit fails the gate and blocks the commit.
 
 <With CI: CI in `.github/workflows/ci.yml` runs the gate on every pull request into `develop`.>
 <Without CI: No CI runs the gate on a pull request, so the author runs it and says so in the PR.>
@@ -51,6 +44,5 @@ merged PR. A pull request gets no deploy.
 <When another repository's release changes the site: A release of `<the package>` changes the site without
 a change here. Its release workflow calls the site's deploy hook once the package is published.>
 
-A broken deploy is rolled back in <the host's dashboard, where its deployments are listed>, to the previous
-version. Then it is fixed in a PR.
+A broken deploy is rolled back in <the host's dashboard, where its deployments are listed>, to the previous version. Then it is fixed in a PR.
 ```

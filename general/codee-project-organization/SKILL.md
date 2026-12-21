@@ -107,22 +107,7 @@ Replace all placeholder values (marked with `[...]`) with project-specific infor
 
 ## CLICKUP PROJECT STRUCTURE
 
-\```
-Space: [Project Name]
-│
-├── List: Backlog
-│   └── All tasks without an assigned sprint
-│
-├── List: Sprint 1 — [dates]
-├── List: Sprint 2 — [dates]
-├── ...
-│
-├── List: Bugs
-│   └── Reports from testing and client
-│
-└── List: Documentation / Decisions
-    └── Meeting notes, technical decisions
-\```
+\``` Space: [Project Name] │ ├── List: Backlog │   └── All tasks without an assigned sprint │ ├── List: Sprint 1 — [dates] ├── List: Sprint 2 — [dates] ├── ... │ ├── List: Bugs │   └── Reports from testing and client │ └── List: Documentation / Decisions └── Meeting notes, technical decisions \```
 
 ### Task statuses
 
@@ -169,13 +154,7 @@ Specification files are stored in `.ai/specs/` in the repository.
 
 ### Git branching
 
-\```
-main          — production (merge from release only)
-develop       — staging (integration)
-feature/xxx   — new feature (merge to develop)
-fix/xxx       — bug fix (merge to develop)
-release/x.x   — release candidate (merge to main)
-\```
+\``` main          — production (merge from release only) develop       — staging (integration) feature/xxx   — new feature (merge to develop) fix/xxx       — bug fix (merge to develop) release/x.x   — release candidate (merge to main) \```
 
 ### Code review
 
@@ -185,12 +164,7 @@ release/x.x   — release candidate (merge to main)
 
 ### Commit convention
 
-\```
-feat: add patients module [CU-xxx]
-fix: fix PESEL validation [CU-xxx]
-chore: update dependencies
-docs: update Swagger API
-\```
+\``` feat: add patients module [CU-xxx] fix: fix PESEL validation [CU-xxx] chore: update dependencies docs: update Swagger API \```
 
 ---
 

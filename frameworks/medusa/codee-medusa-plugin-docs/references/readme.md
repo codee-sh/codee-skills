@@ -103,8 +103,7 @@ Each package has its own version, changelog and releases.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to work on the packages, and [SDLC.md](SDLC.md) how a
-change is released.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to work on the packages, and [SDLC.md](SDLC.md) how a change is released.
 
 ## License
 

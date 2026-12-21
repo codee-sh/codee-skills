@@ -65,8 +65,7 @@ A maintainer who runs `changeset version` locally needs `GITHUB_TOKEN` for the l
 ```markdown
 # Changesets
 
-Each file here describes one user-facing change and its version bump. Add one with `yarn changeset`;
-`yarn changeset version` applies them at a release. The process is in [SDLC.md](../SDLC.md), "Release".
+Each file here describes one user-facing change and its version bump. Add one with `yarn changeset`; `yarn changeset version` applies them at a release. The process is in [SDLC.md](../SDLC.md), "Release".
 ```
 
 ## Scripts
@@ -239,11 +238,9 @@ Everything a contributor needs is in this file, at the repository's root, and no
 ````markdown
 # Contributing
 
-- [SDLC.md](SDLC.md) - how a change goes from an idea to a release: specs, branches, changesets, the
-  validation gate and the release.
+- [SDLC.md](SDLC.md) - how a change goes from an idea to a release: specs, branches, changesets, the validation gate and the release.
 - [CODE_REVIEW.md](CODE_REVIEW.md) - what a review checks and how severe a finding is.
-- [AGENTS.md](AGENTS.md) - the rules AI agents follow here. Each package adds its own in its `AGENTS.md`,
-  such as [packages/<name>/AGENTS.md](packages/<name>/AGENTS.md) with the package's public contract.
+- [AGENTS.md](AGENTS.md) - the rules AI agents follow here. Each package adds its own in its `AGENTS.md`, such as [packages/<name>/AGENTS.md](packages/<name>/AGENTS.md) with the package's public contract.
 
 ## Running <Package> in a Medusa project
 

@@ -31,8 +31,7 @@ Template:
 ```markdown
 # Payload security audit — status & plan
 
-**Date:** <YYYY-MM-DD>
-**Status:** in progress
+**Date:** <YYYY-MM-DD> **Status:** in progress
 
 Status markers: [done] · [partial] · [missing] · [out-of-repo] (infra/process)
 
