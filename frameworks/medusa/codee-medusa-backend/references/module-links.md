@@ -29,12 +29,10 @@ Create these tasks in your todo list:
 - Optional: Add linked ID in custom data model (if one-to-one or one-to-many)
 - Define the link in src/links/
 - Configure list or delete cascade options if needed
-- **STOP - migrations belong to the user.** Define the link, then ask the user to run
-  `npx medusa db:migrate`. Never run it yourself.
+- **CRITICAL: Run migrations: npx medusa db:migrate** (Never skip this step!)
 - Create links in code using link.create() or createRemoteLinkStep
 - Query linked data using query.graph()
-- **Validate the implementation** with the checks in `SKILL.md`, "Validating Implementation". The full build
-  belongs to the user.
+- **CRITICAL: Run build to validate implementation** (catches type errors and issues)
 
 ## Optional: Add Linked ID in Custom Data Model
 
@@ -102,7 +100,7 @@ For example, if you have a `Review` data model in a `ReviewModule`:
 - ✅ CORRECT: `ReviewModule.linkable.review` (works automatically)
 - ❌ WRONG: Adding `.linkable()` method to the Review model definition (not needed, causes errors)
 
-**⚠️ NEXT STEP**: A link is not live until the database is synced. Stop after defining it and ask the user to run `npx medusa db:migrate` (Step 3).
+**⚠️ NEXT STEP**: After defining a link, you MUST immediately proceed to Step 3 to run migrations (`npx medusa db:migrate`). Do not skip this step!
 
 ## Step 2: Link Configuration Options
 
@@ -134,7 +132,7 @@ export default defineLink(ProductModule.linkable.product, {
 
 ## Step 3: Sync Links (Run Migrations)
 
-**⚠️ STOP HERE**: After defining links, the link table still has to be created. That command is the user's to run, not yours - hand it over and wait. Until then the link does not work and every call through it fails.
+**⚠️ CRITICAL - DO NOT SKIP**: After defining links, you MUST run migrations to sync the link to the database. Without this step, the link will not work and you will get runtime errors.
 
 ```bash
 npx medusa db:migrate
@@ -314,45 +312,7 @@ const { data: products } = await query.graph({
 })
 ```
 
-### Using query.index() - Filter Across Linked Modules
-
-To filter by properties of linked modules (separate modules with module links), use `query.index()` from the Index Module:
-
-```typescript
-const query = container.resolve("query")
-
-// ✅ Filter products by linked brand name using Index Module
-const { data: products } = await query.index({
-  entity: "product",
-  fields: ["*", "brand.*"],
-  filters: {
-    brand: {
-      name: "Nike" // ✅ Works with Index Module!
-    }
-  }
-})
-```
-
-**Key Distinction:**
-- **Same module relations** (e.g., Product → ProductVariant): Use `query.graph()` - filtering works ✅
-- **Different module links** (e.g., Product → Brand): Use `query.index()` for filtering ✅
-
-**Index Module Requirements:**
-1. Install `@medusajs/index` package
-2. Add to `medusa-config.ts`
-3. Enable `MEDUSA_FF_INDEX_ENGINE=true` in `.env`
-4. Ask the user to run `npx medusa db:migrate`
-5. Mark properties as `filterable` in link definition:
-
-```typescript
-// src/links/product-brand.ts
-defineLink(
-  { linkable: ProductModule.linkable.product, isList: true },
-  { linkable: BrandModule.linkable.brand, filterable: ["id", "name"] }
-)
-```
-
-See the [Querying Data reference](querying-data.md#querying-linked-data) for complete details on both methods.
+See the [Querying Data reference](querying-data.md#querying-linked-data) for complete details on filtering across linked modules using `query.graph()`.
 
 ## Advanced: Link with Custom Columns
 

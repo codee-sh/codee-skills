@@ -1,6 +1,6 @@
 ---
 name: codee-medusa-backend
-description: Load automatically when planning, researching, implementing, or reviewing ANY Medusa backend features (custom modules, API routes, workflows, data models, module links, business logic). REQUIRED for all Medusa backend work in ALL modes (planning, implementation, exploration, review). Contains architectural patterns, best practices, and critical rules that MCP servers don't provide.
+description: Load automatically when planning, researching, or implementing ANY Medusa backend features (custom modules, API routes, workflows, data models, module links, business logic). REQUIRED for all Medusa backend work in ALL modes (planning, implementation, exploration). Contains architectural patterns, best practices, and critical rules that MCP servers don't provide.
 ---
 
 # Medusa Backend Development
@@ -18,41 +18,24 @@ Comprehensive backend development guide for Medusa applications. Contains patter
 - Querying data across modules
 - Implementing authentication/authorization
 
-## Which Skill Owns What
-
-This skill covers how Medusa works and what the framework dictates. It does not carry the project's
-own conventions, its test rules, or its frontend guidance - load the skill that owns them:
-
-| Subject | Skill |
-|---|---|
-| Architecture, modules, API routes, querying, links, subscribers, jobs | **this skill** |
-| File layout, file and symbol naming, workflow/step JSDoc | `codee-medusa-backend-conventions` |
-| Which test to write, at which layer, and where it lives | `codee-medusa-testing` |
-| One-off and operational scripts | `codee-medusa-scripts` |
-| Admin UI - widgets, pages, tables, forms | `codee-medusa-admin-dashboard` |
-| Calling backend routes from a storefront (SDK, data fetching) | `codee-medusa-storefront-sdk` |
-| Commerce surfaces - cart, checkout, PDP, PLP, SEO | `codee-medusa-storefront-ux` |
-| General TypeScript conventions | `codee-ts-code-conventions` |
+**Also load these skills when:**
+- **building-admin-dashboard-customizations:** Building admin UI (widgets, pages, forms)
+- **building-storefronts:** Calling backend API routes from storefronts (SDK integration)
 
 ## CRITICAL: Load Reference Files When Needed
 
 **The quick reference below is NOT sufficient for implementation.** You MUST load relevant reference files before writing code for that component.
 
-**Load these references based on what you write or review:**
+**Load these references based on what you're implementing:**
 
-- **Creating a module?** → MUST load `references/custom-modules.md` first
-- **Creating workflows?** → MUST load `references/workflows.md` first
-- **Creating API routes?** → MUST load `references/api-routes.md` first
-- **Creating module links?** → MUST load `references/module-links.md` first
-- **Querying data?** → MUST load `references/querying-data.md` first
-- **Adding authentication?** → MUST load `references/authentication.md` first
-- **Defining a data model?** → MUST load `references/data-models.md` first
-- **Throwing or catching an error?** → MUST load `references/error-handling.md` first
-- **Writing a subscriber, a scheduled job or a workflow hook?** → MUST load
-  `references/subscribers-and-events.md`, `references/scheduled-jobs.md` or `references/workflow-hooks.md` first
+- **Creating a module?** → MUST load `reference/custom-modules.md` first
+- **Creating workflows?** → MUST load `reference/workflows.md` first
+- **Creating API routes?** → MUST load `reference/api-routes.md` first
+- **Creating module links?** → MUST load `reference/module-links.md` first
+- **Querying data?** → MUST load `reference/querying-data.md` first
+- **Adding authentication?** → MUST load `reference/authentication.md` first
 
-**Load every reference that covers the task, not one or two.** A review loads the reference of everything the
-reviewed files contain, even when nothing new is created: a route is reviewed with the reference on API routes.
+**Minimum requirement:** Load at least 1-2 reference files relevant to your specific task before implementing.
 
 ## Critical Architecture Pattern
 
@@ -72,8 +55,7 @@ Frontend (admin dashboard/storefront via SDK)
 - Only GET, POST, DELETE methods (never PUT/PATCH)
 - Workflows are required for ALL mutations
 - Business logic belongs in workflow steps, NOT routes
-- Query with `query.graph()` for cross-module data retrieval
-- Query with `query.index()` (Index Module) for filtering across separate modules with links
+- Query with `query.graph()` for cross-module data retrieval and filtering across linked modules
 - Module links maintain isolation between modules
 
 ## Rule Categories by Priority
@@ -121,26 +103,20 @@ Frontend (admin dashboard/storefront via SDK)
 ### 5. Data Access Patterns (MEDIUM)
 
 - `data-price-format` - **CRITICAL**: Prices are stored as-is in Medusa (49.99 stored as 49.99, NOT in cents). Never multiply by 100 when saving or divide by 100 when displaying
-- `data-query-method` - Use `query.graph()` for retrieving data; use `query.index()` (Index Module) for filtering across linked modules
-- `data-query-graph` - Use `query.graph()` for cross-module queries with dot notation (without cross-module filtering)
-- `data-query-index` - Use `query.index()` when filtering by properties of linked data models in separate modules
+- `data-query-method` - Use `query.graph()` for retrieving data and filtering across linked modules via cross-module joins
+- `data-query-graph` - Use `query.graph()` for cross-module queries with dot notation, including cross-module filtering with nested linked data model filters
 - `data-list-and-count` - Use `listAndCount` for single-module paginated queries
-- `data-linked-filtering` - `query.graph()` can't filter by linked module fields - use `query.index()` or query from that entity directly
-- `data-no-js-filter` - Don't use JavaScript `.filter()` on linked data - use database filters (`query.index()` or query the entity)
+- `data-linked-filtering` - Use `query.graph()` with nested linked data model filters to filter by linked module fields; `query.index()` is deprecated since v2.22.7
+- `data-no-js-filter` - Don't use JavaScript `.filter()` on linked data - use database filters (`query.graph()` with nested filters or query the entity)
 - `data-same-module-ok` - Can filter by same-module relations with `query.graph()` (e.g., product.variants)
 - `data-auth-middleware` - Trust `authenticate` middleware, don't manually check `req.auth_context`
 
 ### 6. File Organization (MEDIUM)
 
-- `file-links-directory` - Define module links in `src/links/[name].ts` - Medusa scans that directory
-- `file-api-route-path` - The directory path under `src/api/` is the URL, and the handler file is
-  always `route.ts`
-
-Everything else about where a backend file goes and what it is called - the workflow directory
-layout, one `createStep` per file, the file name matching the exported symbol, the workflow id
-matching the file name, how `validators.ts` and `middlewares.ts` sit beside a route - is a project
-convention, not a framework rule. `codee-medusa-backend-conventions` owns it. Do not restate it
-here; the two would drift.
+- `file-workflow-steps` - Recommended: Create steps in `src/workflows/steps/[name].ts`
+- `file-workflow-composition` - Composition functions in `src/workflows/[name].ts`
+- `file-middleware-exports` - Export schemas and types from middleware files
+- `file-links-directory` - Define module links in `src/links/[name].ts`
 
 ## Workflow Composition Rules
 
@@ -150,7 +126,7 @@ here; the two would drift.
 // ✅ CORRECT
 const myWorkflow = createWorkflow(
   "name",
-  (input) => { // Not async
+  function (input) { // Regular function, not async, not arrow
     const result = myStep(input) // No await
     return new WorkflowResponse(result)
   }
@@ -159,7 +135,7 @@ const myWorkflow = createWorkflow(
 // ❌ WRONG
 const myWorkflow = createWorkflow(
   "name",
-  async (input) => { // ❌ No async
+  async (input) => { // ❌ No async, no arrow functions
     const result = await myStep(input) // ❌ No await
     if (input.condition) { /* ... */ } // ❌ No conditionals
     return new WorkflowResponse(result)
@@ -168,10 +144,8 @@ const myWorkflow = createWorkflow(
 ```
 
 **Constraints:**
-- No async/await in the workflow function (runs at load time). A step's function may be `async`, as it runs
-  when the workflow is executed
-- An arrow function and a regular `function` both work, in a workflow and in a step. Use the one the project
-  already uses
+- No async/await (runs at load time)
+- No arrow functions (use `function`)
 - No conditionals/ternaries (use `when()`)
 - No variable manipulation (use `transform()`)
 - No date creation (use `transform()`)
@@ -179,7 +153,7 @@ const myWorkflow = createWorkflow(
 
 ## Common Mistakes Checklist
 
-Before you finish an implementation, and on every file you review, verify the code does NOT do these:
+Before implementing, verify you're NOT doing these:
 
 **Architecture:**
 - [ ] Calling module services directly from API routes
@@ -206,23 +180,37 @@ Before you finish an implementation, and on every file you review, verify the co
 
 **Data Access:**
 - [ ] **CRITICAL**: Multiplying prices by 100 when saving or dividing by 100 when displaying (prices are stored as-is: $49.99 = 49.99)
-- [ ] Filtering by linked module fields with `query.graph()` (use `query.index()` or query from other side instead)
-- [ ] Using JavaScript `.filter()` on linked data (use `query.index()` or query the linked entity directly)
-- [ ] Not using `query.graph()` for cross-module data retrieval
-- [ ] Using `query.graph()` when you need to filter across separate modules (use `query.index()` instead)
+- [ ] Using JavaScript `.filter()` on linked data (use `query.graph()` with nested filters or query the linked entity directly)
+- [ ] Not using `query.graph()` for cross-module data retrieval and filtering
+- [ ] Using the deprecated `query.index()` method (use `query.graph()` with nested linked data model filters instead)
 
 ## Validating Implementation
 
-Validate after implementing a feature, after changing modules, workflows or API routes, and before
-marking a task complete - proactively, without waiting to be asked.
+**CRITICAL: Always run the build command after completing implementation to catch type errors and runtime issues.**
 
-- Run the checks the project's `AGENTS.md` lists: typecheck, lint, tests. The full build (`medusa
-  build`, `pnpm build`) belongs to the user: do not run it, and say in the report that it was not
-  run.
-- When a check fails, read the error, fix the cause (type errors, imports, syntax) and run the check
-  again. Do not mark the implementation complete while a check you ran still fails.
+### When to Validate
+- After implementing any new feature
+- After making changes to modules, workflows, or API routes
+- Before marking tasks as complete
+- Proactively, without waiting for the user to ask
 
-**Common errors a typecheck catches:**
+### How to Run Build
+
+Detect the package manager and run the appropriate command:
+
+```bash
+npm run build      # or pnpm build / yarn build
+```
+
+### Handling Build Errors
+
+If the build fails:
+1. Read the error messages carefully
+2. Fix type errors, import issues, and syntax errors
+3. Run the build again to verify the fix
+4. Do NOT mark implementation as complete until build succeeds
+
+**Common build errors:**
 - Missing imports or exports
 - Type mismatches (e.g., missing `MedusaRequest<T>` type argument)
 - Incorrect workflow composition (async functions, conditionals)
@@ -232,33 +220,107 @@ marking a task complete - proactively, without waiting to be asked.
 Since Medusa v2.16.0, projects can install `@medusajs/eslint-plugin`, which catches violations of Medusa conventions (API routes, subscribers, scheduled jobs, admin customizations, module patterns) that a type check won't.
 
 - If the project has an `eslint.config.*` with `@medusajs/eslint-plugin`, **`medusa build` and `medusa develop` run linting by default and fail on lint errors**. Fix lint errors rather than passing `--no-lint`.
-- Run linting explicitly with `npx medusa lint` (supports `--fix` and `--quiet`), or with the lint command the project's `AGENTS.md` lists. Run it after implementing a feature.
+- Run linting explicitly with `npx medusa lint` (supports `--fix` and `--quiet`). Run it after implementing a feature, alongside the build.
 - If the project has no ESLint config, suggest adding it (`@medusajs/eslint-plugin`, `eslint`, and `jiti` as dev dependencies, then an `eslint.config.ts` exporting `defineConfig([...medusa.configs.recommended])`) — but don't add it unprompted.
 
-## Tests
+## Next Steps - Testing Your Implementation
 
-Every step, workflow, module service, API route and exported util carries a test. This skill does
-not decide which one: `codee-medusa-testing` names the layer, the runner, the file location and the
-mock harness for the change at hand. Load it before writing the code, not after.
+**After successfully implementing a feature, always provide these next steps to the user:**
+
+### 1. Start the Development Server
+
+If the server isn't already running, start it:
+
+```bash
+npm run dev      # or pnpm dev / yarn dev
+```
+
+### 2. Access the Admin Dashboard
+
+Open your browser and navigate to:
+- **Admin Dashboard:** http://localhost:9000/app
+
+Log in with your admin credentials to test any admin-related features.
+
+### 3. Test API Routes
+
+If you implemented custom API routes, list them for the user to test:
+
+**Admin Routes (require authentication):**
+- `POST http://localhost:9000/admin/[your-route]` - Description of what it does
+- `GET http://localhost:9000/admin/[your-route]` - Description of what it does
+
+**Store Routes (public or customer-authenticated):**
+- `POST http://localhost:9000/store/[your-route]` - Description of what it does
+- `GET http://localhost:9000/store/[your-route]` - Description of what it does
+
+**Testing with cURL example:**
+```bash
+# Admin route (requires authentication)
+curl -X POST http://localhost:9000/admin/reviews/123/approve \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  --cookie "connect.sid=YOUR_SESSION_COOKIE"
+
+# Store route
+curl -X POST http://localhost:9000/store/reviews \
+  -H "Content-Type: application/json" \
+  -d '{"product_id": "prod_123", "rating": 5, "comment": "Great product!"}'
+```
+
+### 4. Additional Testing Steps
+
+Depending on what was implemented, mention:
+- **Workflows:** Test mutation operations and verify rollback on errors
+- **Subscribers:** Trigger events and check logs for subscriber execution
+- **Scheduled jobs:** Wait for job execution or check logs for cron output
+
+### Format for Presenting Next Steps
+
+Always present next steps in a clear, actionable format after implementation:
+
+```markdown
+## Implementation Complete
+
+The [feature name] has been successfully implemented. Here's how to test it:
+
+### Start the Development Server
+[server start command based on package manager]
+
+### Access the Admin Dashboard
+Open http://localhost:9000/app in your browser
+
+### Test the API Routes
+I've added the following routes:
+
+**Admin Routes:**
+- POST /admin/[route] - [description]
+- GET /admin/[route] - [description]
+
+**Store Routes:**
+- POST /store/[route] - [description]
+
+### What to Test
+1. [Specific test case 1]
+2. [Specific test case 2]
+3. [Specific test case 3]
+```
 
 ## How to Use
 
 **For detailed patterns and examples, load reference files:**
 
 ```
-references/custom-modules.md    - Creating modules with data models
-references/workflows.md          - Workflow creation and step patterns
-references/api-routes.md         - API route structure and validation
-references/module-links.md       - Linking entities across modules
-references/querying-data.md      - Query patterns and filtering rules
-references/authentication.md     - Protecting routes and accessing users
-references/error-handling.md     - MedusaError types and patterns
-references/scheduled-jobs.md     - Cron jobs and periodic tasks
-references/subscribers-and-events.md - Event handling
-references/data-models.md        - Data model definitions and properties
-references/workflow-hooks.md     - Extending core workflows through hooks
-references/frontend-integration.md - Reaching the backend from a frontend
-references/troubleshooting.md    - Common errors and solutions
+reference/custom-modules.md    - Creating modules with data models
+reference/workflows.md          - Workflow creation and step patterns
+reference/api-routes.md         - API route structure and validation
+reference/module-links.md       - Linking entities across modules
+reference/querying-data.md      - Query patterns and filtering rules
+reference/authentication.md     - Protecting routes and accessing users
+reference/error-handling.md     - MedusaError types and patterns
+reference/scheduled-jobs.md     - Cron jobs and periodic tasks
+reference/subscribers-and-events.md - Event handling
+reference/troubleshooting.md    - Common errors and solutions
 ```
 
 Each reference file contains:
@@ -297,7 +359,7 @@ When building features that span backend and frontend:
 
 **For Admin Dashboard:**
 1. **Backend (this skill):** Module → Workflow → API Route
-2. **Frontend:** Load `codee-medusa-admin-dashboard` skill
+2. **Frontend:** Load `building-admin-dashboard-customizations` skill
 3. **Connection:**
    - Built-in endpoints: Use existing SDK methods (`sdk.admin.product.list()`)
    - Custom API routes: Use `sdk.client.fetch("/admin/my-route")`
@@ -305,7 +367,7 @@ When building features that span backend and frontend:
 
 **For Storefronts:**
 1. **Backend (this skill):** Module → Workflow → API Route
-2. **Frontend:** Load `codee-medusa-storefront-sdk` skill
+2. **Frontend:** Load `building-storefronts` skill
 3. **Connection:**
    - Built-in endpoints: Use existing SDK methods (`sdk.store.product.list()`)
    - Custom API routes: Use `sdk.client.fetch("/store/my-route")`
