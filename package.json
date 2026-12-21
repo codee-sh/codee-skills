@@ -7,8 +7,8 @@
     "ags": "./bin/codee-skills.js"
   },
   "scripts": {
-    "format": "prettier --write \"**/*.md\"",
-    "format:check": "prettier --check \"**/*.md\""
+    "format": "prettier --write \"**/*.md\" && node scripts/check-markdown-fences.mjs --fix",
+    "format:check": "prettier --check \"**/*.md\" && node scripts/check-markdown-fences.mjs"
   },
   "devDependencies": {
     "prettier": "^3.10.3"
