@@ -13,7 +13,7 @@ cases its framework brings; it does not restate these rules.
 - [Plain functions are pure](#plain-functions-are-pure)
 - [Calls to the outside](#calls-to-the-outside)
 - [Code that predates these rules](#code-that-predates-these-rules)
-- [Layout check](#layout-check)
+- [Check](#check)
 
 ## Folders by domain
 
@@ -164,12 +164,12 @@ reader of the report must be able to tell what the task asked for from what the 
 Record what is left in the project's own notes or specs, not here: a shared skill states the rule,
 and the backlog belongs to the project that carries it.
 
-## Layout check
+## Check
 
-Run it on every file a review or a plan touches - created, moved or reviewed - one file at a time, the
-whole folder for a review of a domain. Each question names the rule that answers it. A framework skill
-adds its own questions, such as where an Admin component's folder goes, and a review reports each "no"
-as a finding.
+Run it on every file a change, a plan or a review touches - created, moved or reviewed - one file at a
+time, the whole folder for a review of a domain. Each question names the rule that answers it. A
+framework skill adds its own questions, such as where an Admin component's folder goes, and a review
+reports each "no" as a finding.
 
 1. **Role.** Is the file a unit - a function the app calls, a component, a workflow, a step - a helper,
    technical code or shared code? See [Folder roles](#folder-roles).

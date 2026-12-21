@@ -71,11 +71,13 @@ A text no skill owns, such as a post or an email, follows this skill alone.
 - **Plain words.** Leave out the empty words the language's rules list. The owning file may forbid
   more, such as a brand's words to avoid.
 
-## Check before you finish
+## Check
 
-- Search each text for `;`, `--`, an en dash, an em dash, and ` - ` outside a list item's bold term or a
-  template's fixed layout.
-- Read again every sentence over 25 words.
-- Check each verb against its subject: can the subject do that?
-- Check that every pronoun refers to one noun.
-- Compare a rewritten text with its version before: no fact is dropped, changed or added.
+Run it on every text you write or a review touches, with the check in the language's rules.
+
+1. **Punctuation.** Search the text for `;`, `--`, an en dash, an em dash, and ` - ` outside a list
+   item's bold term or a template's fixed layout. See [Punctuation](#punctuation).
+2. **Length.** Read again every sentence over 25 words. See [Sentences](#sentences).
+3. **Verbs.** Check each verb against its subject: can the subject do that? See [Words](#words).
+4. **Pronouns.** Check that every pronoun refers to one noun. See [Sentences](#sentences).
+5. **Facts.** Compare a rewritten text with its version before: no fact is dropped, changed or added.

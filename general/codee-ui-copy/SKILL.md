@@ -21,7 +21,7 @@ Prevent recurring copy mistakes when creating or revising text shown to users.
    tone, and capitalization.
 5. Create or revise the copy using the shared rules and the selected
    language-specific rules.
-6. Check every changed string before returning or applying it.
+6. Run the check at the end of this file on every changed string before returning or applying it.
 
 If the language remains ambiguous and the choice changes the result, ask which
 locale is required.
@@ -48,13 +48,18 @@ locale is required.
   (`general.*`), not once per feature.
 - A key nothing reads any more is removed with the code that used it.
 
-## Final Check
+## Check
 
-- The correct language rules were applied.
-- The wording matches neighboring UI and project terminology.
-- The user can understand what happened and what action is available.
-- Dynamic values still fit grammatically.
-- No placeholder, variable, markup, or translation key changed accidentally.
+Run it on every string you write or a review touches.
+
+1. **Language.** Were the rules of the string's language applied? See [Workflow](#workflow).
+2. **Terms.** Does the wording match the UI around it and the project's terms? See
+   [Shared Rules](#shared-rules).
+3. **Meaning.** Can the user tell what happened and what they can do next? See
+   [Shared Rules](#shared-rules).
+4. **Values.** Do dynamic values still fit the grammar? See the language's rules.
+5. **Tokens.** Is every placeholder, variable, markup and translation key unchanged? See
+   [Shared Rules](#shared-rules) and [Translation Keys](#translation-keys).
 
 ## Output
 

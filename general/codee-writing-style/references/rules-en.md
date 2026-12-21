@@ -39,8 +39,10 @@ Apply these rules, with the shared ones in `SKILL.md`, to English prose.
 
 ## Check
 
-- Read again every sentence that opens with a verb turned into a noun: "A save", "A read", "A publish",
-  "The start".
-- Check that every "it" and "its" refers to one noun.
-- Search for "sits", "holds", "knows", "points at" and "lives", and keep one only where it is the usual
-  word.
+Run it on every English text, with the check in `SKILL.md`.
+
+1. **Nouns.** Read again every sentence that opens with a verb turned into a noun: "A save", "A read",
+   "A publish", "The start". See [Sentences](#sentences).
+2. **Pronouns.** Check that every "it" and "its" refers to one noun. See `SKILL.md`, "Sentences".
+3. **Verbs.** Search for "sits", "holds", "knows", "points at" and "lives", and keep one only where it is
+   the usual word. See [Words](#words).

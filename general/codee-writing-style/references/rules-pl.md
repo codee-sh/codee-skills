@@ -48,9 +48,12 @@ Apply these rules, with the shared ones in `SKILL.md`, to Polish prose.
 
 ## Check
 
-- Search for "został", "zostanie" and "zostały", and rewrite in the active voice where the actor
-  matters.
-- Search for sentences with two "który".
-- Search for "siedzi", "trzyma", "zna", "wie", "wskazuje na" and "żyje", and keep one only where it is the
-  usual word.
-- Read again every sentence that opens with a noun ending in -nie or -cie.
+Run it on every Polish text, with the check in `SKILL.md`.
+
+1. **Passive.** Search for "został", "zostanie" and "zostały", and rewrite in the active voice where the
+   actor matters. See [Sentences](#sentences).
+2. **"Który".** Search for sentences with two "który". See [Sentences](#sentences).
+3. **Verbs.** Search for "siedzi", "trzyma", "zna", "wie", "wskazuje na" and "żyje", and keep one only
+   where it is the usual word. See [Words](#words).
+4. **Nouns.** Read again every sentence that opens with a noun ending in -nie or -cie. See
+   [Sentences](#sentences).

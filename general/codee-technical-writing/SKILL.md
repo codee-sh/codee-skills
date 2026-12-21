@@ -42,7 +42,10 @@ A button, a label or an error message is written in the code, under `codee-ui-co
 exactly, in a code span for a message and in bold for a label, and never rewords it. When a message
 reads wrong, fix it in the code first, then quote the new text.
 
-## Check before you finish
+## Check
 
-- Search each page for the words in "The voice".
-- Check that every label and message the page quotes matches the product's text exactly.
+Run it on every page you write or a review touches, with the check of `codee-writing-style`.
+
+1. **Voice.** Search the page for the words in "The voice". See [The voice](#the-voice).
+2. **Quotes.** Check that every label and message the page quotes matches the product's text exactly.
+   See [Text the product shows](#text-the-product-shows).

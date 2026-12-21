@@ -267,16 +267,26 @@ sanitize on output. Validate URL schemes from user data (e.g. a `videoUrl` field
 
 ---
 
-## Review checklist
+## Check
 
-- [ ] Every collection: explicit `access` for all four ops; owned reads return a `Where`
-- [ ] Sensitive fields have field-level `access`
-- [ ] Auth collections use the full `auth` block (token/lockout/cookies)
-- [ ] `cors`/`csrf` scoped to a trusted base URL; GraphQL disabled unless needed
-- [ ] Upload collections set `mimeTypes`; global `fileSize` cap intact
-- [ ] Versioning enabled on critical collections (migration)
-- [ ] Security headers set in the Next config
-- [ ] Explicit `rateLimit` + edge protection
-- [ ] Logging/monitoring for auth failures and permission changes
-- [ ] No `dangerouslySetInnerHTML`; user URLs scheme-checked
-- [ ] No secrets committed; `db.push` is `false`
+Run it on the project in every review, and on each change of auth, access, uploads, CORS, headers or
+logging. Each "no" is a `[missing]` or `[partial]` line in the audit file.
+
+1. **Access.** Does every collection set explicit `access` for all four operations, and does an owned
+   read return a `Where`? See "Access control".
+2. **Fields.** Do sensitive fields have field-level `access`? See "Access control".
+3. **Auth.** Does each auth collection use the full `auth` block: token, lockout and cookies? See "Auth
+   hardening".
+4. **CORS.** Are `cors` and `csrf` scoped to a trusted base URL, and GraphQL off unless needed? See
+   "CORS / CSRF / server URL" and "Public API surface (GraphQL)".
+5. **Uploads.** Does each upload collection set `mimeTypes`, with the global `fileSize` cap intact? See
+   "Uploads".
+6. **Versions.** Are versions on for critical collections, with their migration? See "Versioning /
+   audit log".
+7. **Headers.** Are security headers set in the Next config? See "Security headers".
+8. **Rate limits.** Is there an explicit `rateLimit` and protection at the edge? See "Rate limiting".
+9. **Logging.** Are auth failures and permission changes logged and monitored? See "Logging /
+   monitoring".
+10. **Input.** Is there no `dangerouslySetInnerHTML`, and is the scheme of every user URL checked? See
+    "XSS / user input".
+11. **Secrets.** Is no secret committed, and is `db.push` `false`? See "Secrets & database".

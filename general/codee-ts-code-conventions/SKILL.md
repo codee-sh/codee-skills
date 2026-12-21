@@ -12,7 +12,7 @@ formatting.
 ## References
 
 This file holds comments, JSDoc, identifier names and function bodies, with the
-Readability check. Load a reference before the work it covers:
+check of a function's body at its end. Load a reference before the work it covers:
 
 - **Naming a function, a symbol or a file?** MUST load
   `references/function-and-file-names.md` first: the verb table, file names, the
@@ -22,7 +22,7 @@ Readability check. Load a reference before the work it covers:
   narrowest owner, when a helper leaves its unit, pure functions.
 - **Reviewing or planning where files sit** - a code review, a spec step that
   creates or moves files, a restructuring? MUST load `references/code-layout.md`
-  and run its Layout check on each file, never a choice of its rules.
+  and run the check at its end on each file, never a choice of its rules.
 
 A framework skill may narrow both for its own units; it lists only the
 difference and links here.
@@ -212,11 +212,13 @@ rules hold for every function, a framework's units included.
 Where a helper goes is in `references/code-layout.md`, "When a helper leaves its
 unit".
 
-### Readability check
+## Check
 
-Run it on every function a review or a change touches, one at a time, with its
-private helpers and its callbacks. A review reports each "no" as a finding, with
-the line and what a reader has to work out there.
+Run it on every function you write or a review touches, one at a time, with its
+private helpers and its callbacks. Questions 1 to 7 check the rules of
+[Function bodies](#function-bodies), in their order, and question 8 checks
+[Identifier names](#identifier-names). A review reports each "no" as a finding,
+with the line and what a reader has to work out there.
 
 1. **Job.** Does the body do one job, with a named helper for each part of it?
 2. **Values.** Is every value that takes more than one short expression computed and
@@ -228,7 +230,7 @@ the line and what a reader has to work out there.
    does not read at a glance have a name?
 6. **Errors.** Is everything that can throw on a line of its own?
 7. **Chains.** Is there no second chain inside a callback?
-8. **Names.** Does each variable say what it contains? See "Identifier names".
+8. **Names.** Does each variable say what it contains?
 
 The length of a file is no answer to any of them: JSDoc and named helpers make a
 file longer and its bodies shorter.

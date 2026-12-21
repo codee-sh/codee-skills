@@ -249,17 +249,32 @@ data old→new in the `up` step rather than a bare rename that loses it. Set `re
 
 ---
 
-## Review checklist
+## Check
 
-- [ ] Security review run via the **codee-payload-security** skill (separate audit file)
-- [ ] DB adapter has `push: false`; no path auto-syncs schema
-- [ ] Every schema change has a committed migration (`migrate:create` + `migrate`)
-- [ ] Migrations applied with an explicit `payload migrate`, never on app boot
-- [ ] `generate:types` and `generate:importmap` run + committed; CI fails on drift
-- [ ] Filtered/sorted scalar fields indexed (relationships are auto-indexed); verified in DB
-- [ ] Hot read paths pass an explicit `depth`; no N+1 loops in hooks
-- [ ] Multi-step writes forward `req` to share one transaction
-- [ ] Request-path hooks are cheap and idempotent; invalid state throws `APIError`
-- [ ] Required env vars asserted at startup; `.env.example` committed
-- [ ] Custom endpoints validate input and return real status codes
-- [ ] Slugs/field names stable; renames handled as data-preserving migrations
+Run it on the project in every review, and on each change of a schema, a migration, a hook, an endpoint
+or the config. Each "no" is a `[missing]` or `[partial]` line in the audit file.
+
+1. **Security.** Did the security review run through **codee-payload-security**, with its own audit
+   file? See "Run the security review too".
+2. **Push.** Does the DB adapter set `push: false`, with no path that syncs the schema by itself? See
+   "Schema & migrations".
+3. **Migrations.** Does every schema change have a committed migration (`migrate:create` and
+   `migrate`)? See "Schema & migrations".
+4. **Applying.** Are migrations applied by an explicit `payload migrate`, never when the app starts?
+   See "Schema & migrations".
+5. **Generated files.** Were `generate:types` and `generate:importmap` run and committed, and does CI
+   fail on drift? See "Generated types & import map stay in sync".
+6. **Indexes.** Is every filtered or sorted scalar field indexed, and checked in the database?
+   Relationships are indexed automatically. See "Indexes for filtered & sorted fields".
+7. **Depth.** Does each hot read path pass an explicit `depth`, with no N+1 loop in a hook? See
+   "Control `depth`".
+8. **Transactions.** Does each multi-step write forward `req` to share one transaction? See "Run
+   multi-step writes inside one transaction".
+9. **Hooks.** Are the hooks on a request's path cheap and idempotent, and does an invalid state throw
+   `APIError`? See "Hooks".
+10. **Environment.** Are required env vars asserted at startup, and is `.env.example` committed? See
+    "Validate config & env at startup".
+11. **Endpoints.** Does each custom endpoint validate its input and return real status codes? See
+    "Custom endpoints validate input & return real status codes".
+12. **Names.** Are slugs and field names stable, and is a rename a migration that keeps the data? See
+    "Stable slugs & field names".
