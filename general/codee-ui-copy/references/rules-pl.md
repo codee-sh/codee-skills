@@ -32,8 +32,7 @@ Correct:
 
 ## Use Natural Polish
 
-Avoid literal English constructions and unnecessary anglicisms when an
-established Polish term exists.
+Avoid literal English constructions and unnecessary anglicisms when an established Polish term exists.
 
 Wrong:
 
@@ -45,8 +44,7 @@ Correct:
 
 ## Use Sentence Case
 
-Use sentence case for headings, labels, buttons, and descriptions. Do not apply
-English title case to Polish UI text.
+Use sentence case for headings, labels, buttons, and descriptions. Do not apply English title case to Polish UI text.
 
 Wrong:
 
@@ -70,11 +68,9 @@ Correct:
 
 ## Avoid Decorative Punctuation
 
-Do not use em dashes, en dashes, decorative arrows, or ornamental symbols.
-Rewrite the sentence or use plain words while preserving Polish characters.
+Do not use em dashes, en dashes, decorative arrows, or ornamental symbols. Rewrite the sentence or use plain words while preserving Polish characters.
 
-The one exception is an empty value: a field with nothing to show displays a single em dash, "—", on
-its own, never inside a sentence.
+The one exception is an empty value: a field with nothing to show displays a single em dash, "—", on its own, never inside a sentence.
 
 Wrong:
 
@@ -86,8 +82,7 @@ Correct:
 
 ## Apply Punctuation by Surface
 
-- Do not end buttons, labels, headings, or single-sentence descriptions with a
-  period.
+- Do not end buttons, labels, headings, or single-sentence descriptions with a period.
 - End every sentence when a description contains multiple sentences.
 - Use a question mark only for an actual question.
 
@@ -101,8 +96,7 @@ Correct:
 
 ## Use User-Facing Names
 
-Replace internal identifiers and unexplained abbreviations with the term users
-recognize.
+Replace internal identifiers and unexplained abbreviations with the term users recognize.
 
 Wrong:
 
@@ -114,8 +108,7 @@ Correct:
 
 ## Keep the Form of Address Consistent
 
-Prefer neutral phrasing unless the project explicitly defines formal or
-informal direct address.
+Prefer neutral phrasing unless the project explicitly defines formal or informal direct address.
 
 Wrong:
 
@@ -127,8 +120,7 @@ Correct:
 
 ## Make Errors Actionable
 
-State what went wrong and, when possible, what the user can do next. Do not
-blame the user.
+State what went wrong and, when possible, what the user can do next. Do not blame the user.
 
 Wrong:
 
@@ -152,8 +144,7 @@ Correct:
 
 ## Keep Empty States Useful
 
-State what is unavailable. Add a next action only when the user can resolve the
-empty state.
+State what is unavailable. Add a next action only when the user can resolve the empty state.
 
 Wrong:
 
@@ -169,8 +160,7 @@ If an action is available:
 
 ## Handle Counts With Plural Rules
 
-Use the project's pluralization mechanism. Do not build Polish count messages
-by concatenating a number with one fixed noun form.
+Use the project's pluralization mechanism. Do not build Polish count messages by concatenating a number with one fixed noun form.
 
 Wrong:
 
@@ -190,8 +180,7 @@ Correct:
 
 ## Use Tooltips for Additional Context
 
-Do not repeat the visible label. Explain an unfamiliar control, constraint, or
-consequence.
+Do not repeat the visible label. Explain an unfamiliar control, constraint, or consequence.
 
 Wrong:
 

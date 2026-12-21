@@ -6,30 +6,30 @@ Custom REST API endpoints extend Payload's auto-generated CRUD operations with c
 
 ### Endpoint Configuration
 
-| Property  | Type                                              | Description                                                     |
-| --------- | ------------------------------------------------- | --------------------------------------------------------------- |
-| `path`    | `string`                                          | Route path after collection/global slug (e.g., `/:id/tracking`) |
-| `method`  | `'get' \| 'post' \| 'put' \| 'patch' \| 'delete'` | HTTP method (lowercase)                                         |
-| `handler` | `(req: PayloadRequest) => Promise<Response>`      | Async function returning Web API Response                       |
-| `custom`  | `Record<string, any>`                             | Extension point for plugins/metadata                            |
+| Property | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Route path after collection/global slug (e.g., `/:id/tracking`) |
+| `method` | `'get' \| 'post' \| 'put' \| 'patch' \| 'delete'` | HTTP method (lowercase) |
+| `handler` | `(req: PayloadRequest) => Promise<Response>` | Async function returning Web API Response |
+| `custom` | `Record<string, any>` | Extension point for plugins/metadata |
 
 ### Request Context
 
-| Property          | Type                    | Description                                            |
-| ----------------- | ----------------------- | ------------------------------------------------------ |
-| `req.user`        | `User \| null`          | Authenticated user (null if not authenticated)         |
-| `req.payload`     | `Payload`               | Payload instance for operations (find, create...)      |
-| `req.routeParams` | `Record<string, any>`   | Path parameters (e.g., `:id`)                          |
-| `req.url`         | `string`                | Full request URL                                       |
-| `req.method`      | `string`                | HTTP method                                            |
-| `req.headers`     | `Headers`               | Request headers                                        |
-| `req.json()`      | `() => Promise<any>`    | Parse JSON body                                        |
-| `req.text()`      | `() => Promise<string>` | Read body as text                                      |
-| `req.data`        | `any`                   | Parsed body (after `addDataAndFileToRequest()`)        |
-| `req.file`        | `File`                  | Uploaded file (after `addDataAndFileToRequest()`)      |
-| `req.locale`      | `string`                | Request locale (after `addLocalesToRequestFromData()`) |
-| `req.i18n`        | `I18n`                  | i18n instance                                          |
-| `req.t`           | `TFunction`             | Translation function                                   |
+| Property | Type | Description |
+| --- | --- | --- |
+| `req.user` | `User \| null` | Authenticated user (null if not authenticated) |
+| `req.payload` | `Payload` | Payload instance for operations (find, create...) |
+| `req.routeParams` | `Record<string, any>` | Path parameters (e.g., `:id`) |
+| `req.url` | `string` | Full request URL |
+| `req.method` | `string` | HTTP method |
+| `req.headers` | `Headers` | Request headers |
+| `req.json()` | `() => Promise<any>` | Parse JSON body |
+| `req.text()` | `() => Promise<string>` | Read body as text |
+| `req.data` | `any` | Parsed body (after `addDataAndFileToRequest()`) |
+| `req.file` | `File` | Uploaded file (after `addDataAndFileToRequest()`) |
+| `req.locale` | `string` | Request locale (after `addLocalesToRequestFromData()`) |
+| `req.i18n` | `I18n` | i18n instance |
+| `req.t` | `TFunction` | Translation function |
 
 ## Common Patterns
 

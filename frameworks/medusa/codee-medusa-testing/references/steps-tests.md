@@ -1,16 +1,12 @@
 # Step tests — the `createStep` mock harness
 
-Unit-test a step handler directly, without booting Medusa and without extracting a helper
-function whose only caller is the test.
+Unit-test a step handler directly, without booting Medusa and without extracting a helper function whose only caller is the test.
 
 > Examples below use a placeholder `blog` / `Post` domain. Substitute your own module.
 
 ## Why this harness
 
-`createStep(name, invoke, compensate)` returns a `StepFunction` object that cannot be
-called in a unit test. Partially mock `@medusajs/framework/workflows-sdk` so `createStep`
-returns the raw handler(s) instead. `jest.requireActual` keeps everything else real
-(`StepResponse`, `createWorkflow`, …).
+`createStep(name, invoke, compensate)` returns a `StepFunction` object that cannot be called in a unit test. Partially mock `@medusajs/framework/workflows-sdk` so `createStep` returns the raw handler(s) instead. `jest.requireActual` keeps everything else real (`StepResponse`, `createWorkflow`, …).
 
 ```ts
 jest.mock("@medusajs/framework/workflows-sdk", () => {
@@ -26,8 +22,7 @@ jest.mock("@medusajs/framework/workflows-sdk", () => {
 })
 ```
 
-The mock is hoisted above the imports by Jest — keep it at the top of the file, before
-importing the step.
+The mock is hoisted above the imports by Jest — keep it at the top of the file, before importing the step.
 
 ## Full example — step without compensation
 
@@ -99,8 +94,7 @@ describe("loadPostContextStep", () => {
 
 ## Full example — step with compensation
 
-`createStep` returns `[invoke, compensate]`. Destructure both, drive each independently,
-and check `response.compensateInput` (the value the framework would hand to `compensate`).
+`createStep` returns `[invoke, compensate]`. Destructure both, drive each independently, and check `response.compensateInput` (the value the framework would hand to `compensate`).
 
 ```ts
 jest.mock("@medusajs/framework/workflows-sdk", () => {
@@ -136,33 +130,22 @@ it("compensation deletes exactly the posts created by this run", async () => {
 })
 ```
 
-Always cover: compensation with real input, compensation with `undefined` (no-op), and
-that compensation touches **only** what this run created.
+Always cover: compensation with real input, compensation with `undefined` (no-op), and that compensation touches **only** what this run created.
 
 ## Conventions
 
-- The `createStep` mock names its first parameter `_nameOrConfig` in every file - `createStep`
-  takes a name or a config object there - so a search finds every harness the same way.
-- `createDependencies()` / `createXModuleService()` factory returns all mocks; a stateful
-  factory (`let seq = 0`, in-memory arrays) models create→read within one test.
+- The `createStep` mock names its first parameter `_nameOrConfig` in every file - `createStep` takes a name or a config object there - so a search finds every harness the same way.
+- `createDependencies()` / `createXModuleService()` factory returns all mocks; a stateful factory (`let seq = 0`, in-memory arrays) models create→read within one test.
 - `containerFor(deps)` / inline `container` — `resolve` is a `jest.fn`, unknown key throws.
-- Read `response.output`, `response.compensateInput` — the mock preserves the real
-  `StepResponse`, so those properties exist.
-- Common registration keys: `Modules.PRODUCT`, `Modules.CACHING`,
-  `ContainerRegistrationKeys.LOGGER`, and each custom module's exported token.
-- Assert on mock call args (`service.createX.mock.calls[0][0]`) and call counts, not just
-  return values — order and "was not called" matter for these steps.
+- Read `response.output`, `response.compensateInput` — the mock preserves the real `StepResponse`, so those properties exist.
+- Common registration keys: `Modules.PRODUCT`, `Modules.CACHING`, `ContainerRegistrationKeys.LOGGER`, and each custom module's exported token.
+- Assert on mock call args (`service.createX.mock.calls[0][0]`) and call counts, not just return values — order and "was not called" matter for these steps.
 - `jest.setTimeout` not needed — no I/O.
 
 ## What this harness does NOT cover
 
-Verifies the handler's logic, dependency resolution, output, and compensation in
-isolation. Does **not** cover: workflow registration, step ordering, retries, `when` /
-`transform`, hooks, or data serialization between steps. When those are the risk, add a
-workflow integration test — `references/workflows-tests.md`.
+Verifies the handler's logic, dependency resolution, output, and compensation in isolation. Does **not** cover: workflow registration, step ordering, retries, `when` / `transform`, hooks, or data serialization between steps. When those are the risk, add a workflow integration test — `references/workflows-tests.md`.
 
 ## Coupling / when to revisit
 
-This is a project-local harness, not an official Medusa test tool. It is coupled to the
-current `createStep(nameOrConfig, invoke, compensate)` signature and Jest's CommonJS mock
-hoisting. A `@medusajs/framework` major upgrade must re-check it.
+This is a project-local harness, not an official Medusa test tool. It is coupled to the current `createStep(nameOrConfig, invoke, compensate)` signature and Jest's CommonJS mock hoisting. A `@medusajs/framework` major upgrade must re-check it.

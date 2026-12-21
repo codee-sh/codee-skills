@@ -49,10 +49,7 @@ Do not edit, commit, or push.
    Risks: <one short paragraph — what could go wrong, what to validate, breaking-change concerns>
    ```
 
-   Aim for 150–250 words; keep these exact field names. Retain every necessary
-   file, regression case, uncertainty, and contract risk. Do not add a second
-   summary or turn an inferred cause into an observed fact. Preserve the
-   `LOW_CONFIDENCE` token when confidence is low.
+   Aim for 150–250 words; keep these exact field names. Retain every necessary file, regression case, uncertainty, and contract risk. Do not add a second summary or turn an inferred cause into an observed fact. Preserve the `LOW_CONFIDENCE` token when confidence is low.
 
 ## Rules
 

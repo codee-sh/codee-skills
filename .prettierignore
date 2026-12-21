@@ -5,3 +5,5 @@ frameworks/medusa/codee-medusa-admin-dashboard/
 frameworks/medusa/codee-medusa-backend/
 frameworks/medusa/codee-medusa-storefront-sdk/
 frameworks/medusa/codee-medusa-storefront-ux/
+# Its <!-- IF --> markers split a table, and Prettier would join the rows after them.
+general/codee-setup-agent-pipeline/references/sdlc-template.md

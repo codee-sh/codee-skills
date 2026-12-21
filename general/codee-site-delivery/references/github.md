@@ -1,19 +1,15 @@
 # GitHub
 
-The branch, the PR script and template, CI and PR labels, then the settings made by hand, and how a site
-leaves `main` and changesets.
+The branch, the PR script and template, CI and PR labels, then the settings made by hand, and how a site leaves `main` and changesets.
 
 ## The branch
 
-- **`develop`** is the default branch and the production branch. The host deploys the live site from it.
-  There is no `main`.
-- **Topic branches** are `feat/<name>`, `fix/<name>`, `refactor/<name>`, `chore/<name>`, `docs/<name>` and
-  `deps/<name>`. The prefix gives the PR its label. A hotfix is a `fix/` branch like any other.
+- **`develop`** is the default branch and the production branch. The host deploys the live site from it. There is no `main`.
+- **Topic branches** are `feat/<name>`, `fix/<name>`, `refactor/<name>`, `chore/<name>`, `docs/<name>` and `deps/<name>`. The prefix gives the PR its label. A hotfix is a `fix/` branch like any other.
 
 ## `scripts/create-pr.sh`
 
-`package.json` runs it as `"pr:create": "bash scripts/create-pr.sh"`. It names `origin` with `--repo`, as
-`gh` may pick another remote of the clone, such as an old one named `github`.
+`package.json` runs it as `"pr:create": "bash scripts/create-pr.sh"`. It names `origin` with `--repo`, as `gh` may pick another remote of the clone, such as an old one named `github`.
 
 ```bash
 #!/usr/bin/env bash
@@ -97,8 +93,7 @@ gh pr create \
 
 ## `.github/workflows/ci.yml`
 
-Optional. It runs the gate on every pull request into `develop`, with the site's own scripts. A site
-without it says so in `SDLC.md`, and the author runs the gate.
+Optional. It runs the gate on every pull request into `develop`, with the site's own scripts. A site without it says so in `SDLC.md`, and the author runs the gate.
 
 ```yaml
 name: CI
@@ -143,8 +138,7 @@ jobs:
         run: yarn build
 ```
 
-A build that needs a key, such as a captcha's site key, gets a test value in the step's `env`, never the
-real one.
+A build that needs a key, such as a captcha's site key, gets a test value in the step's `env`, never the real one.
 
 ## PR labels
 
@@ -191,23 +185,14 @@ jobs:
 ## Settings made by hand
 
 - **The default branch is `develop`**, under the repository's settings.
-- **Automatically delete head branches is on.** No PR comes from `develop`, so only topic branches are
-  deleted after their merge. The commits stay in `develop`, and the PR's page offers to restore its branch.
+- **Automatically delete head branches is on.** No PR comes from `develop`, so only topic branches are deleted after their merge. The commits stay in `develop`, and the PR's page offers to restore its branch.
 - **PRs are merged with a merge commit**, which keeps every commit of the branch in `develop`.
 
 ## Leaving main and changesets
 
 A site that had versions, a release PR into `main` and changesets drops them in one PR:
 
-1. **Check the host's production branch first.** When the host already deploys from `develop`, the
-   documents that say `main` are only out of date. When it deploys from `main`, the user moves it to
-   `develop` in the host's settings, in step with the merge.
-2. **Remove** `.changeset/`, the release script, such as `scripts/prepare-release.sh`, the release
-   workflow, such as `.github/workflows/release.yml`, the `changeset`, `version` and `prepare-release`
-   scripts, the `version` field of `package.json`, and `@changesets/cli`. The user runs `yarn install`
-   before the merge, as the host installs with the lockfile as it is.
-3. **Update** the PR script, the host's config comments, `CONTRIBUTING.md`, `SDLC.md` and `AGENTS.md`,
-   and any note that planned a move to `main`. `CHANGELOG.md` may stay as the history of the old
-   versions, with one sentence saying it is no longer updated.
-4. **After the merge**, the user deletes `main` on GitHub. Locally, `git remote set-head origin develop`
-   points `origin/HEAD` at `develop`.
+1. **Check the host's production branch first.** When the host already deploys from `develop`, the documents that say `main` are only out of date. When it deploys from `main`, the user moves it to `develop` in the host's settings, in step with the merge.
+2. **Remove** `.changeset/`, the release script, such as `scripts/prepare-release.sh`, the release workflow, such as `.github/workflows/release.yml`, the `changeset`, `version` and `prepare-release` scripts, the `version` field of `package.json`, and `@changesets/cli`. The user runs `yarn install` before the merge, as the host installs with the lockfile as it is.
+3. **Update** the PR script, the host's config comments, `CONTRIBUTING.md`, `SDLC.md` and `AGENTS.md`, and any note that planned a move to `main`. `CHANGELOG.md` may stay as the history of the old versions, with one sentence saying it is no longer updated.
+4. **After the merge**, the user deletes `main` on GitHub. Locally, `git remote set-head origin develop` points `origin/HEAD` at `develop`.

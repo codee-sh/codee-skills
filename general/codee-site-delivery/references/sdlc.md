@@ -1,9 +1,8 @@
 # SDLC.md
 
-The site's `SDLC.md`, at the repository's root. Fill every `<placeholder>` from the repository. Leave out a
-row or a paragraph that does not apply, such as the CI paragraph of a site without CI.
+The site's `SDLC.md`, at the repository's root. Fill every `<placeholder>` from the repository. Leave out a row or a paragraph that does not apply, such as the CI paragraph of a site without CI.
 
-````markdown
+```markdown
 # Software delivery process
 
 ## Purpose
@@ -54,4 +53,4 @@ a change here. Its release workflow calls the site's deploy hook once the packag
 
 A broken deploy is rolled back in <the host's dashboard, where its deployments are listed>, to the previous
 version. Then it is fixed in a PR.
-````
+```

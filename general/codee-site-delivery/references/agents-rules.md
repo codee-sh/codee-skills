@@ -1,12 +1,10 @@
 # Site rules for AGENTS.md and CODE_REVIEW.md
 
-What a site's `AGENTS.md` and `CODE_REVIEW.md` hold. Merge each block into the matching section of the
-existing file. Replace a rule only where it says the opposite, and leave the rest of the file as it is.
+What a site's `AGENTS.md` and `CODE_REVIEW.md` hold. Merge each block into the matching section of the existing file. Replace a rule only where it says the opposite, and leave the rest of the file as it is.
 
 ## AGENTS.md
 
-The sections, in this order: the opening, Always, Copy, Ask First, Never, Validation Commands, then the
-repository's own sections, such as Specs, then the Skill Router.
+The sections, in this order: the opening, Always, Copy, Ask First, Never, Validation Commands, then the repository's own sections, such as Specs, then the Skill Router.
 
 ### The opening
 
@@ -47,8 +45,7 @@ Add the site's own rules, such as one for a site in two languages:
 
 ### Copy
 
-The brand's voice is not repeated here. The section points to where it lives, and holds only the rules
-of this site's text.
+The brand's voice is not repeated here. The section points to where it lives, and holds only the rules of this site's text.
 
 ```markdown
 ## Copy
@@ -60,8 +57,7 @@ read it.> This section holds only the rules of the site's text.
   entry starts.>
 ```
 
-A public repository names a private source only in the way that source allows, and may leave the
-pointer out.
+A public repository names a private source only in the way that source allows, and may leave the pointer out.
 
 ### Ask First
 
@@ -85,8 +81,7 @@ pointer out.
 
 ### Validation Commands
 
-One row per script of the site's `package.json` that checks it, in the order the gate runs them, the build
-last.
+One row per script of the site's `package.json` that checks it, in the order the gate runs them, the build last.
 
 ```markdown
 ## Validation Commands
@@ -101,8 +96,7 @@ last.
 
 ### Skill Router
 
-Start from the stack's template in `agents-templates/` of `codee-skills`, fill its `Files` column with the
-site's paths, and keep these rows:
+Start from the stack's template in `agents-templates/` of `codee-skills`, fill its `Files` column with the site's paths, and keep these rows:
 
 ```markdown
 | Text on the site: headings, descriptions, FAQ | `<the paths of the pages' text>` | [Copy](#copy), `codee-writing-style` |
@@ -116,9 +110,6 @@ site's paths, and keep these rows:
 Start from `agents-templates/code-review.md` of `codee-skills`, and fill it for the site:
 
 - **The stack**: the framework, the language, how it is built, and where it is served.
-- **Review priorities**: what the visitor gets (pages that render, in every language, and links that
-  resolve), then the site's own priority, such as the source of synced docs, then convention compliance,
-  then clarity.
-- **Repo-specific checks**: a link to a route the site does not build, a change to one file of a language
-  pair, a generated file in the diff, a claim about an outside package, and secrets.
+- **Review priorities**: what the visitor gets (pages that render, in every language, and links that resolve), then the site's own priority, such as the source of synced docs, then convention compliance, then clarity.
+- **Repo-specific checks**: a link to a route the site does not build, a change to one file of a language pair, a generated file in the diff, a claim about an outside package, and secrets.
 - **The validation gate in review**: the checks of `AGENTS.md`, "Validation Commands".

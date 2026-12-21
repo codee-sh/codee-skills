@@ -1,38 +1,22 @@
 # Browser provider: agent-browser
 
-This is the local, self-provisioning `agent-browser` implementation of the
-browser-provider contract in `TEMPLATE.md`. It uses native release binaries and
-Chrome for Testing. It never requires Node, a project package manager, a
-preinstalled browser, or a cloud-browser account.
+This is the local, self-provisioning `agent-browser` implementation of the browser-provider contract in `TEMPLATE.md`. It uses native release binaries and Chrome for Testing. It never requires Node, a project package manager, a preinstalled browser, or a cloud-browser account.
 
 ## Pinned release
 
-Installs are pinned to `agent-browser` **v0.34.0**; every downloaded binary is
-verified against the SHA-256 sums recorded in the install scripts below before
-it is executed. A binary that fails verification is deleted and the operation
-aborts. To bump the pin, update the version and the per-asset sums together —
-the sums are the asset `digest` fields the GitHub releases API reports at
-`/repos/vercel-labs/agent-browser/releases/tags/<tag>`.
+Installs are pinned to `agent-browser` **v0.34.0**; every downloaded binary is verified against the SHA-256 sums recorded in the install scripts below before it is executed. A binary that fails verification is deleted and the operation aborts. To bump the pin, update the version and the per-asset sums together — the sums are the asset `digest` fields the GitHub releases API reports at `/repos/vercel-labs/agent-browser/releases/tags/<tag>`.
 
 ## Prerequisites
 
-- Network access to GitHub Releases and the Chrome-for-Testing download host on
-  first install. Warm runs reuse the cached binary and browser.
-- Supported release targets: macOS x64/arm64; Linux glibc or musl x64/arm64;
-  Windows x64. WSL2 uses the matching Linux target. Windows on ARM may use the
-  x64 binary only when the operating system's x64 compatibility layer is active.
-- Linux Chrome libraries may require root. The operation below performs the
-  install itself when already root or passwordless elevation is available; it
-  never delegates commands to the operator.
+- Network access to GitHub Releases and the Chrome-for-Testing download host on first install. Warm runs reuse the cached binary and browser.
+- Supported release targets: macOS x64/arm64; Linux glibc or musl x64/arm64; Windows x64. WSL2 uses the matching Linux target. Windows on ARM may use the x64 binary only when the operating system's x64 compatibility layer is active.
+- Linux Chrome libraries may require root. The operation below performs the install itself when already root or passwordless elevation is available; it never delegates commands to the operator.
 
 ## Operations
 
 ### ensure-installed
 
-Use an existing healthy `agent-browser` from `PATH`; otherwise install the
-pinned official release in a per-user cache, verifying the SHA-256 sum of the
-downloaded binary before it is ever executed. Do not add binary files to the
-repository.
+Use an existing healthy `agent-browser` from `PATH`; otherwise install the pinned official release in a per-user cache, verifying the SHA-256 sum of the downloaded binary before it is ever executed. Do not add binary files to the repository.
 
 POSIX shell (macOS, Linux, WSL2, Git Bash/MSYS):
 
@@ -177,8 +161,7 @@ Use only a ref returned by the latest snapshot:
 "$AGENT_BROWSER_BIN" --session "$BROWSER_SESSION" fill "$ELEMENT_REF" "$VALUE" --json
 ```
 
-Other actions use the matching CLI command shown by
-`"$AGENT_BROWSER_BIN" --help`; never interpolate untrusted shell fragments.
+Other actions use the matching CLI command shown by `"$AGENT_BROWSER_BIN" --help`; never interpolate untrusted shell fragments.
 
 ### assert
 
@@ -200,10 +183,7 @@ ABS_SCREENSHOT_PATH=$(cd "$SCREENSHOT_DIR" && pwd)/$(basename "$SCREENSHOT_PATH"
 test -s "$ABS_SCREENSHOT_PATH"
 ```
 
-The absolute path avoids the CLI treating a relative multi-segment path as a
-selector. PowerShell resolves it with
-`[IO.Path]::GetFullPath($ScreenshotPath)`, creates the parent directory, then
-checks `Test-Path` and a non-zero file length.
+The absolute path avoids the CLI treating a relative multi-segment path as a selector. PowerShell resolves it with `[IO.Path]::GetFullPath($ScreenshotPath)`, creates the parent directory, then checks `Test-Path` and a non-zero file length.
 
 ### close
 
@@ -211,14 +191,10 @@ checks `Test-Path` and a non-zero file length.
 "$AGENT_BROWSER_BIN" --session "$BROWSER_SESSION" close --json 2>/dev/null || true
 ```
 
-In PowerShell, run the same arguments with `& $AgentBrowser` in `finally` and
-ignore only an already-closed-session error.
+In PowerShell, run the same arguments with `& $AgentBrowser` in `finally` and ignore only an already-closed-session error.
 
 ## Rules
 
-- Run `agent-browser skills get core` when available before a complex scenario
-  so interaction guidance matches the installed CLI version.
-- Use a unique session per QA/test run. Never attach to a user's normal browser
-  profile unless the operator explicitly requested that profile.
-- Keep all operation targets local to the application under test. Do not enable
-  a cloud provider or send credentials to a remote browser service.
+- Run `agent-browser skills get core` when available before a complex scenario so interaction guidance matches the installed CLI version.
+- Use a unique session per QA/test run. Never attach to a user's normal browser profile unless the operator explicitly requested that profile.
+- Keep all operation targets local to the application under test. Do not enable a cloud provider or send credentials to a remote browser service.

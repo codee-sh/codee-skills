@@ -17,8 +17,7 @@ Apply these rules only to English UI text.
 
 ## Use Natural English
 
-Prefer direct, idiomatic English over literal translations and internal
-terminology.
+Prefer direct, idiomatic English over literal translations and internal terminology.
 
 Wrong:
 
@@ -30,8 +29,7 @@ Correct:
 
 ## Use Sentence Case
 
-Use sentence case for headings, labels, buttons, and descriptions. Capitalize
-proper nouns and established product names normally.
+Use sentence case for headings, labels, buttons, and descriptions. Capitalize proper nouns and established product names normally.
 
 Wrong:
 
@@ -55,11 +53,9 @@ Correct:
 
 ## Avoid Decorative Punctuation
 
-Do not use em dashes, en dashes, decorative arrows, or ornamental symbols.
-Rewrite the sentence or use plain words.
+Do not use em dashes, en dashes, decorative arrows, or ornamental symbols. Rewrite the sentence or use plain words.
 
-The one exception is an empty value: a field with nothing to show displays a single em dash, "—", on
-its own, never inside a sentence.
+The one exception is an empty value: a field with nothing to show displays a single em dash, "—", on its own, never inside a sentence.
 
 Wrong:
 
@@ -71,8 +67,7 @@ Correct:
 
 ## Apply Punctuation by Surface
 
-- Do not end buttons, labels, headings, or single-sentence descriptions with a
-  period.
+- Do not end buttons, labels, headings, or single-sentence descriptions with a period.
 - End every sentence when a description contains multiple sentences.
 - Use a question mark only for an actual question.
 
@@ -86,8 +81,7 @@ Correct:
 
 ## Use User-Facing Names
 
-Replace internal identifiers and unexplained abbreviations with the term users
-recognize.
+Replace internal identifiers and unexplained abbreviations with the term users recognize.
 
 Wrong:
 
@@ -99,8 +93,7 @@ Correct:
 
 ## Make Errors Actionable
 
-State what went wrong and, when possible, what the user can do next. Do not
-blame the user.
+State what went wrong and, when possible, what the user can do next. Do not blame the user.
 
 Wrong:
 
@@ -124,8 +117,7 @@ Correct:
 
 ## Keep Empty States Useful
 
-State what is unavailable. Add a next action only when the user can resolve the
-empty state.
+State what is unavailable. Add a next action only when the user can resolve the empty state.
 
 Wrong:
 
@@ -141,8 +133,7 @@ If an action is available:
 
 ## Use Tooltips for Additional Context
 
-Do not repeat the visible label. Explain an unfamiliar control, constraint, or
-consequence.
+Do not repeat the visible label. Explain an unfamiliar control, constraint, or consequence.
 
 Wrong:
 

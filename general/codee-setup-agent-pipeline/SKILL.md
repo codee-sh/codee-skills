@@ -151,9 +151,7 @@ Every skill in this collection checks, right after loading the config, for a rep
 
 9. **Verify cross-skill coverage.** Run the check in `references/skill-coverage.md` (roster, detection script, source resolution): every skill referenced by an installed skill — by name or `om-<skill>/references/<file>` pointer — must be installed or repo-local under `.ai/skills/`. Print the paste-ready `npx skills add` command for anything missing and re-check after the user installs; unattended runs report the command and continue.
 
-10. **Report** per `references/report-templates.md`: what is ready to use,
-    consequential settings or gaps, coverage results, and any required next
-    action. Link the config instead of repeating every generated artifact.
+10. **Report** per `references/report-templates.md`: what is ready to use, consequential settings or gaps, coverage results, and any required next action. Link the config instead of repeating every generated artifact.
 
 ## The standard config-loading snippet
 

@@ -5,8 +5,7 @@ description: Review Payload CMS and Next.js specifications against Codee technic
 
 # Payload Spec Review
 
-Run the final technical compliance gate for a Payload CMS or Next.js
-specification after its structural review is complete.
+Run the final technical compliance gate for a Payload CMS or Next.js specification after its structural review is complete.
 
 ## Steps
 
@@ -17,11 +16,8 @@ specification after its structural review is complete.
 5. Fix spec-level violations when the requested scope authorizes spec edits.
 6. Return `APPROVED` only when every rule passes or has a justified `N/A`.
 
-Repository instructions override this skill when they define a more specific or
-newer rule.
+Repository instructions override this skill when they define a more specific or newer rule.
 
 ## Output Format
 
-Return the completed compliance matrix, the verdict, and a concise list of
-required changes when the verdict is `CHANGES REQUIRED`.
-
+Return the completed compliance matrix, the verdict, and a concise list of required changes when the verdict is `CHANGES REQUIRED`.

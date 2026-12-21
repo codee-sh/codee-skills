@@ -1,9 +1,8 @@
 # SDLC.md for a Medusa plugin
 
-The template of a plugin's `SDLC.md`. Copy the block below, resolve the `<...>` placeholders, and keep the
-sentence of each `<!-- IF ... -->` block that matches the repository, removing the markers.
+The template of a plugin's `SDLC.md`. Copy the block below, resolve the `<...>` placeholders, and keep the sentence of each `<!-- IF ... -->` block that matches the repository, removing the markers.
 
-````markdown
+```markdown
 # Software delivery process
 
 ## Purpose
@@ -145,4 +144,4 @@ merged, never ahead of time.
 **Earlier tags.** <Until when the package sat at the repository's root, or under which name it was
 published.> `v<first>` to `v<last>` are the releases of `<package name>` from that time.
 <!-- END -->
-````
+```

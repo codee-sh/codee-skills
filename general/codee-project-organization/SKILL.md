@@ -36,6 +36,7 @@ Ask the user if any of this information is missing:
 ## Related skills
 
 ### `codee-spec-writing`
+
 Used in step 1 of the Module Specification Methodology. For each module listed in `.ai/specs/`, invoke the `codee-spec-writing` skill to generate a full technical specification — data model, API endpoints, business logic, permissions, and inter-module integrations. The output is saved as `.ai/specs/<module-name>.md` and reviewed by the team before any implementation begins.
 
 ---
@@ -44,7 +45,7 @@ Used in step 1 of the Module Specification Methodology. For each module listed i
 
 Replace all placeholder values (marked with `[...]`) with project-specific information.
 
-```markdown
+````markdown
 # Project Organization — [Project Name]
 
 ---
@@ -209,4 +210,4 @@ docs: update Swagger API
 - Sprint Review every 2 weeks — demo on staging.
 - Urgent client reports go to the **Bugs** list in ClickUp with `Urgent` priority.
 - Scope changes require written confirmation before entering the backlog.
-```
+````

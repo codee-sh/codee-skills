@@ -1,15 +1,11 @@
 # Plugin rules for AGENTS.md and CODE_REVIEW.md
 
-What a plugin's `AGENTS.md` files and `CODE_REVIEW.md` add to the rules every project has. Merge each
-block into the matching section of the existing file. Replace a rule only where it says the opposite, and
-leave the rest of the file as it is. The Skill Router is `agents-templates/medusa-plugin.md` in
-`codee-skills`.
+What a plugin's `AGENTS.md` files and `CODE_REVIEW.md` add to the rules every project has. Merge each block into the matching section of the existing file. Replace a rule only where it says the opposite, and leave the rest of the file as it is. The Skill Router is `agents-templates/medusa-plugin.md` in `codee-skills`.
 
 A workspace has two kinds of `AGENTS.md`:
 
 - **The root `AGENTS.md`** holds the rules of every package, from the blocks under "The root AGENTS.md".
-- **`packages/<name>/AGENTS.md`** holds one package's own rules and its "Plugin Contract", with paths
-  written from the package's folder.
+- **`packages/<name>/AGENTS.md`** holds one package's own rules and its "Plugin Contract", with paths written from the package's folder.
 
 ## The root AGENTS.md
 
@@ -123,8 +119,7 @@ repository's rules, which apply here too. This file adds the package's own. Path
 
 ## CODE_REVIEW.md
 
-A plugin without one starts from `agents-templates/code-review.md` in `codee-skills`. Under its
-repository-specific checks:
+A plugin without one starts from `agents-templates/code-review.md` in `codee-skills`. Under its repository-specific checks:
 
 ```markdown
 - **A breaking change to the public contract** without the changeset the package's "Plugin Contract" asks for - a major

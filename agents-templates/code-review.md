@@ -1,17 +1,14 @@
 # Code Review Template
 
-Copy the block below into the repository's root as `CODE_REVIEW.md`, then fill in the placeholders:
-the stack, the base branch, any priority of the repository's own, and its repo-specific checks. `codee-code-review` runs
-a review by this file, and adds no rule of its own.
+Copy the block below into the repository's root as `CODE_REVIEW.md`, then fill in the placeholders: the stack, the base branch, any priority of the repository's own, and its repo-specific checks. `codee-code-review` runs a review by this file, and adds no rule of its own.
 
-A stack skill with a check of its own gets a row in "Questions of a review", in the group the check belongs to. In a
-Medusa repository that is:
+A stack skill with a check of its own gets a row in "Questions of a review", in the group the check belongs to. In a Medusa repository that is:
 
 ```markdown
 | Form | `workflows` | Is each workflow composed as Medusa intends? | The Check of `codee-medusa-backend-conventions`, in `references/workflows-and-steps.md` |
 ```
 
-````markdown
+```markdown
 # Code review
 
 Review rules for this repository. They apply whether the reviewer is a human or a skill.
@@ -218,4 +215,4 @@ how many you read in full. Name each file you left out, with the reason.
 For a finding of `reuse`, the failure path is the list of the places that repeat the code, or the search
 that found no use. For `names`, it is what a reader takes the name for. For `readability`, it is the line and
 what a reader has to work out there.
-````
+```

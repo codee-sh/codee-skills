@@ -25,9 +25,7 @@ description: <What it does + WHEN to trigger. List concrete user phrases/context
 
 ## Examples
 
-**Example 1:**
-Input: <input>
-Output: <expected output>
+**Example 1:** Input: <input> Output: <expected output>
 
 ## Resources (optional)
 
