@@ -6,6 +6,11 @@
   "bin": {
     "ags": "./bin/codee-skills.js"
   },
-  "scripts": {},
-  "dependencies": {}
+  "scripts": {
+    "format": "prettier --write \"**/*.md\"",
+    "format:check": "prettier --check \"**/*.md\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
 }

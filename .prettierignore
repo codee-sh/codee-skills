@@ -1,0 +1,7 @@
+node_modules/
+pnpm-lock.yaml
+# Copies of Medusa's skills stay as upstream wrote them, so a sync compares cleanly (frameworks/medusa/UPSTREAM.md).
+frameworks/medusa/codee-medusa-admin-dashboard/
+frameworks/medusa/codee-medusa-backend/
+frameworks/medusa/codee-medusa-storefront-sdk/
+frameworks/medusa/codee-medusa-storefront-ux/
