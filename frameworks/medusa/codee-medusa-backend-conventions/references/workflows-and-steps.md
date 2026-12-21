@@ -7,6 +7,7 @@ Where data is read and written, how a workflow is composed, what a step does and
 - [Where data is read and written](#where-data-is-read-and-written)
 - [Workflow composition](#workflow-composition)
 - [One job per step](#one-job-per-step)
+- [What a step's data costs](#what-a-steps-data-costs)
 - [Step shape](#step-shape)
 - [Workflow JSDoc](#workflow-jsdoc)
 - [Step JSDoc](#step-jsdoc)
@@ -104,6 +105,36 @@ A step reads, decides, or writes - one of the three, which are the three groups 
 
 An operation that needs all three - take a unit of work, close a batch, sync a record - is a workflow named after the operation (see `step-and-workflow-names.md`, "Workflow naming"). A caller that needs it as one node runs it with `.runAsStep()`, and the nested workflow's steps are compensated when the caller rolls back.
 
+## What a step's data costs
+
+Medusa copies a step's input on each call, and a field read in the composition function, such as `page.products`, copies the whole object it is read from. A step's result stays in memory until the workflow ends. So mind what large data a step takes and returns, such as a page of records, a record with its relations or a snapshot:
+
+- **Narrow once.** A `transform()` picks what later steps use, and every step reuses its result.
+- **A step takes what it uses.** A check that reads a status takes the status, not the whole record.
+- **A step returns what later steps use.** A split passes ids, calls or tags, not a copy of the record. Compensation data holds only what the compensation needs.
+- **Plain data.** A step gets its input as JSON data: a `Date` as a string, a `Map` or a `Set` as an empty object, a class instance without its methods. A step that needs a `Date` parses it.
+
+```ts
+// Wrong: each field read copies the whole page, or the whole input
+const page = listProductsStep(input)
+const images = listProductImagesStep({
+  region_id: input.region_id,
+  products: page.products,
+})
+const cards = prepareProductCardsStep({
+  region_id: input.region_id,
+  products: page.products,
+  images,
+})
+
+// Correct: each value is picked once, and every step reuses it
+const page = listProductsStep(input)
+const regionId = transform({ input }, ({ input }) => input.region_id)
+const products = transform({ page }, ({ page }) => page.products)
+const images = listProductImagesStep({ region_id: regionId, products })
+const cards = prepareProductCardsStep({ region_id: regionId, products, images })
+```
+
 ## Step shape
 
 **A step that drives a branch returns a discriminated union.** Where a workflow calls `when()` on a step's result, that result carries an `action` to switch on, and the arm that does nothing carries a `reason`:
@@ -183,3 +214,4 @@ Run it on every `createWorkflow` you write or a review touches, one workflow at 
 6. **Repeated steps.** Does a step called more than once get a name of its own through `.config({ name })`? See `codee-medusa-backend`, "Workflow Composition Rules".
 7. **Jobs.** Does each step read, decide or write, one of the three? See [One job per step](#one-job-per-step).
 8. **JSDoc.** Does the workflow's JSDoc list its steps in the order they run, say which run at once, and match the code? See [Workflow JSDoc](#workflow-jsdoc).
+9. **Copies.** Does each large value reach only the steps that use it, picked once in a `transform()` rather than read field by field? See [What a step's data costs](#what-a-steps-data-costs).
