@@ -8,12 +8,12 @@ installed into projects.
 
 ## Sources
 
-| Codee skill | Upstream path | Copied from | Baseline commit | Upstream checked on 2026-10-06 |
+| Codee skill | Upstream path | Copied from | Baseline commit | Upstream checked on 2026-12-21 |
 |---|---|---|---|---|
 | `codee-medusa-admin-dashboard` | `plugins/medusa-dev/skills/building-admin-dashboard-customizations` | `42da91a` (2026-08-14) | `a993594` | up to date |
-| `codee-medusa-backend` | `plugins/medusa-dev/skills/building-with-medusa` | `a46f3b1` (2026-09-09) | `435da63` | up to date |
+| `codee-medusa-backend` | `plugins/medusa-dev/skills/building-with-medusa` | `c5a56b4` (2026-11-13) | `59410a8` | up to date |
 | `codee-medusa-storefront-sdk` | `plugins/medusa-dev/skills/building-storefronts` | `88adfce` (2026-02-09) | `923efc5` | up to date |
-| `codee-medusa-storefront-ux` | `plugins/ecommerce-storefront/skills/storefront-best-practices` | `da659ef` (2026-10-02) | `e246358` | up to date |
+| `codee-medusa-storefront-ux` | `plugins/ecommerce-storefront/skills/storefront-best-practices` | `e56ec9f` (2026-12-15) | `c658ab4` | up to date |
 
 The baseline commit holds the verbatim upstream copy; the Codee changes are everything after it.
 
