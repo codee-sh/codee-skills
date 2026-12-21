@@ -4,6 +4,13 @@ Copy the block below into the repository's root as `CODE_REVIEW.md`, then fill i
 the stack, the base branch, any priority of the repository's own, and its repo-specific checks. `codee-code-review` runs
 a review by this file, and adds no rule of its own.
 
+A stack skill with a check of its own gets a row in "Questions of a review", in the group the check belongs to. In a
+Medusa repository that is:
+
+```markdown
+| Form | `workflows` | Is each workflow composed as Medusa intends? | The Check of `codee-medusa-backend-conventions`, in `references/workflows-and-steps.md` |
+```
+
 ````markdown
 # Code review
 

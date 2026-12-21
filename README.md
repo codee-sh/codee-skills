@@ -144,7 +144,7 @@ you rarely call them by name.
 | Skill | What it does | When it loads |
 |---|---|---|
 | `codee-medusa-backend` | Medusa backend architecture: modules, workflows, API routes, links, data models. | Any backend work, planning included. |
-| `codee-medusa-backend-conventions` | Where a backend file goes, its name, its JSDoc, the shape of a step; narrows the general naming and layout for Medusa. | Writing or reviewing any backend file, placing a helper. |
+| `codee-medusa-backend-conventions` | Where a backend file goes, its name, its JSDoc, the shape of a step and how a workflow is composed, with the check a review runs on it; narrows the general naming and layout for Medusa. | Writing or reviewing any backend file, placing a helper, reviewing a workflow. |
 | `codee-medusa-testing` | Which test a change owes, at which layer, with which runner and harness. | Before writing a step, workflow, module, route or util, or its test. |
 | `codee-medusa-admin-dashboard` | Admin UI: components, data loading, forms, tables, navigation, and where a file goes in `src/admin`. | Any Admin work, planning included. |
 | `codee-medusa-storefront-sdk` | Calling Medusa from a storefront: JS SDK, React Query, custom routes. | Storefront integration work. |

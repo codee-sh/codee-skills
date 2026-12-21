@@ -1,7 +1,7 @@
 # Workflows and Steps
 
 Where data is read and written, how a workflow is composed, what a step does and returns, and what
-their JSDoc says. Names are in
+their JSDoc says, with the check a review runs on a workflow. Names are in
 `step-and-workflow-names.md`; where a helper goes is in `file-layout.md`.
 
 ## Contents
@@ -12,6 +12,7 @@ their JSDoc says. Names are in
 - [Step shape](#step-shape)
 - [Workflow JSDoc](#workflow-jsdoc)
 - [Step JSDoc](#step-jsdoc)
+- [Check](#check)
 
 ## Where data is read and written
 
@@ -54,6 +55,40 @@ const latest = transform({ versions }, ({ versions }) => versions?.[0])
 
 A `when()` that is skipped returns `undefined`. A later step that needs a value either way gets it
 from a `transform()` that fills in the skipped case, as `latest` does above.
+
+**Steps that do not depend on each other run in `parallelize()`.** Medusa runs the steps of a workflow
+one after another, in the order the composition calls them, even when no step uses the result of
+another. `parallelize()` runs them at once and returns their results in the order it takes them:
+
+```ts
+// Wrong: the second read waits for the first, though it needs nothing from it
+const latest = listVersionsStep({ document_id: ids, latest: true })
+const published = listVersionsStep({ document_id: ids, status: "published" })
+  .config({ name: "list-published-versions" })
+
+// Correct: both reads run at once
+const [latest, published] = parallelize(
+  listVersionsStep({ document_id: ids, latest: true }),
+  listVersionsStep({ document_id: ids, status: "published" })
+    .config({ name: "list-published-versions" })
+)
+```
+
+Writes run in one `parallelize()` only when neither the writes nor their compensations depend on
+their order.
+
+**A read takes only what the workflow uses.** A `transform()` narrows the input of a read to the
+records a later step uses, and a read does not take a whole history to keep one row of it:
+
+```ts
+// Wrong: the versions of drafts are read, and the workflow uses those of published documents only
+const ids = transform({ page }, ({ page }) => page.documents.map(({ id }) => id))
+
+// Correct: only the published documents are read
+const ids = transform({ page }, ({ page }) => listPublishedDocumentIds(page.documents))
+```
+
+When the module offers no read of that one row, the workflow's JSDoc says why the wider read stays.
 
 **A `transform()` callback stays one level deep.** It takes the step results and assembles the
 output. The work done for each item - finding its related records, deciding a value from them -
@@ -136,7 +171,8 @@ A caller that genuinely needs arbitrary fields does not need this step - it need
 Every `createWorkflow` call must have a JSDoc block that describes:
 
 1. What the workflow does.
-2. The step dependency order, including concurrent and sequential steps.
+2. The step dependency order: the steps that run one after another, and those that run at once in a
+   `parallelize()`.
 3. Non-obvious constraints and compensations.
 
 Example:
@@ -147,7 +183,7 @@ Example:
  *
  * Step order:
  *   1. loadProductStep - loads the local product
- *   2. fetchCatalogProductStep - runs concurrently with step 1
+ *   2. fetchCatalogProductStep - runs with step 1 in one parallelize()
  *   3. updateProductStep - depends on steps 1 and 2
  *
  * updateProductStep restores the previous product data during compensation.
@@ -176,3 +212,27 @@ Example:
  */
 export const mapCatalogAttributesStep = createStep(...)
 ```
+
+## Check
+
+Run it on every `createWorkflow` you write or a review touches, one workflow at a time, with the steps
+it calls. Each question names the rule that answers it, and a review reports each "no" as a finding,
+with the line and what the workflow costs or hides there.
+
+1. **Steps.** Does every step run only for an input that uses its result, and a step that one branch
+   alone uses run in that branch's `when()`? See [Workflow composition](#workflow-composition).
+2. **Branches.** Is every `when()` named, and none inside another? See
+   [Workflow composition](#workflow-composition) and `codee-medusa-backend` `references/workflows.md`,
+   "Conditional Logic".
+3. **Order.** Do steps that do not depend on each other run in one `parallelize()`? See
+   [Workflow composition](#workflow-composition).
+4. **Reads.** Does each read take only what the workflow uses? See
+   [Workflow composition](#workflow-composition).
+5. **Transforms.** Does each `transform()` callback stay one level deep, with the work for each item in
+   a named function? See [Workflow composition](#workflow-composition).
+6. **Repeated steps.** Does a step called more than once get a name of its own through
+   `.config({ name })`? See `codee-medusa-backend`, "Workflow Composition Rules".
+7. **Jobs.** Does each step read, decide or write, one of the three? See
+   [One job per step](#one-job-per-step).
+8. **JSDoc.** Does the workflow's JSDoc list its steps in the order they run, say which run at once,
+   and match the code? See [Workflow JSDoc](#workflow-jsdoc).

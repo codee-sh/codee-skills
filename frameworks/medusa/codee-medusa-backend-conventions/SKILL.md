@@ -26,6 +26,9 @@ Load a reference before the work it covers:
 - **Writing a workflow, a step, or a route, middleware, subscriber or job that reaches data?** MUST
   load `references/workflows-and-steps.md` first: where data is read and written, composition, one job
   per step, step shape, and the JSDoc of workflows and steps.
+- **Reviewing or planning a workflow** - a code review, a spec step that composes one? MUST load
+  `references/workflows-and-steps.md` and run the check at its end on each workflow, never a choice of its
+  rules.
 
 ## Rules at a glance
 
@@ -39,6 +42,8 @@ Each is stated in full in its reference; this list only points there.
 - A step reads, decides or writes - one of the three - and takes only the step prefixes.
 - Every `when()` is named, and a `transform()` callback stays one level deep.
 - A step whose result one branch alone uses runs in that branch's `when()`.
+- Steps that do not depend on each other run in `parallelize()`, and a read takes only what the
+  workflow uses.
 - Every `createWorkflow` and `createStep` has a JSDoc block.
 - A helper leaves a step for a second consumer, or for one of the cases `file-layout.md` lists;
   testability is never a reason.
