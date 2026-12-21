@@ -71,6 +71,11 @@ A text no skill owns, such as a post or an email, follows this skill alone.
 - **Plain words.** Leave out the empty words the language's rules list. The owning file may forbid
   more, such as a brand's words to avoid.
 
+## Line breaks
+
+- **A paragraph is one line** in a Markdown file, and so is a list item or a table row. The reader's editor wraps it to their window. A break the writer adds fits only the writer's width, so in a narrower window every broken line ends in a short tail.
+- **A line break ends a block**: a heading, a list item, a table row, a line of code. A comment in code keeps the format its language skill sets.
+
 ## Check
 
 Run it on every text you write or a review touches, with the check in the language's rules.
@@ -81,3 +86,4 @@ Run it on every text you write or a review touches, with the check in the langua
 3. **Verbs.** Check each verb against its subject: can the subject do that? See [Words](#words).
 4. **Pronouns.** Check that every pronoun refers to one noun. See [Sentences](#sentences).
 5. **Facts.** Compare a rewritten text with its version before: no fact is dropped, changed or added.
+6. **Line breaks.** Is every paragraph and list item of a Markdown file one line? See [Line breaks](#line-breaks).
