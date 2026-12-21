@@ -1,10 +1,6 @@
 # Changesets
 
-A changeset is the release note a host developer reads before upgrading. The release PR
-(`chore: release`) shows it as the next section of each named package's `CHANGELOG.md`. The merge of that
-PR makes the section the body of the package's GitHub release, and `yarn pr:create` uses its first
-paragraph as the PR summary when there is no PR description. Write it for all three. When a changeset is
-owed and which bump it takes is `references/sdlc.md`.
+A changeset is the release note a host developer reads before upgrading. The release PR (`chore: release`) shows it as the next section of each named package's `CHANGELOG.md`. The merge of that PR makes the section the body of the package's GitHub release, and `yarn pr:create` uses its first paragraph as the PR summary when there is no PR description. Write it for all three. When a changeset is owed and which bump it takes is `references/sdlc.md`.
 
 ## Shape
 
@@ -25,23 +21,16 @@ owed and which bump it takes is `references/sdlc.md`.
 - <What is new: the option, export, route or screen, by its public name.>
 ```
 
-- The front matter names each package the change reaches, each with its own bump. A change to two
-  packages that a host meets differently gets one changeset per package, each written for that
-  package's reader.
-- The first paragraph is one sentence on one line and stands alone: the PR summary and the changelog's
-  lead line.
+- The front matter names each package the change reaches, each with its own bump. A change to two packages that a host meets differently gets one changeset per package, each written for that package's reader.
+- The first paragraph is one sentence on one line and stands alone: the PR summary and the changelog's lead line.
 - Use only the groups that apply, in this order. A small change is the first sentence alone.
-- A change that asks something of the host goes under **Behaviour changes** with the code to write.
-  The changelog is the one place a host reads it: the README holds no upgrade notes.
-- Name what the host meets: config keys, exports, routes, events, Admin labels in bold. Leave out
-  internal files, functions, tables the host never touches, spec names and client names.
-- Say what happens, in the present tense: "The subscribers are opt-in", not "Made the subscribers
-  opt-in".
+- A change that asks something of the host goes under **Behaviour changes** with the code to write. The changelog is the one place a host reads it: the README holds no upgrade notes.
+- Name what the host meets: config keys, exports, routes, events, Admin labels in bold. Leave out internal files, functions, tables the host never touches, spec names and client names.
+- Say what happens, in the present tense: "The subscribers are opt-in", not "Made the subscribers opt-in".
 
 ## How it renders
 
-`@changesets/changelog-github` turns each changeset into one bullet under its bump's heading
-(`### Minor Changes`, `### Patch Changes`):
+`@changesets/changelog-github` turns each changeset into one bullet under its bump's heading (`### Minor Changes`, `### Patch Changes`):
 
 ```markdown
 - [#12](https://github.com/<owner>/<repo>/pull/12) [`a1b2c3d`](https://github.com/<owner>/<repo>/commit/a1b2c3d) Thanks [@login](https://github.com/login)! - <the first line>
@@ -50,57 +39,34 @@ owed and which bump it takes is `references/sdlc.md`.
 ```
 
 - Only the first line follows the links; keep the lead sentence on it.
-- The rest stays inside the bullet. Bold labels and nested bullets render there, a heading does not read
-  as one, so the groups are bold labels, as in the shape above.
-- `#123` and `@login` in the text become links, inside a code span too: `` `photo #1.jpg` `` renders as a
-  broken span with a link to issue 1. In an example, such as a file name, never put a digit right after
-  `#`: write `#A`, not `#1`.
-- The links come from the commit that added the changeset, looked up on GitHub when the release PR is
-  built; a commit merged through a PR links that PR. A line `pr: 12`, `commit: <sha>` or
-  `author: <login>` of its own overrides the lookup.
+- The rest stays inside the bullet. Bold labels and nested bullets render there, a heading does not read as one, so the groups are bold labels, as in the shape above.
+- `#123` and `@login` in the text become links, inside a code span too: `` `photo #1.jpg` `` renders as a broken span with a link to issue 1. In an example, such as a file name, never put a digit right after `#`: write `#A`, not `#1`.
+- The links come from the commit that added the changeset, looked up on GitHub when the release PR is built; a commit merged through a PR links that PR. A line `pr: 12`, `commit: <sha>` or `author: <login>` of its own overrides the lookup.
 
 ## One changeset for a release
 
-Changesets pile up between releases, one per user-facing change, and are merged per package. When they describe the same feature
-in steps - before a first release above all, where the reader has never seen the earlier steps - merge
-them into one before the release PR is merged:
+Changesets pile up between releases, one per user-facing change, and are merged per package. When they describe the same feature in steps - before a first release above all, where the reader has never seen the earlier steps - merge them into one before the release PR is merged:
 
-1. Read every pending changeset and group its points under **Features**, **Fixes** and **Behaviour
-   changes**, by what the host meets, not by the order they were written.
-2. Drop what a later changeset undid or replaced; a first release has no behaviour changes, only
-   features.
+1. Read every pending changeset and group its points under **Features**, **Fixes** and **Behaviour changes**, by what the host meets, not by the order they were written.
+2. Drop what a later changeset undid or replaced; a first release has no behaviour changes, only features.
 3. Write one changeset with the highest bump among them, delete the others, and commit both together.
 
 ## The first release
 
-Its reader has seen none of the steps, so its one changeset introduces the plugin, and it becomes the
-first GitHub release:
+Its reader has seen none of the steps, so its one changeset introduces the plugin, and it becomes the first GitHub release:
 
 - The first line says what the plugin is and what a host gets from it.
 - **Features**, grouped by area in nested bullets, reads like the README's Features list, at more detail.
-- **Getting started** - the install command, the `plugins` entry and the smallest config - in a few
-  lines, ending with a link to the README.
+- **Getting started** - the install command, the `plugins` entry and the smallest config - in a few lines, ending with a link to the README.
 - **Documentation** - a link to each `docs/` page, by its title.
 
 It is a `minor` from `0.0.x`, so the first version is `0.1.0`; no **Behaviour changes** or **Fixes**.
 
 ## A package under a new name
 
-A published name cannot change, so a renamed plugin is a new package (`codee-medusa-plugin-docs`,
-`references/listing.md`, "Name"), released from the same repository:
+A published name cannot change, so a renamed plugin is a new package (`codee-medusa-plugin-docs`, `references/listing.md`, "Name"), released from the same repository:
 
-- **Its first version** comes the way any first version does: `package.json` goes back to `0.0.1`, the
-  placeholder published by hand, and one `minor` changeset releases `0.1.0`. The changeset opens with
-  **Moving from `<old name>`**: the package to uninstall and install, the imports and the `resolve` to
-  rename, and what does not change (data, tables, routes, config keys). The README carries the same
-  under `## Moving from <old name>` until the next release that asks something of the host.
-- **The old entries in `CHANGELOG.md`** go under `## Published as <old name>`, below every release of
-  the new name, and their version headings name the old package: `` ### `<old name>@0.1.0` ``.
-  Changesets inserts a release before the first heading that starts with a version, and the release
-  action takes a version's notes from the heading that is exactly that version. An old `### 0.1.0`
-  puts the new release inside the old section, and the old notes into the new GitHub release.
-- **The old tags** stay as they are. The release tags each version with the package's name,
-  `<new name>@<version>`, so no old tag collides with a new one, and the old changelog still links to
-  them. `SDLC.md`, "Earlier tags", says which name they belong to.
-- **The old package** is deprecated with `npm deprecate <old name> "Moved to <new name>"` once the new
-  version is on npm.
+- **Its first version** comes the way any first version does: `package.json` goes back to `0.0.1`, the placeholder published by hand, and one `minor` changeset releases `0.1.0`. The changeset opens with **Moving from `<old name>`**: the package to uninstall and install, the imports and the `resolve` to rename, and what does not change (data, tables, routes, config keys). The README carries the same under `## Moving from <old name>` until the next release that asks something of the host.
+- **The old entries in `CHANGELOG.md`** go under `## Published as <old name>`, below every release of the new name, and their version headings name the old package: `` ### `<old name>@0.1.0` ``. Changesets inserts a release before the first heading that starts with a version, and the release action takes a version's notes from the heading that is exactly that version. An old `### 0.1.0` puts the new release inside the old section, and the old notes into the new GitHub release.
+- **The old tags** stay as they are. The release tags each version with the package's name, `<new name>@<version>`, so no old tag collides with a new one, and the old changelog still links to them. `SDLC.md`, "Earlier tags", says which name they belong to.
+- **The old package** is deprecated with `npm deprecate <old name> "Moved to <new name>"` once the new version is on npm.

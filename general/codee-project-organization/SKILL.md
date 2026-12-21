@@ -36,6 +36,7 @@ Ask the user if any of this information is missing:
 ## Related skills
 
 ### `codee-spec-writing`
+
 Used in step 1 of the Module Specification Methodology. For each module listed in `.ai/specs/`, invoke the `codee-spec-writing` skill to generate a full technical specification — data model, API endpoints, business logic, permissions, and inter-module integrations. The output is saved as `.ai/specs/<module-name>.md` and reviewed by the team before any implementation begins.
 
 ---
@@ -44,7 +45,7 @@ Used in step 1 of the Module Specification Methodology. For each module listed i
 
 Replace all placeholder values (marked with `[...]`) with project-specific information.
 
-```markdown
+````markdown
 # Project Organization — [Project Name]
 
 ---
@@ -106,22 +107,7 @@ Replace all placeholder values (marked with `[...]`) with project-specific infor
 
 ## CLICKUP PROJECT STRUCTURE
 
-\```
-Space: [Project Name]
-│
-├── List: Backlog
-│   └── All tasks without an assigned sprint
-│
-├── List: Sprint 1 — [dates]
-├── List: Sprint 2 — [dates]
-├── ...
-│
-├── List: Bugs
-│   └── Reports from testing and client
-│
-└── List: Documentation / Decisions
-    └── Meeting notes, technical decisions
-\```
+\``` Space: [Project Name] │ ├── List: Backlog │   └── All tasks without an assigned sprint │ ├── List: Sprint 1 — [dates] ├── List: Sprint 2 — [dates] ├── ... │ ├── List: Bugs │   └── Reports from testing and client │ └── List: Documentation / Decisions └── Meeting notes, technical decisions \```
 
 ### Task statuses
 
@@ -168,13 +154,7 @@ Specification files are stored in `.ai/specs/` in the repository.
 
 ### Git branching
 
-\```
-main          — production (merge from release only)
-develop       — staging (integration)
-feature/xxx   — new feature (merge to develop)
-fix/xxx       — bug fix (merge to develop)
-release/x.x   — release candidate (merge to main)
-\```
+\``` main          — production (merge from release only) develop       — staging (integration) feature/xxx   — new feature (merge to develop) fix/xxx       — bug fix (merge to develop) release/x.x   — release candidate (merge to main) \```
 
 ### Code review
 
@@ -184,12 +164,7 @@ release/x.x   — release candidate (merge to main)
 
 ### Commit convention
 
-\```
-feat: add patients module [CU-xxx]
-fix: fix PESEL validation [CU-xxx]
-chore: update dependencies
-docs: update Swagger API
-\```
+\``` feat: add patients module [CU-xxx] fix: fix PESEL validation [CU-xxx] chore: update dependencies docs: update Swagger API \```
 
 ---
 
@@ -209,4 +184,4 @@ docs: update Swagger API
 - Sprint Review every 2 weeks — demo on staging.
 - Urgent client reports go to the **Bugs** list in ClickUp with `Urgent` priority.
 - Scope changes require written confirmation before entering the backlog.
-```
+````

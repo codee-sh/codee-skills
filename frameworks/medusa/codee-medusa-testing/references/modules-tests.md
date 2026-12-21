@@ -5,13 +5,12 @@
 ## Unit-first split
 
 | Service logic | Test |
-|---|---|
+| --- | --- |
 | HTTP client / outbound `fetch` | unit — mock `global.fetch` |
 | Service method that delegates to the client | unit — `new Service({}, options)`, assert on `fetch` args |
 | DML: create/update/list/delete, filters, computed fields, links | `moduleIntegrationTestRunner` — **optional / manual** |
 
-If a method mixes both, split it or test the pure part and cover the DML part with one
-integration test.
+If a method mixes both, split it or test the pure part and cover the DML part with one integration test.
 
 ## Unit — mock `global.fetch`
 
@@ -65,18 +64,15 @@ describe("ApiClient", () => {
 ```
 
 - Always restore `global.fetch` in `afterEach`.
-- Assert the **exact** URL, method, headers, and body — these clients encode upstream
-  contract details, and an integration test won't catch a wrong query-param name.
+- Assert the **exact** URL, method, headers, and body — these clients encode upstream contract details, and an integration test won't catch a wrong query-param name.
 - Chain `mockResolvedValueOnce` for multi-request methods (id list → batch resolve).
-- The service test is the same technique one level up: `new BlogModuleService({}, { baseUrl,
-  apiKey })` and assert the delegated `fetch` call.
+- The service test is the same technique one level up: `new BlogModuleService({}, { baseUrl, apiKey })` and assert the delegated `fetch` call.
 
 ## Integration — `moduleIntegrationTestRunner`
 
 **Optional / manual.** Boots a real Postgres.
 
-- **Location:** `src/modules/<module>/__tests__/<name>.integration.spec.ts` (the
-  `.integration.spec.ts` suffix is what `TEST_TYPE=integration:modules` matches).
+- **Location:** `src/modules/<module>/__tests__/<name>.integration.spec.ts` (the `.integration.spec.ts` suffix is what `TEST_TYPE=integration:modules` matches).
 - **Run:** `test:integration:modules`.
 
 ```ts
@@ -106,8 +102,5 @@ moduleIntegrationTestRunner<BlogModuleService>({
 ```
 
 - The runner creates and drops a random-named DB; each `it` runs against migrated tables.
-- Use the **real generated method names** — they pluralize the model key
-  (`listPosts`, `createPosts`), `retrieve` is the only exception. See
-  `references/troubleshooting.md`.
-- Good targets: composite/partial unique indexes, soft-delete + link dismissal, computed
-  fields, filter shapes. Not: the HTTP client (cover that with the fetch-mock unit test).
+- Use the **real generated method names** — they pluralize the model key (`listPosts`, `createPosts`), `retrieve` is the only exception. See `references/troubleshooting.md`.
+- Good targets: composite/partial unique indexes, soft-delete + link dismissal, computed fields, filter shapes. Not: the HTTP client (cover that with the fetch-mock unit test).

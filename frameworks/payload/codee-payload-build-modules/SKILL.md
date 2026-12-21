@@ -5,9 +5,7 @@ description: Step-by-step guide for adding a custom admin view or field componen
 
 # Payload — creating a custom admin module
 
-Custom admin components (views, tabs, field UIs) live under the owning business module at
-`src/modules/{module}/admin/{feature-name}/`. Payload references them via path string +
-`exportName`.
+Custom admin components (views, tabs, field UIs) live under the owning business module at `src/modules/{module}/admin/{feature-name}/`. Payload references them via path string + `exportName`.
 
 ---
 
@@ -38,13 +36,9 @@ src/modules/{module}/admin/{feature-name}/
 
 ### 1. Create the entry point
 
-A custom view entry point is a **server component**. It does two things only: guard (early
-return if no doc yet) and render. All data fetching goes to `loader.ts`. Mark both the view
-entry and its loader with `import 'server-only'`.
+A custom view entry point is a **server component**. It does two things only: guard (early return if no doc yet) and render. All data fetching goes to `loader.ts`. Mark both the view entry and its loader with `import 'server-only'`.
 
-A custom field that uses Payload form hooks is a Client Component and starts with
-`'use client'`. Keep it in the same `src/modules/{module}/admin/{feature-name}/` convention,
-but do not import its client entry from a server-only barrel.
+A custom field that uses Payload form hooks is a Client Component and starts with `'use client'`. Keep it in the same `src/modules/{module}/admin/{feature-name}/` convention, but do not import its client entry from a server-only barrel.
 
 ```tsx
 // src/modules/training/admin/workout-structure/workout-structure.tsx
@@ -102,6 +96,7 @@ admin: {
 ```
 
 After registering, run:
+
 ```bash
 yarn generate:importmap
 ```
@@ -228,16 +223,14 @@ Place a helper according to its narrowest real ownership:
 - Multiple admin features in one business module: `src/modules/{module}/admin/utils/`.
 - Multiple business modules, technical and domain-agnostic: `src/lib/{technology}/`.
 
-For example, a reusable function that builds Payload field configuration may live in
-`src/lib/payload/fields.ts`. A shared business rule must remain in its owning module even
-when another module consumes it. Do not use `src/lib/` as a generic dumping ground.
+For example, a reusable function that builds Payload field configuration may live in `src/lib/payload/fields.ts`. A shared business rule must remain in its owning module even when another module consumes it. Do not use `src/lib/` as a generic dumping ground.
 
 ---
 
 ## Key rules
 
 | Rule | Detail |
-|---|---|
+| --- | --- |
 | No `index.ts` at admin feature root | Payload uses an exact path string; a root barrel is dead code |
 | Server view entry = guard + render only | Never put `payload.find()` calls in the entry file |
 | `loader.ts` = server-only async function | Add `import 'server-only'`; it is not a hook |
@@ -253,7 +246,7 @@ when another module consumes it. Do not use `src/lib/` as a generic dumping grou
 ## Naming conventions
 
 | What | Convention | Example |
-|---|---|---|
+| --- | --- | --- |
 | Business module folder | `kebab-case` | `training/` |
 | Admin feature folder | `kebab-case` | `workout-structure/` |
 | Entry file | `{module-name}.tsx` | `workout-structure.tsx` |

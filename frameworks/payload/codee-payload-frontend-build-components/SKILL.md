@@ -5,10 +5,7 @@ description: Step-by-step guide for building front-end React components and page
 
 # Front-end — building components and pages
 
-Generic front-end code lives under `src/components/`, domain-specific components live under
-`src/modules/<module>/components/`, and routed pages live under
-`src/app/[locale]/(frontend)/`. Styling is Tailwind with design tokens; every reusable class
-string is centralised in `src/lib/class-names.ts`. Text goes through `next-intl`.
+Generic front-end code lives under `src/components/`, domain-specific components live under `src/modules/<module>/components/`, and routed pages live under `src/app/[locale]/(frontend)/`. Styling is Tailwind with design tokens; every reusable class string is centralised in `src/lib/class-names.ts`. Text goes through `next-intl`.
 
 The single most important decision is **where a component belongs**. Get that right and the rest follows.
 
@@ -32,8 +29,7 @@ Is it a routed screen?
         └── yes → src/app/[locale]/(frontend)/{route}/page.tsx
 ```
 
-Rule of thumb: if it imports a domain type (`TExercise`, `SetLog`, `MetricField`) or a
-module API, it belongs to that module and does **not** belong in `ui/`.
+Rule of thumb: if it imports a domain type (`TExercise`, `SetLog`, `MetricField`) or a module API, it belongs to that module and does **not** belong in `ui/`.
 
 ---
 
@@ -64,6 +60,7 @@ src/modules/{module}/components/{feature}/
 ```
 
 Real example — `modules/training/components/exercise-card/`:
+
 ```
 exercise-card.tsx              # composer: header + meta + list + actions
 index.ts
@@ -83,6 +80,7 @@ components/
 ```
 
 Real example — `modules/training/components/workout-plans/`:
+
 ```
 workout-plans.tsx
 index.ts
@@ -106,9 +104,7 @@ Sub-component-specific hooks go in `components/{sub-component}/hooks/`; hooks fo
 
 ### 1. Pick the location (decision tree above) and create the folder
 
-`ui`/`common`: `{name}/{name}.tsx` + `index.ts`. Module feature: add
-`components/{name}/{name}.tsx` + `index.ts` in the existing feature folder, or create
-`src/modules/{module}/components/{feature}/` with `{feature}.tsx` + `index.ts`.
+`ui`/`common`: `{name}/{name}.tsx` + `index.ts`. Module feature: add `components/{name}/{name}.tsx` + `index.ts` in the existing feature folder, or create `src/modules/{module}/components/{feature}/` with `{feature}.tsx` + `index.ts`.
 
 ### 2. Style via `class-names.ts`, not inline strings
 
@@ -133,9 +129,7 @@ When a class string is repeated in 2+ places, promote it to `class-names.ts`. Wh
 
 ### 3. Server page → module server API → client component
 
-Pages are **server components**. They fetch through the owning module's explicit `server/`
-entry point, then pass plain data to client components. Server entry points must import
-`server-only`. Never query inside the JSX.
+Pages are **server components**. They fetch through the owning module's explicit `server/` entry point, then pass plain data to client components. Server entry points must import `server-only`. Never query inside the JSX.
 
 ```tsx
 // src/app/[locale]/(frontend)/page.tsx  (server)
@@ -163,8 +157,7 @@ export default async function HomePage() {
 }
 ```
 
-Server queries are plain async functions returning a typed result (e.g. a discriminated
-union for auth state). Reuse `PageContainer` / `PageHeader` for every page shell.
+Server queries are plain async functions returning a typed result (e.g. a discriminated union for auth state). Reuse `PageContainer` / `PageHeader` for every page shell.
 
 ### 4. Client components own UI state; mutations go through `sdk`
 
@@ -177,8 +170,7 @@ A component is `'use client'` only when it needs state, effects, or event handle
 
 ### 5. Extract a hook when state/mutations get heavy
 
-Place it in `hooks/` inside the module feature:
-`src/modules/{module}/components/{feature}/hooks/use-{feature}-{type}.ts`.
+Place it in `hooks/` inside the module feature: `src/modules/{module}/components/{feature}/hooks/use-{feature}-{type}.ts`.
 
 ```ts
 // modules/training/components/workout-tracker/hooks/use-workout-session.ts
@@ -196,15 +188,14 @@ Trigger: extract a hook when there are >= 2 mutations sharing loading/error stat
 - Client component: `const t = useTranslations('namespace')`.
 - Server component: `const t = await getTranslations('namespace')`; dates via `const format = await getFormatter()` (never hardcode a locale like `'pl-PL'`).
 - Add keys to BOTH `messages/pl.json` and `messages/en.json`.
-- Apply the language-specific rules from the `codee-ui-copy` skill to every UI
-  string.
+- Apply the language-specific rules from the `codee-ui-copy` skill to every UI string.
 
 ---
 
 ## Key rules
 
 | Rule | Detail |
-|---|---|
+| --- | --- |
 | Location first | `ui/` (generic) vs `common/` (shared app) vs `modules/{module}/components/{feature}/` (domain) |
 | No domain deps in `ui/` | If it imports a domain type/helper, it is not a UI primitive |
 | One folder + barrel per component | `{name}/{name}.tsx` + `index.ts` everywhere - `ui/`, `common/`, and feature `components/{name}/` |
@@ -220,7 +211,7 @@ Trigger: extract a hook when there are >= 2 mutations sharing loading/error stat
 ## Naming conventions
 
 | What | Convention | Example |
-|---|---|---|
+| --- | --- | --- |
 | Component folder / file | `kebab-case` | `page-header/`, `exercise-header.tsx` |
 | Exported component | `PascalCase` | `PageHeader`, `ExerciseCard` |
 | Barrel | `index.ts` re-export | `export { Field } from './field'` |

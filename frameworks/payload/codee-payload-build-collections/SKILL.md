@@ -77,20 +77,21 @@ export default buildConfig({
 
 ## Naming conventions
 
-| What | How |
-|---|---|
-| Folder name | `kebab-case` — must match the collection slug |
-| Export name | `PascalCase` — `export const WorkoutLogs` |
-| Collection slug | `kebab-case` — `'workout-logs'` |
-| Collection file | always `index.ts` |
-| Domain types | `types.ts` in the same folder |
-| Access import | always from `'../../access'` (two levels up) |
+| What            | How                                           |
+| --------------- | --------------------------------------------- |
+| Folder name     | `kebab-case` — must match the collection slug |
+| Export name     | `PascalCase` — `export const WorkoutLogs`     |
+| Collection slug | `kebab-case` — `'workout-logs'`               |
+| Collection file | always `index.ts`                             |
+| Domain types    | `types.ts` in the same folder                 |
+| Access import   | always from `'../../access'` (two levels up)  |
 
 ---
 
 ## Domain types — when and how
 
 Create `types.ts` when the collection has:
+
 - its own enums / select options used in multiple places
 - types that the frontend needs to import
 
@@ -102,11 +103,13 @@ export const trackingOptions = [...]
 ```
 
 Import inside the collection's `index.ts`:
+
 ```ts
 import { trackingOptions, DEFAULT_TRACKING } from './types'
 ```
 
 Import from the frontend:
+
 ```ts
 import type { TrackingType } from '@/collections/exercises/types'
 ```
@@ -116,7 +119,7 @@ import type { TrackingType } from '@/collections/exercises/types'
 ## Access — available functions from `src/access/index.ts`
 
 | Function | When to use |
-|---|---|
+| --- | --- |
 | `isAdmin` | only trainer/admin can create, edit, delete |
 | `isAuthenticated` | any logged-in user can read (admin + client) |
 | `adminOrSelf` | admin sees everyone, client sees only themselves (use for the `clients` collection) |
@@ -172,6 +175,7 @@ hooks: {
 ```
 
 Reverse relation (join) — on the parent collection's side:
+
 ```ts
 {
   name: 'plans',
@@ -261,11 +265,13 @@ export const ProgressPhotos: CollectionConfig = {
 ```
 
 Register in `src/collections/index.ts`:
+
 ```ts
 export { ProgressPhotos } from './progress-photos'
 ```
 
 Add to `payload.config.ts`:
+
 ```ts
 import { ..., ProgressPhotos } from './collections'
 

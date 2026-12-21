@@ -12,7 +12,7 @@ A lesson is a durable, non-obvious finding: what actually happened, why it is tr
 Read `.ai/agentic.config.json` and use its `lessons` block. When there is no config, fall back to these defaults:
 
 | Field | Default | What it is |
-|---|---|---|
+| --- | --- | --- |
 | `lessons.path` | `.ai/lessons` | one markdown record per lesson |
 | `lessons.index` | `.ai/lessons.md` | the catalog that indexes them |
 | `lessons.modulesFrom` | `.ai/specs` | the directory whose folder names are the module vocabulary |
@@ -52,8 +52,7 @@ One file at `<lessons.path>/<slug>.md`. The slug is the kebab-cased title, trunc
 # Clear a cache key before rewriting it
 
 <What happens, with the concrete evidence: the file, the API, the observed
-behavior, and what made it invisible. Name why it reproduces in one environment
-and not another when that is the point.>
+behavior, and what made it invisible. Name why it reproduces in one environment and not another when that is the point.>
 
 <The durable rule, stated as an instruction.>
 ```
@@ -76,11 +75,7 @@ Omit `module:` or `topic:` when the list is empty. Keep the linked title identic
 
 ## Validating
 
-A catalog is only trustworthy while the records, the rows, and the vocabularies agree, and
-each drifts on its own: a renamed title orphans a row, an invented topic quietly stops
-grouping, a module tag outlives the folder it named. Repositories that add lessons often
-should keep a checker next to their other maintenance scripts (conventionally
-`tools/check-lessons.mjs`) and run it after every lesson change.
+A catalog is only trustworthy while the records, the rows, and the vocabularies agree, and each drifts on its own: a renamed title orphans a row, an invented topic quietly stops grouping, a module tag outlives the folder it named. Repositories that add lessons often should keep a checker next to their other maintenance scripts (conventionally `tools/check-lessons.mjs`) and run it after every lesson change.
 
 It must verify:
 

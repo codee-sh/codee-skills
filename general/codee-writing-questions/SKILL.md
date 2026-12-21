@@ -17,7 +17,9 @@ Apply these rules every time you write a list of questions for the client.
 ## Example
 
 Bad:
+
 > If a merchandiser adds or removes a group-by attribute — the entire fan-out must be rebuilt from scratch — should the system flag this for human review?
 
 Good:
+
 > If I add or remove a group-by attribute on an existing product, the entire fan-out needs to be rebuilt. Should the system flag this for human review before executing anything?

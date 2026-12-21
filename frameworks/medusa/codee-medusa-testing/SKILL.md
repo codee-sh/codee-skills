@@ -5,21 +5,16 @@ description: Which test a Medusa change owes, at which layer, and how to write i
 
 # Medusa Testing
 
-Pick the right test layer for a change and write it the way the repository
-already does. Apply after `codee-ts-code-conventions` and
-`codee-medusa-backend-conventions` — those still govern naming, JSDoc, and clarity inside
-the test file.
+Pick the right test layer for a change and write it the way the repository already does. Apply after `codee-ts-code-conventions` and `codee-medusa-backend-conventions` — those still govern naming, JSDoc, and clarity inside the test file.
 
-The goal: no step, workflow, module service, API route, or exported util lands "blind".
-Every such change carries the test named in the altitude table below, or an explicit
-one-line note in the PR/commit saying why not.
+The goal: no step, workflow, module service, API route, or exported util lands "blind". Every such change carries the test named in the altitude table below, or an explicit one-line note in the PR/commit saying why not.
 
 ## Test altitude
 
 Find the row for what you just wrote. The default is a fast unit test. A workflow and an API route are the exceptions: each gets an integration test against the real app. The other integration runners are opt-in because they boot a real Postgres database.
 
 | You wrote… | Default test | Runner | Reference |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Pure function: builder, mapper, normalizer, hash, Zod schema outside `src/api/` | unit `*.unit.spec.ts`, colocated | plain Jest | `references/unit-tests.md` |
 | Step (`createStep`), no compensation | step unit `*.unit.spec.ts`, colocated | `createStep` mock harness | `references/steps-tests.md` |
 | Step with compensation | step unit — exercise `invoke` **and** `compensate` | `createStep` mock harness (`[invoke, compensate]`) | `references/steps-tests.md` |
@@ -31,49 +26,28 @@ Find the row for what you just wrote. The default is a fast unit test. A workflo
 | Subscriber / scheduled job | unit for the handler's own logic; integration only if it must touch the container | plain Jest / `medusaIntegrationTestRunner` | `references/workflows-tests.md` |
 | Admin form or page, when its behavior changes | browser scenario, in a project that has such tests — **required, run manually** | the project's own, such as Playwright | the README of the project's browser tests |
 
-`references/medusa-test-utils.md` — condensed `@medusajs/test-utils` reference (runner
-signatures, `testSuite` shape, options) plus upstream doc links.
+`references/medusa-test-utils.md` — condensed `@medusajs/test-utils` reference (runner signatures, `testSuite` shape, options) plus upstream doc links.
 
-`references/troubleshooting.md` — read before writing any mock. Cache semantics, generated
-DML method names, workflow error serialization, MikroORM metadata, Jest flags.
+`references/troubleshooting.md` — read before writing any mock. Cache semantics, generated DML method names, workflow error serialization, MikroORM metadata, Jest flags.
 
 ## Policy: unit-first
 
 - **Unit tests are the baseline** and run in CI via the `test:unit` script.
-- **Every new or changed workflow has a `medusaIntegrationTestRunner` test.** Medusa
-  recommends one for every workflow and documents no other way to test one. Steps are
-  tested through the step harness; the workflow test is what shows them working together
-  against the real app.
-- **Every new or changed API route has an HTTP integration test** in
-  `integration-tests/http/`, and nothing under `src/api/` carries a test. A handler unit
-  test with a mocked container exercises the mock rather than the route - the middleware
-  registration, the validator, `req.queryConfig` and the serialized response are exactly
-  what it fakes - and a validator unit test repeats what the route's `400` cases already
-  show. Both go in the HTTP test instead.
-- **Integration runners run manually.** `moduleIntegrationTestRunner` and
-  `medusaIntegrationTestRunner` need a live Postgres; they are not part of the routine
-  check. Outside workflows and API routes, add one when the risk is real (irreversible writes, auth
-  wiring, a route whose middleware must be registered). Note in every integration test
-  file that it is manual (`test:integration:modules` / `test:integration:http`).
-- If the interesting logic can be pulled into a pure function or tested through the step
-  harness, do that instead of reaching for a runner.
+- **Every new or changed workflow has a `medusaIntegrationTestRunner` test.** Medusa recommends one for every workflow and documents no other way to test one. Steps are tested through the step harness; the workflow test is what shows them working together against the real app.
+- **Every new or changed API route has an HTTP integration test** in `integration-tests/http/`, and nothing under `src/api/` carries a test. A handler unit test with a mocked container exercises the mock rather than the route - the middleware registration, the validator, `req.queryConfig` and the serialized response are exactly what it fakes - and a validator unit test repeats what the route's `400` cases already show. Both go in the HTTP test instead.
+- **Integration runners run manually.** `moduleIntegrationTestRunner` and `medusaIntegrationTestRunner` need a live Postgres; they are not part of the routine check. Outside workflows and API routes, add one when the risk is real (irreversible writes, auth wiring, a route whose middleware must be registered). Note in every integration test file that it is manual (`test:integration:modules` / `test:integration:http`).
+- If the interesting logic can be pulled into a pure function or tested through the step harness, do that instead of reaching for a runner.
 
 ## Do not distort production code for tests
 
-Test the step handler directly through the `createStep` mock harness. Do **not** extract
-a second exported function out of a step (or route, or service method) whose only caller
-is the test. The harness exists precisely so production code stays shaped by its real
-use. See `references/steps-tests.md`.
+Test the step handler directly through the `createStep` mock harness. Do **not** extract a second exported function out of a step (or route, or service method) whose only caller is the test. The harness exists precisely so production code stays shaped by its real use. See `references/steps-tests.md`.
 
-Extraction is right only for a second consumer, or for one of the cases
-`codee-medusa-backend-conventions` `references/file-layout.md`, "When a helper leaves its
-unit", lists - with where the extracted code goes. Testability is none of them. If the
-logic meets none, put the body back in the step and test the step.
+Extraction is right only for a second consumer, or for one of the cases `codee-medusa-backend-conventions` `references/file-layout.md`, "When a helper leaves its unit", lists - with where the extracted code goes. Testability is none of them. If the logic meets none, put the body back in the step and test the step.
 
 ## Conventions
 
 | Thing | Rule |
-|---|---|
+| --- | --- |
 | Unit test location | Colocated: `<dir>/__tests__/<name>.unit.spec.ts` |
 | Module integration test | `src/modules/<module>/__tests__/<name>.integration.spec.ts` |
 | HTTP / workflow integration test | `integration-tests/http/<area>/<name>.spec.ts` |
