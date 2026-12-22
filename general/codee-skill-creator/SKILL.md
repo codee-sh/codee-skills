@@ -39,3 +39,5 @@ A `SKILL.md` (and any resource files) written under `.agents/skills/<skill-name>
 ## Notes on frontmatter
 
 Only `name` and `description` are read by the runtime. Custom fields (like a `template:` key) are ignored — keep templates as files under `references/`, not in frontmatter.
+
+Wrap the `description` in double quotes when it holds `: `, such as `description: "Build a page: its model and its config."`. Without them the YAML does not parse, and the skills CLI skips the skill with only a warning. Check a new skill with `npx skills add <path> --list`, which lists every skill it can install.
