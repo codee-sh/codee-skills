@@ -9,7 +9,7 @@ Apply semantic conventions that formatters and linters cannot reliably enforce. 
 
 ## References
 
-This file holds comments, JSDoc, identifier names and function bodies, with the check of a function's body at its end. Load a reference before the work it covers:
+This file holds comments, JSDoc, identifier names, closed sets of values and function bodies, with the check of a function's body at its end. Load a reference before the work it covers:
 
 - **Naming a function, a symbol or a file?** MUST load `references/function-and-file-names.md` first: the verb table, file names, the verbs not used, and how to propose a new verb.
 - **Creating a file or a folder, or deciding where a helper goes?** MUST load `references/code-layout.md` first: folders by domain, folder roles, the narrowest owner, when a helper leaves its unit, pure functions.
@@ -102,6 +102,37 @@ Name a React component's props type `<Component>Props` - `ReviewCardProps` for `
 
 An Astro component keeps the name `Props`, as `interface Props` or `type Props` in its frontmatter: Astro types `Astro.props`, and the props a caller passes, by that name alone. The file's name already says whose props they are.
 
+## Closed sets of values
+
+A closed set is a fixed list of values that a field or a parameter takes, such as an order's status or a page's column. Its one source is a TypeScript enum with string values, named in the singular, with its members in upper case.
+
+```ts
+export enum OrderStatus {
+  PENDING = "pending",
+  PAID = "paid",
+  CANCELED = "canceled",
+}
+```
+
+- **Every copy of the set reads the enum.** A type, a schema's choices and a column's choices take it, never a list of its strings: `z.enum(OrderStatus)`, `Object.values(OrderStatus)`.
+- **Code takes a value from the enum**, in a comparison, an assignment and a test alike. A string of the set is written in the enum alone.
+- **A part of the set is named from the enum**: `OrderStatus.PAID | OrderStatus.CANCELED` or `Exclude<OrderStatus, OrderStatus.CANCELED>`, never a union of strings.
+- **A parameter that holds a value of the set has the enum's type**, not `string` or `unknown`, so a typo fails the typecheck. A value read from outside, such as a request, is checked against `Object.values(...)` before it gets that type.
+- **The enum is the domain's.** It goes to `constants/`, in the lowest layer that every code using it may import. See `references/code-layout.md`.
+
+```ts
+// Wrong
+type Order = { status: "pending" | "paid" | "canceled" }
+const isPaid = (order: { status?: unknown }) => order.status === "paid"
+
+// Correct
+type Order = { status: OrderStatus }
+const isPaid = (order: { status?: OrderStatus }) =>
+  order.status === OrderStatus.PAID
+```
+
+A string enum is nominal. A caller that passed `"paid"` must pass `OrderStatus.PAID` instead. When the set is part of a public contract, turning its union into an enum is a breaking change, and the change says so.
+
 ## Function bodies
 
 A body reads from top to bottom, one decision or one computation at a time. The rules hold for every function, a framework's units included.
@@ -185,7 +216,7 @@ Where a helper goes is in `references/code-layout.md`, "When a helper leaves its
 
 ## Check
 
-Run it on every function you write or a review touches, one at a time, with its private helpers and its callbacks. Questions 1 to 7 check the rules of [Function bodies](#function-bodies), in their order, and question 8 checks [Identifier names](#identifier-names). A review reports each "no" as a finding, with the line and what a reader has to work out there.
+Run it on every function you write or a review touches, one at a time, with its private helpers and its callbacks. Questions 1 to 7 check the rules of [Function bodies](#function-bodies), in their order, question 8 checks [Identifier names](#identifier-names), and question 9 checks [Closed sets of values](#closed-sets-of-values). A review reports each "no" as a finding, with the line and what a reader has to work out there.
 
 1. **Job.** Does the body do one job, with a named helper for each part of it?
 2. **Values.** Is every value that takes more than one short expression computed and named before it goes into an object, an array or a call?
@@ -195,6 +226,7 @@ Run it on every function you write or a review touches, one at a time, with its 
 6. **Errors.** Is everything that can throw on a line of its own?
 7. **Chains.** Is there no second chain inside a callback?
 8. **Names.** Does each variable, parameter and field say what it contains, with no generic word in place of a name?
+9. **Sets.** Does each value of a closed set come from its enum, and does each set have one?
 
 The length of a file is no answer to any of them: JSDoc and named helpers make a file longer and its bodies shorter.
 
