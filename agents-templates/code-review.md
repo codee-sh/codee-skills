@@ -146,7 +146,7 @@ A review keeps its findings in `.ai/notes/review-<branch>/review-<branch>.md`, s
   - the questions asked of each scope, with the commit they were asked at
   - what the review did not check
 - **A session that fixes a finding** reads the note before the fix and updates the status after it.
-- **Delete the note when no finding is open.** First move what stays true, such as the reason for a rejection, to `.ai/lessons/` or the spec. A review changes no file but the note, so it proposes the move in its report and leaves the note until the move is done.
+- **Delete the note when no finding is open.** First move what stays true, such as the reason for a rejection, to `.ai/lessons/` or the spec. A review changes no file but the note, so it proposes the move in its report and leaves the note until the move is done. When git ignores `.ai/notes/`, the note is on the disk only: delete the file, and no commit holds the deletion.
 
 ## Reporting a review
 
