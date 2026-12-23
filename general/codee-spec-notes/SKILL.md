@@ -25,6 +25,7 @@ Do not use this skill when:
 
 - the content is a stable decision or requirement - it belongs in a main spec or sub-spec, not a note
 - the information is something Claude's own auto-memory should hold (user preferences, feedback about how to collaborate) - see the auto-memory system instead
+- the content is an idea for later: it goes to the project's task tracker, or to the follow-ups of the main spec of its module. A note is not read until someone opens it, so an idea there is forgotten.
 
 ---
 
@@ -34,6 +35,9 @@ Do not use this skill when:
 .ai/notes/
   {topic-name}/
     {topic-name}.md
+  reviews/
+    {branch}/
+      {branch}.md
 ```
 
 Rules:
@@ -42,7 +46,7 @@ Rules:
 - the primary note file has the **same name** as its folder
 - the folder exists (instead of a flat file) so related material can land alongside the note later - e.g. a small script, a captured log excerpt, a follow-up note - without needing to restructure
 - do not create subfolders inside a topic folder unless there is a second file to justify it
-- topics are flat under `.ai/notes/` - no nested categories
+- topics are flat under `.ai/notes/` - no nested categories, with one exception: `reviews/` holds the notes of code reviews, one folder per reviewed branch. The repository's `CODE_REVIEW.md` names the path and says what such a note holds.
 
 ---
 
