@@ -69,6 +69,21 @@ Use the remaining JSDoc tags when they add information that is not already clear
 
 Use descriptive names that state what a value represents. Avoid unexplained abbreviations and single-letter identifiers.
 
+A generic word is not a name. A variable, a parameter or a field named after a kind of value says nothing of what it holds: `values`, `result`, `data`, `writes`, `items` and `list` are examples, not the whole list. Name it after its content, such as `translations`, `draftChanges` or `translationBatch`. A generic word passes only when the name it belongs to says the rest, as `order.items` does. A key that a framework or an API returns, such as `data` of a query result, keeps its name where it is read, and the value takes a name of its own when it is passed on.
+
+```ts
+// Wrong
+const writes = pickDraftWrites(snapshot, fields)
+const result = buildTranslationWrites({ writes, live })
+
+// Correct
+const draftChanges = pickDraftChanges(snapshot, fields)
+const translationBatch = buildTranslationBatch({
+  translations: draftChanges,
+  live,
+})
+```
+
 Name callback parameters after the represented value:
 
 ```ts
@@ -179,7 +194,7 @@ Run it on every function you write or a review touches, one at a time, with its 
 5. **Conditions.** Is there no condition inside a condition, and does each one that does not read at a glance have a name?
 6. **Errors.** Is everything that can throw on a line of its own?
 7. **Chains.** Is there no second chain inside a callback?
-8. **Names.** Does each variable say what it contains?
+8. **Names.** Does each variable, parameter and field say what it contains, with no generic word in place of a name?
 
 The length of a file is no answer to any of them: JSDoc and named helpers make a file longer and its bodies shorter.
 
