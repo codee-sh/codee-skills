@@ -30,6 +30,7 @@ Each is stated in full in its reference; this list only points there.
 - A step whose result one branch alone uses runs in that branch's `when()`.
 - Steps that do not depend on each other run in `parallelize()`, and a read takes only what the workflow uses.
 - A large value reaches only the steps that use it, picked once in a `transform()`, as each field read in the composition copies the whole object. Steps pass plain data, as a step gets its input as JSON.
+- A service taken from the container is named after its module, ending in `Service`, such as `cmsService`. `query` and `logger` keep Medusa's word.
 - Every `createWorkflow` and `createStep` has a JSDoc block.
 - A helper leaves a step for a second consumer, or for one of the cases `file-layout.md` lists; testability is never a reason.
 

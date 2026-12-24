@@ -160,6 +160,19 @@ A caller that genuinely needs arbitrary fields does not need this step - it need
 
 **A step that guards a rule reads the rule's facts itself.** When a host can run the step, and the read is cheap, such as config in memory, the step reads what the rule depends on instead of taking it from its caller. A fact taken from the caller lets the caller's workflow pass a wrong value and skip the rule, such as a `singleton: false` that lets a second record in.
 
+**A service taken from the container is named after its module, with `Service` at the end.** A step often holds two services at once, such as the module's own and another module's, so a bare `service`, or the module's name alone, leaves the reader to look up which one a call goes to. The names Medusa gives keep their word: `query`, `logger`.
+
+```ts
+// Wrong
+const cms = container.resolve<CmsModuleService>(CMS_MODULE)
+const service = container.resolve(registry.module)
+
+// Correct
+const cmsService = container.resolve<CmsModuleService>(CMS_MODULE)
+const contentService = container.resolve(registry.module)
+const translationService = container.resolve(Modules.TRANSLATION)
+```
+
 ## Workflow JSDoc
 
 Every `createWorkflow` call must have a JSDoc block that describes:
