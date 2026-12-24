@@ -105,6 +105,8 @@ A step reads, decides, or writes - one of the three, which are the three groups 
 
 An operation that needs all three - take a unit of work, close a batch, sync a record - is a workflow named after the operation (see `step-and-workflow-names.md`, "Workflow naming"). A caller that needs it as one node runs it with `.runAsStep()`, and the nested workflow's steps are compensated when the caller rolls back.
 
+A sequence that repeats in several workflows becomes a nested workflow only when it runs several steps with writes or checks whose order and compensation matter, and its callers run it the same way. A nested workflow costs an id, an export and a copy of its input at its border. A read between two functions, or a chain each caller feeds with values of its own, stays in each workflow, and the workflow's JSDoc lists its steps in order.
+
 ## What a step's data costs
 
 Medusa copies a step's input on each call, and a field read in the composition function, such as `page.products`, copies the whole object it is read from. A step's result stays in memory until the workflow ends. So mind what large data a step takes and returns, such as a page of records, a record with its relations or a snapshot:
@@ -155,6 +157,8 @@ export type ProductExtraField = "thumbnail" | "variants.id" | "variants.thumbnai
 ```
 
 A caller that genuinely needs arbitrary fields does not need this step - it needs `useQueryGraphStep`, which `codee-medusa-backend` covers. Do not rebuild it.
+
+**A step that guards a rule reads the rule's facts itself.** When a host can run the step, and the read is cheap, such as config in memory, the step reads what the rule depends on instead of taking it from its caller. A fact taken from the caller lets the caller's workflow pass a wrong value and skip the rule, such as a `singleton: false` that lets a second record in.
 
 ## Workflow JSDoc
 
