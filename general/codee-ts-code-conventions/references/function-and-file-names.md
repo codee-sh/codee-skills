@@ -58,9 +58,16 @@ A function's name starts with a verb from this table, its subject after it: `lis
 | `handle-` | in a component, runs when an event happens; the component passes it to an `on…` prop | nothing | `handleChange(event)` |
 | `throw-` | raises an error, for a callback that must never return normally | never returns | `throwEditorError(error)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
-| `define-` | types a config or a registration where it is written | its input, unchanged | `defineConfig(config)` |
+| `define-` | types a config or a registration where it is written, or declares one to a package from its user's config | its input, unchanged, or nothing when it registers | `defineConfig(config)`, `defineOptionsHook(name, hook)` |
 
 **A name the framework gives keeps the framework's word.** A method that implements a framework's interface or mirrors its providers - `upload`, `delete`, `list` on a media provider - and a method the framework generates, such as `listAndCountProducts` of a module service, keep the framework's name. The table names the project's own functions.
+
+**A name a package's user writes in their config is declarative.** A package exports some functions for its users to write inside their own config, and the user reads each one as part of that config, not as a call:
+
+- A function written as an item of a list, a spread or the value of a key is named after what it returns, with no verb: `features: [BoldFeature(), HeadingFeature({ levels })]`, `...collectionColumns()`, `label: translationKey("pages.title")`. The shapes of established packages, such as a CMS's feature factories, are taken as they are.
+- A function the user calls once, at the top of a file, to declare something to the package takes `define-`, even when it registers what it is given and returns nothing: `defineOptionsHook("products", useProductOptions)`. The user knows `define…` from the framework's own config.
+
+The package's own code, internal and exported for code rather than config, follows the table.
 
 ## Choosing between close verbs
 
@@ -81,7 +88,7 @@ A function's name starts with a verb from this table, its subject after it: `lis
 - **`add-` / `push-` or `build-`:** `add-` and `push-` extend what their caller already holds - a list of calls being gathered, a schema being refined; `build-` starts from nothing. Both touch memory only: a function that writes to a database or a file is no plain function.
 - **`translate-` or `format-`:** `translate-` looks a text up by its key in the reader's language; `format-` writes a value as text by a rule, such as a date or a price, even when the rule depends on the language.
 - **`render-` or `build-`:** `render-` returns elements the UI framework draws; `build-` returns data, such as a render tree or an element's props. A part with a state or props of its own is a component, not a `render-` function.
-- **`register-`, `add-` or `define-`:** `register-` connects code that runs later, when the object calls it; `add-` and `push-` put a value into a plain collection; `define-` types a registration where it is written.
+- **`register-`, `add-` or `define-`:** `register-` connects code that runs later, when the object calls it; `add-` and `push-` put a value into a plain collection; `define-` types a registration where it is written, or declares one from a package user's config, as "A name a package's user writes in their config is declarative" says.
 - **`escape-`, `sanitize-` or `format-`:** `escape-` keeps every character and encodes the ones the target format reads as markup, so `<b>` shows as text; `sanitize-` drops or replaces what is unsafe; `format-` turns a value of another kind into text.
 - **`get-` never names a computation:** `formatFullName(user)`, not `getFullName(user)`; `get-` takes, it does not work anything out.
 

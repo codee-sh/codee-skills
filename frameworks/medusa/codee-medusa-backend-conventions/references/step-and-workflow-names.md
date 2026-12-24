@@ -59,6 +59,7 @@ A step's prefix says what kind of work it does, on three axes. Pick from these b
 | --- | --- |
 | `list-` | returns many records from Medusa or a local module |
 | `get-` | returns one record from Medusa, or throws |
+| `find-` | returns one record from Medusa, or `undefined` when none is a normal answer, such as the latest version of a stream that has none yet |
 | `fetch-` | reads from **outside** Medusa - a foreign API, a foreign database, a file |
 
 **Checks and shapes**
