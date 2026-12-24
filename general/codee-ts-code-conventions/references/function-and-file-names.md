@@ -52,6 +52,10 @@ A function's name starts with a verb from this table, its subject after it: `lis
 | `upload-` | in technical code, sends a file outside the app, itself or through a function its caller gives | what the other side answered, or the value with the stored files in place | `uploadChosenFiles(values, upload)` |
 | `wait-` | in technical code, holds its caller until a state outside the code is reached, such as a page's fonts loaded and its images decoded, and changes nothing | nothing; throws when a wait with a limit runs out | `waitForPageAssets(page)` |
 | `restore-` | puts back a state its caller saved before, such as a selection or a scroll position | nothing | `restoreSelection(saved)` |
+| `open-` / `close-` | in a component or a hook, shows / hides a part of the UI, such as a popover, a modal or a full screen view | nothing | `openPopover()`, `closeFullScreen()` |
+| `toggle-` | in a component or a hook, switches a part of the UI or a flag of its state to the other of its two states | nothing | `toggleFullScreen()` |
+| `set-` | in a component or a hook, replaces a value of the UI's state with the one it is given, as a React state setter does | nothing | `setMarkdown(markdown)` |
+| `handle-` | in a component, runs when an event happens; the component passes it to an `on…` prop | nothing | `handleChange(event)` |
 | `throw-` | raises an error, for a callback that must never return normally | never returns | `throwEditorError(error)` |
 | `is-` / `has-` / `matches-` | answers a yes-or-no question about its input | a boolean | `isEmpty(value)`, `hasDiscount(order)`, `matchesPattern(name, pattern)` |
 | `define-` | types a config or a registration where it is written | its input, unchanged | `defineConfig(config)` |
@@ -71,6 +75,8 @@ A function's name starts with a verb from this table, its subject after it: `lis
 - **`pick-` or `omit-`:** by what the caller names. `pick-` gets what to keep, `omit-` what to leave out. A function that drops the items failing a rule is a `pick-` named after what stays: `pickFilledValues`, not `omitEmptyValues`.
 - **`add-` or `push-`:** both extend what the caller holds; `add-` returns something - the entry, or the extended value - and `push-` returns nothing.
 - **`apply-` or `push-` / `add-`:** `push-` and `add-` extend a plain collection in memory; `apply-` changes an object that keeps its own state and is changed only through its API, such as a rich text editor's document or a form's values. A function that only reads such an object takes the verb of what it returns, such as `format-` for its content as text.
+- **`set-` or `apply-`:** `set-` replaces a value of the state a component or a hook keeps, such as a `useState` value; `apply-` writes into an object with a state of its own through that object's API, such as an editor's document.
+- **`handle-` or `on…`:** `on…` is no verb of the table: it names a prop a component takes, such as `onChange`. The function the component passes to it is a `handle-`: `<Input onChange={handleChange} />`. A function of the component's own named `on…` is renamed.
 - **`wait-` or `prepare-`:** `prepare-` shapes a value its caller reads next. `wait-` changes nothing and returns once something outside the code is ready, such as a page in a browser. A function that also changes that thing, such as scrolling the page first, is a `prepare-`.
 - **`add-` / `push-` or `build-`:** `add-` and `push-` extend what their caller already holds - a list of calls being gathered, a schema being refined; `build-` starts from nothing. Both touch memory only: a function that writes to a database or a file is no plain function.
 - **`translate-` or `format-`:** `translate-` looks a text up by its key in the reader's language; `format-` writes a value as text by a rule, such as a date or a price, even when the rule depends on the language.
