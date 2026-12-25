@@ -118,6 +118,7 @@ export enum OrderStatus {
 - **Code takes a value from the enum**, in a comparison, an assignment and a test alike. A string of the set is written in the enum alone.
 - **A part of the set is named from the enum**: `OrderStatus.PAID | OrderStatus.CANCELED` or `Exclude<OrderStatus, OrderStatus.CANCELED>`, never a union of strings.
 - **A parameter that holds a value of the set has the enum's type**, not `string` or `unknown`, so a typo fails the typecheck. A value read from outside, such as a request, is checked against `Object.values(...)` before it gets that type.
+- **A type that an outside caller fills in takes the enum's texts**, written `` `${OrderStatus}` ``: a package's config or the options of its public function. The caller then writes `"paid"` or `OrderStatus.PAID`, with no import needed, and a typo still fails the typecheck. Everything inside keeps the enum. The one place that reads the caller's value converts it, with `as OrderStatus` when the type has already checked it.
 - **The enum is the domain's.** It goes to `constants/`, in the lowest layer that every code using it may import. See `references/code-layout.md`.
 
 ```ts
@@ -129,9 +130,14 @@ const isPaid = (order: { status?: unknown }) => order.status === "paid"
 type Order = { status: OrderStatus }
 const isPaid = (order: { status?: OrderStatus }) =>
   order.status === OrderStatus.PAID
+
+// Correct, for a type the users of a package fill in
+type OrderConfig = { initialStatus: `${OrderStatus}` }
 ```
 
-A string enum is nominal. A caller that passed `"paid"` must pass `OrderStatus.PAID` instead. When the set is part of a public contract, turning its union into an enum is a breaking change, and the change says so.
+An intersection or an `Extract` of such a type with the enum itself gives `never`. Use `Omit` for the first, and the texts of the member, `` `${OrderStatus.PAID}` ``, for the second.
+
+A string enum is nominal. A caller that passed `"paid"` must pass `OrderStatus.PAID` instead. When the set is part of a public contract, turning its union into an enum is a breaking change, and the change says so. A type that a caller reads breaks the other way: once it holds the texts, a variable of the enum's type refuses the value.
 
 ## Function bodies
 
@@ -226,7 +232,7 @@ Run it on every function you write or a review touches, one at a time, with its 
 6. **Errors.** Is everything that can throw on a line of its own?
 7. **Chains.** Is there no second chain inside a callback?
 8. **Names.** Does each variable, parameter and field say what it contains, with no generic word in place of a name?
-9. **Sets.** Does each value of a closed set come from its enum, and does each set have one?
+9. **Sets.** Does each value of a closed set come from its enum, and does each set have one? Does a type that an outside caller fills in take the enum's texts?
 
 The length of a file is no answer to any of them: JSDoc and named helpers make a file longer and its bodies shorter.
 

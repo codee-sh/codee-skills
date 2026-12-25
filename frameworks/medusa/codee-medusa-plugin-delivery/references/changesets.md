@@ -43,17 +43,21 @@ A changeset is the release note a host developer reads before upgrading. The rel
 - `#123` and `@login` in the text become links, inside a code span too: `` `photo #1.jpg` `` renders as a broken span with a link to issue 1. In an example, such as a file name, never put a digit right after `#`: write `#A`, not `#1`.
 - The links come from the commit that added the changeset, looked up on GitHub when the release PR is built; a commit merged through a PR links that PR. A line `pr: 12`, `commit: <sha>` or `author: <login>` of its own overrides the lookup.
 
-## One changeset for a release
+## Changesets that wait for a release
 
-Changesets pile up between releases, one per user-facing change, and are merged per package. When they describe the same feature in steps - before a first release above all, where the reader has never seen the earlier steps - merge them into one before the release PR is merged:
+Changesets pile up between releases, one per user-facing change, and are not merged before one. Each entry of the changelog keeps the link to its own PR, so each PR leaves every waiting changeset correct:
 
-1. Read every pending changeset and group its points under **Features**, **Fixes** and **Behaviour changes**, by what the host meets, not by the order they were written.
-2. Drop what a later changeset undid or replaced; a first release has no behaviour changes, only features.
-3. Write one changeset with the highest bump among them, delete the others, and commit both together.
+- **One subject per PR.** A PR has one subject for a host developer, so its changeset has one too. A rename of public names goes in a PR of its own, apart from a new feature.
+- **A waiting changeset stays true.** When a PR changes something a waiting changeset describes, the PR corrects that changeset too. Before the PR opens, search `.changeset/` for every public name it renames or removes.
+- **The next step of an unreleased feature** goes into the feature's own changeset, not into a new one. The reader meets the feature once, as it is released, and no name or option that came and went on the way.
+- **A changeset with Behaviour changes** is at least a `minor`. A `patch` asks nothing of a host.
+- **A feature released in steps says what is missing**, such as a part the Admin does not show yet.
 
 ## The first release
 
-Its reader has seen none of the steps, so its one changeset introduces the plugin, and it becomes the first GitHub release:
+Its reader has seen none of the steps, so the waiting changesets are merged into one before the release PR is merged. Read them all, drop what a later one undid or replaced, group the rest by what the host meets, and commit the new changeset with the deletion of the others.
+
+That one changeset introduces the plugin, and it becomes the first GitHub release:
 
 - The first line says what the plugin is and what a host gets from it.
 - **Features**, grouped by area in nested bullets, reads like the README's Features list, at more detail.
