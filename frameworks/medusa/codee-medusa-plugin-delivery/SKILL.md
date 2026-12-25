@@ -26,7 +26,7 @@ The repository is a Yarn workspace, even with one package. Each package lives in
 | The root `AGENTS.md`, each package's `AGENTS.md` and `CODE_REVIEW.md`: the plugin contract, dependencies, `yarn dev`, who runs what | `references/agents-rules.md` |
 | Yarn 4, Changesets, the PR and pack check scripts, the package's `package.json` (`files`, `publishConfig`), `CONTRIBUTING.md`, leaving the earlier process | `references/release-tooling.md` |
 | `.github`: CI, PR labels, the PR template, the release workflow; the GitHub and npm settings made by hand | `references/github.md` |
-| A changeset's text, and one changeset for a release | `references/changesets.md` |
+| A changeset's text, and how changesets wait for a release | `references/changesets.md` |
 | The test app, a test module, migrations, the tests section of `CONTRIBUTING.md` | `references/integration-tests.md` |
 
 What the plugin says - its README, `docs/`, its name, description and keywords, and the GitHub texts - is `codee-medusa-plugin-docs`. A changeset's text belongs here: it is the release note.
